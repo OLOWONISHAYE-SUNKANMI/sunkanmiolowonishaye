@@ -51,6 +51,8 @@ export const portfolioConfig = {
   siteUrl: "https://www.sunkanmiolowonishaye.dev", // Primary canonical domain
   analytics: {
     gtmId: "GTM-W5DZPK72",
+    gaMeasurementId: "G-DWP92WGK1R",
+    gaStreamId: "16488197152",
     googleSiteVerification: "o8-NJyhcQPkFJexiiN-LzgsmZF8fNUWrLBKKbAsPFFk",
   },
   personal: {

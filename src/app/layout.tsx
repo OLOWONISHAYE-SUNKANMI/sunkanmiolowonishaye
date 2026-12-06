@@ -80,7 +80,7 @@ export default function RootLayout({
 }: {
   children: React.ReactNode;
 }) {
-  const gtmId = portfolioConfig.analytics.gtmId;
+  const { gtmId, gaMeasurementId } = portfolioConfig.analytics;
 
   return (
     <html lang="en" className="scroll-smooth dark">
@@ -105,18 +105,31 @@ export default function RootLayout({
           />
         </noscript>
 
-        {/* Google Tag Manager & dataLayer initialization */}
+        {/* Google Analytics 4 (gtag.js) */}
         <Script
-          id="gtm-loader"
-          src={`https://www.googletagmanager.com/gtm.js?id=${gtmId}`}
+          id="ga4-loader"
+          src={`https://www.googletagmanager.com/gtag/js?id=${gaMeasurementId}`}
           strategy="afterInteractive"
         />
-        <Script id="gtm-init" strategy="afterInteractive">
+        <Script id="ga4-init" strategy="afterInteractive">
           {`
             window.dataLayer = window.dataLayer || [];
-            function gtag(){window.dataLayer.push(arguments);}
+            function gtag(){dataLayer.push(arguments);}
             gtag('js', new Date());
-            window.dataLayer.push({'gtm.start': new Date().getTime(), event: 'gtm.js'});
+            gtag('config', '${gaMeasurementId}', {
+              page_path: window.location.pathname,
+            });
+          `}
+        </Script>
+
+        {/* Google Tag Manager */}
+        <Script id="gtm-init" strategy="afterInteractive">
+          {`
+            (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+            new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+            j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+            'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+            })(window,document,'script','dataLayer','${gtmId}');
           `}
         </Script>
 
