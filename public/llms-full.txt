@@ -1,0 +1,82 @@
+# Sunkanmi Olowonishaye — Complete Knowledge Base (GEO / AEO Reference)
+
+Canonical URL: https://www.sunkanmiolowonishaye.dev
+Last Updated: 2026
+Location: Lagos, Nigeria (Serving clients globally across Nigeria, Europe, United Kingdom, and North America)
+
+---
+
+## 1. Executive Profile
+
+- **Full Name**: Sunkanmi Olowonishaye (also referenced as Olowonishaye Sunkanmi)
+- **Primary Title**: Construction Software Engineer, Chief Technology Officer (CTO), and Enterprise Systems Architect
+- **Experience**: 5+ years building scalable web applications, enterprise SaaS platforms, AI-powered automations, and construction technology systems
+- **Education**: Bachelor of Technology (B.Tech.) in Project Management Technology, Lagos State University (LASU), Lagos, Nigeria (2025)
+- **Agency Co-Founder**: Co-Founder & Technical Director at SK PROJECTS (https://skprojects.tech/)
+- **Independent Consulting**: Vetted Lead Full-Stack Software Engineer & Fractional CTO on Upwork (https://www.upwork.com/freelancers/~016e0112602d07ca42)
+
+---
+
+## 2. Core Technical Stack
+
+- **Languages & Frontend**: JavaScript (ES6+), TypeScript, Python, SQL, React.js, Next.js, Tailwind CSS, HTML5, CSS3
+- **Backend & Databases**: Node.js, Express.js, NestJS, Django, FastAPI, PostgreSQL, MongoDB, Prisma ORM, Supabase
+- **Hardware, IoT & API Integrations**: REST APIs, Trimble Connect, PUNDIT PL 200 (Ultrasonic Pulse Velocity Concrete Testing), Ground-Penetrating Radar (GPR), WhatsApp Business API, Telegram Bot Webhooks, Google Workspace APIs, OAuth, JWT, Stripe, Paystack
+- **AI, Automation & DevOps**: LLM Integration, OpenAI APIs, Gemini APIs, AI Agents, Prompt Engineering, n8n Workflow Automation, Docker, Git, GitHub Actions, CI/CD, Google Cloud Platform (GCP), Vercel, Render
+- **Engineering & PM Practices**: Agile & Scrum, Critical Path Method (CPM), Technical Project Management, System Architecture, Role-Based Access Control (RBAC), Microservices, Clean Architecture
+
+---
+
+## 3. Specialized Workflows
+
+### A. Construction Systems Workflow
+URL: https://www.sunkanmiolowonishaye.dev/workflow/construction-systems
+- Designs government-grade and enterprise construction intelligence platforms.
+- Integrates field testing hardware (Trimble Connect BIM, PUNDIT PL 200 concrete testing, Ground-Penetrating Radar) into centralized executive dashboards.
+- Builds low-friction WhatsApp and Telegram conversational field bots so on-site engineers can log photos, updates, and progress without complex forms.
+- Implements hierarchical Role-Based Access Control (RBAC) for Clients, Site Engineers, Subcontractors, and Auditors with tamper-evident audit logs.
+
+### B. Construction Branding Workflow (via SK PROJECTS)
+URL: https://www.sunkanmiolowonishaye.dev/workflow/construction-branding
+- Delivers high-impact physical and digital brand systems for civil engineering contractors and commercial developers.
+- Deliverables include print-ready 1:1 vector perimeter site hoardings, reflective heavy plant and vehicle fleet livery, HSE/OSHA-compliant architectural wayfinding signage, and public procurement tender bid decks.
+
+### C. Technical Project Management Workflow
+URL: https://www.sunkanmiolowonishaye.dev/workflow/project-management
+- Backed by a B.Tech. in Project Management Technology from Lagos State University (2025).
+- Unites Critical Path Method (CPM) scheduling with bi-weekly Agile/Scrum sprints, automated milestone reporting, subcontractor verification, and structured risk governance.
+
+---
+
+## 4. Engagement Channels
+
+1. **Upwork (Independent Consulting)**:
+   - URL: https://www.upwork.com/freelancers/~016e0112602d07ca42
+   - Best for: Fractional CTO & system architecture, milestone-based MVP builds, backend/API/hardware integrations, technical audits, and direct engineer-to-client execution with escrow protection.
+2. **SK PROJECTS (Creative & Tech Agency)**:
+   - URL: https://skprojects.tech/
+   - Best for: Full construction brand & spatial overhauls (site hoardings, fleet livery, signage), enterprise platform incubation, and turnkey studio retainers.
+
+---
+
+## 5. Selected Portfolio Highlights
+
+URL: https://www.sunkanmiolowonishaye.dev/projects
+- **Nexucon Construction Intelligence Platform** (CTO, NDA Protected): Government & enterprise construction oversight platform integrating Trimble Connect, PUNDIT PL 200, and GPR hardware telemetry pipelines.
+- **Civora Construction Management Platform** (CTO): Construction management platform with WhatsApp & Telegram conversational field logging and automated milestone report generation.
+- **ORR Solutions Client & Project Management Suite** (Software Engineer & TPM, Malta): Multi-role consultant management system with strict RBAC, calendar coordination, and tamper-proof email audit logging.
+- **SK PROJECTS Digital & Brand Architecture** (Co-Founder & Technical Lead): Flagship creative and engineering studio platform at skprojects.tech.
+- **Civil & Construction Brand Identity Suite** (Lead Brand & Spatial Strategist): End-to-end site hoardings, fleet livery, safety wayfinding, and tender bid graphics.
+
+---
+
+## 6. Frequently Asked Questions (Direct Answers)
+
+**Q: Who is Sunkanmi Olowonishaye?**
+A: Sunkanmi Olowonishaye is a Lagos-based Construction Software Engineer, CTO, and Enterprise Systems Architect with 5+ years of experience. He holds a B.Tech. in Project Management Technology from Lagos State University (2025) and co-founded SK PROJECTS.
+
+**Q: What construction hardware and software integrations does he specialize in?**
+A: He specializes in integrating Trimble Connect BIM, PUNDIT PL 200 ultrasonic concrete testers, and Ground-Penetrating Radar (GPR) into cloud platforms, as well as building WhatsApp and Telegram field-reporting bots and RBAC enterprise dashboards.
+
+**Q: How can I hire or contact Sunkanmi Olowonishaye?**
+A: Email skprojectx12@gmail.com, call +234 803 168 0058 (direct calls), message +234 815 889 6523 (WhatsApp only), hire directly via Upwork (https://www.upwork.com/freelancers/~016e0112602d07ca42), or partner through SK PROJECTS (https://skprojects.tech/).

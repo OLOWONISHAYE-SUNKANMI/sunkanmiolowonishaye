@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Navbar from "@/components/Navbar";
+import BreadcrumbJsonLd from "@/components/BreadcrumbJsonLd";
 import Footer from "@/components/Footer";
 import AgencyBanner from "@/components/AgencyBanner";
 import { portfolioConfig } from "@/data/portfolioData";
@@ -29,6 +30,7 @@ export default function AgencyPage() {
 
   return (
     <div className="flex min-h-screen flex-col bg-zinc-950 text-zinc-100">
+      <BreadcrumbJsonLd items={[{ name: "SK PROJECTS Agency", path: "/agency" }]} />
       <Navbar />
 
       <main className="flex-1">

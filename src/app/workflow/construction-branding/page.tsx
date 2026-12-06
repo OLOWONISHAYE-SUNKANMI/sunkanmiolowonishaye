@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Navbar from "@/components/Navbar";
+import BreadcrumbJsonLd from "@/components/BreadcrumbJsonLd";
 import Footer from "@/components/Footer";
 import BrandingShowcase from "@/components/BrandingShowcase";
 import { portfolioConfig } from "@/data/portfolioData";
@@ -28,6 +29,12 @@ export const metadata: Metadata = {
 export default function ConstructionBrandingWorkflowPage() {
   return (
     <div className="flex min-h-screen flex-col bg-zinc-950 text-zinc-100">
+      <BreadcrumbJsonLd
+        items={[
+          { name: "Workflow", path: "/workflow" },
+          { name: "Construction Branding", path: "/workflow/construction-branding" },
+        ]}
+      />
       <Navbar />
 
       <main className="flex-1">

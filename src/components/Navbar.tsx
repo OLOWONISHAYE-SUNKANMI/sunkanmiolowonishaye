@@ -109,19 +109,17 @@ export default function Navbar() {
           >
             <button
               onClick={() => setWorkflowDropdownOpen(!workflowDropdownOpen)}
-              className={`flex items-center gap-1.5 text-xs font-medium transition-colors py-2 ${
-                isWorkflowActive || workflowDropdownOpen
-                  ? "text-amber-400 font-semibold"
-                  : "text-zinc-300 hover:text-zinc-100"
-              }`}
+              className={`flex items-center gap-1.5 text-xs font-medium transition-colors py-2 ${isWorkflowActive || workflowDropdownOpen
+                ? "text-amber-400 font-semibold"
+                : "text-zinc-300 hover:text-zinc-100"
+                }`}
               aria-expanded={workflowDropdownOpen}
               aria-haspopup="true"
             >
               <span>Workflow</span>
               <ChevronDown
-                className={`h-3.5 w-3.5 transition-transform duration-200 ${
-                  workflowDropdownOpen ? "rotate-180 text-amber-400" : "text-zinc-400"
-                }`}
+                className={`h-3.5 w-3.5 transition-transform duration-200 ${workflowDropdownOpen ? "rotate-180 text-amber-400" : "text-zinc-400"
+                  }`}
               />
             </button>
 
@@ -151,11 +149,10 @@ export default function Navbar() {
                           key={item.href}
                           href={item.href}
                           onClick={() => setWorkflowDropdownOpen(false)}
-                          className={`group flex items-start gap-3 rounded-lg p-2.5 transition-all ${
-                            isActive
-                              ? "bg-zinc-800/90 text-zinc-100"
-                              : "hover:bg-zinc-900/90 text-zinc-300"
-                          }`}
+                          className={`group flex items-start gap-3 rounded-lg p-2.5 transition-all ${isActive
+                            ? "bg-zinc-800/90 text-zinc-100"
+                            : "hover:bg-zinc-900/90 text-zinc-300"
+                            }`}
                         >
                           <div
                             className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border ${item.color} transition-transform group-hover:scale-105`}
@@ -165,11 +162,10 @@ export default function Navbar() {
                           <div className="flex flex-col">
                             <div className="flex items-center gap-2">
                               <span
-                                className={`text-xs font-semibold ${
-                                  isActive
-                                    ? "text-amber-400"
-                                    : "text-zinc-200 group-hover:text-amber-400"
-                                } transition-colors`}
+                                className={`text-xs font-semibold ${isActive
+                                  ? "text-amber-400"
+                                  : "text-zinc-200 group-hover:text-amber-400"
+                                  } transition-colors`}
                               >
                                 {item.title}
                               </span>
@@ -211,11 +207,10 @@ export default function Navbar() {
               <Link
                 key={link.href}
                 href={link.href}
-                className={`text-xs font-medium transition-colors ${
-                  isActive
-                    ? "text-amber-400 font-semibold"
-                    : "text-zinc-300 hover:text-zinc-100"
-                }`}
+                className={`text-xs font-medium transition-colors ${isActive
+                  ? "text-amber-400 font-semibold"
+                  : "text-zinc-300 hover:text-zinc-100"
+                  }`}
               >
                 {link.label}
               </Link>
@@ -236,11 +231,10 @@ export default function Navbar() {
           {/* Partnership Badge Button */}
           <Link
             href="/partnership"
-            className={`group flex items-center gap-1.5 rounded-full border px-3.5 py-1 text-xs font-medium transition-all ${
-              pathname === "/partnership"
-                ? "border-amber-400 bg-amber-500/25 text-amber-300"
-                : "border-amber-500/30 bg-amber-500/10 text-amber-300 hover:bg-amber-500/20 hover:border-amber-400"
-            }`}
+            className={`group flex items-center gap-1.5 rounded-full border px-3.5 py-1 text-xs font-medium transition-all ${pathname === "/partnership"
+              ? "border-amber-400 bg-amber-500/25 text-amber-300"
+              : "border-amber-500/30 bg-amber-500/10 text-amber-300 hover:bg-amber-500/20 hover:border-amber-400"
+              }`}
           >
             <Handshake className="h-3.5 w-3.5 text-amber-400" />
             <span>Partnership</span>
@@ -290,9 +284,8 @@ export default function Navbar() {
                   <span>Workflow Capabilities</span>
                 </div>
                 <ChevronDown
-                  className={`h-4 w-4 text-zinc-400 transition-transform ${
-                    mobileWorkflowOpen ? "rotate-180 text-amber-400" : ""
-                  }`}
+                  className={`h-4 w-4 text-zinc-400 transition-transform ${mobileWorkflowOpen ? "rotate-180 text-amber-400" : ""
+                    }`}
                 />
               </button>
 
@@ -315,11 +308,10 @@ export default function Navbar() {
                         key={item.href}
                         href={item.href}
                         onClick={() => setMobileMenuOpen(false)}
-                        className={`flex items-start gap-2.5 rounded-md p-2 text-xs transition-colors ${
-                          isActive
-                            ? "bg-zinc-800 text-amber-400 font-semibold"
-                            : "text-zinc-300 hover:bg-zinc-800/60 hover:text-zinc-100"
-                        }`}
+                        className={`flex items-start gap-2.5 rounded-md p-2 text-xs transition-colors ${isActive
+                          ? "bg-zinc-800 text-amber-400 font-semibold"
+                          : "text-zinc-300 hover:bg-zinc-800/60 hover:text-zinc-100"
+                          }`}
                       >
                         <Icon className="h-4 w-4 shrink-0 mt-0.5 text-zinc-400" />
                         <div>
@@ -341,11 +333,10 @@ export default function Navbar() {
                 key={link.href}
                 href={link.href}
                 onClick={() => setMobileMenuOpen(false)}
-                className={`text-sm font-medium py-1 ${
-                  pathname === link.href
-                    ? "text-amber-400 font-semibold"
-                    : "text-zinc-300 hover:text-amber-400"
-                }`}
+                className={`text-sm font-medium py-1 ${pathname === link.href
+                  ? "text-amber-400 font-semibold"
+                  : "text-zinc-300 hover:text-amber-400"
+                  }`}
               >
                 {link.label}
               </Link>

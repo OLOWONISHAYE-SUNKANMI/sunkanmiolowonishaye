@@ -6,6 +6,7 @@ import ProjectsSection from "@/components/ProjectsSection";
 import BrandingShowcase from "@/components/BrandingShowcase";
 import ServicesSection from "@/components/ServicesSection";
 import AboutSection from "@/components/AboutSection";
+import FaqSection from "@/components/FaqSection";
 import ContactSection from "@/components/ContactSection";
 import Footer from "@/components/Footer";
 import ScrollReveal from "@/components/ScrollReveal";
@@ -38,6 +39,10 @@ export default function Home() {
 
         <ScrollReveal>
           <AboutSection isHomepage={true} />
+        </ScrollReveal>
+
+        <ScrollReveal>
+          <FaqSection />
         </ScrollReveal>
 
         <ScrollReveal>

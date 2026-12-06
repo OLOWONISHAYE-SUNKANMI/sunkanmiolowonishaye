@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Navbar from "@/components/Navbar";
+import BreadcrumbJsonLd from "@/components/BreadcrumbJsonLd";
 import Footer from "@/components/Footer";
 import { portfolioConfig } from "@/data/portfolioData";
 import {
@@ -131,6 +132,7 @@ export default function WorkflowHubPage() {
 
   return (
     <div className="min-h-screen bg-zinc-950 text-zinc-100 selection:bg-amber-400 selection:text-zinc-950">
+      <BreadcrumbJsonLd items={[{ name: "Workflow", path: "/workflow" }]} />
       <Navbar />
 
       <main className="py-16 sm:py-24">

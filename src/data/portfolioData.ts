@@ -41,8 +41,18 @@ export interface TimelineItem {
   badge?: string;
 }
 
+export interface FaqItem {
+  question: string;
+  answer: string;
+  category: string;
+}
+
 export const portfolioConfig = {
-  siteUrl: "https://skprojects.tech", // Base domain for canonical tags & sitemap
+  siteUrl: "https://www.sunkanmiolowonishaye.dev", // Primary canonical domain
+  analytics: {
+    gtmId: "GTM-W5DZPK72",
+    googleSiteVerification: "o8-NJyhcQPkFJexiiN-LzgsmZF8fNUWrLBKKbAsPFFk",
+  },
   personal: {
     name: "Sunkanmi Olowonishaye",
     role: "Software Engineer & CTO | Construction Tech & Enterprise Systems Architect",
@@ -160,16 +170,15 @@ export const portfolioConfig = {
   seo: {
     title: "Sunkanmi Olowonishaye | Construction Software Engineer & CTO | SK PROJECTS",
     description:
-      "Official portfolio of Sunkanmi Olowonishaye: CTO & Software Engineer specializing in construction intelligence platforms (Nexucon, Civora), hardware integrations (Trimble Connect, PUNDIT PL 200, GPR), and construction branding via SK PROJECTS.",
+      "Official portfolio of Sunkanmi Olowonishaye — Construction Software Engineer, CTO, and Enterprise Systems Architect. Specializing in construction intelligence platforms, IoT hardware integrations (Trimble Connect, PUNDIT PL 200, GPR), WhatsApp/Telegram field bots, technical project management, and construction branding via SK PROJECTS.",
     keywords: [
+      "Sunkanmi Olowonishaye",
+      "Olowonishaye Sunkanmi",
+      "sunkanmiolowonishaye.dev",
       "Construction Software Engineer",
       "Construction Management System",
       "Construction Technology CTO",
-      "Sunkanmi Olowonishaye",
-      "Olowonishaye Sunkanmi",
       "SK PROJECTS",
-      "Nexucon CTO",
-      "Civora Construction Platform",
       "Trimble Connect Integration",
       "PUNDIT PL 200 Integration",
       "Ground Penetrating Radar GPR Software",
@@ -180,8 +189,50 @@ export const portfolioConfig = {
       "Enterprise SaaS Architect Lagos",
       "Role Based Access Control RBAC Construction",
       "Project Management Technology LASU",
+      "Fractional CTO Nigeria",
+      "Upwork Construction Software Engineer",
     ],
   },
+
+  // AEO / GEO Citation-Ready Frequently Asked Questions (Homepage & FAQPage Schema)
+  faqs: [
+    {
+      category: "Identity & Credentials",
+      question: "Who is Sunkanmi Olowonishaye?",
+      answer:
+        "Sunkanmi Olowonishaye is a Lagos-based Construction Software Engineer, Chief Technology Officer (CTO), and Enterprise Systems Architect with 5+ years of experience. He holds a B.Tech. in Project Management Technology from Lagos State University (2025) and co-founded SK PROJECTS, bridging civil construction operations with scalable software, IoT telemetry, and industrial branding.",
+    },
+    {
+      category: "Construction Systems",
+      question: "What construction software and hardware telemetry systems does Sunkanmi Olowonishaye build?",
+      answer:
+        "He engineers government-grade and enterprise construction intelligence platforms featuring real-time hardware telemetry pipelines for Trimble Connect BIM models, PUNDIT PL 200 ultrasonic concrete testers, and Ground-Penetrating Radar (GPR) units, alongside conversational WhatsApp and Telegram field-reporting bots, automated PDF milestone engines, and fine-grained Role-Based Access Control (RBAC).",
+    },
+    {
+      category: "Engagement Models",
+      question: "Should I hire Sunkanmi Olowonishaye on Upwork or partner through SK PROJECTS?",
+      answer:
+        "Hire Sunkanmi directly on Upwork for independent Fractional CTO advisory, full-stack engineering (Next.js, TypeScript, Node.js, FastAPI, PostgreSQL), API integrations, and milestone-based MVP builds. Partner with SK PROJECTS (skprojects.tech) when you need a full multidisciplinary studio for construction branding, site hoardings, fleet livery, and turnkey digital product delivery.",
+    },
+    {
+      category: "Construction Branding",
+      question: "What construction branding deliverables are provided via SK PROJECTS?",
+      answer:
+        "Through SK PROJECTS, Sunkanmi delivers print-ready vector brand systems engineered for civil contractors and developers—including modular perimeter site hoardings, reflective heavy plant and vehicle fleet livery, HSE/OSHA-compliant architectural wayfinding signage, and executive public procurement bid and tender decks.",
+    },
+    {
+      category: "Project Management",
+      question: "How does Sunkanmi Olowonishaye approach Technical Project Management?",
+      answer:
+        "Grounded in a B.Tech. in Project Management Technology (LASU), his workflow combines Critical Path Method (CPM) scheduling with bi-weekly Agile/Scrum sprints, automated stakeholder milestone reporting, tamper-evident audit trails, and structured risk governance to align engineering teams with on-site field operations.",
+    },
+    {
+      category: "Contact & Availability",
+      question: "How can I contact Sunkanmi Olowonishaye for a project or CTO consultation?",
+      answer:
+        "You can reach Sunkanmi directly via email at skprojectx12@gmail.com, by direct phone call on 08031680058 (+234 803 168 0058), via WhatsApp messaging on 08158896523 (+234 815 889 6523), or by initiating a contract through his verified Upwork profile.",
+    },
+  ] as FaqItem[],
 
   // Core Technical Skills Categorized from CV
   skillCategories: [

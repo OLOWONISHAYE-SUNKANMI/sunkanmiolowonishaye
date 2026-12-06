@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Navbar from "@/components/Navbar";
+import BreadcrumbJsonLd from "@/components/BreadcrumbJsonLd";
 import Footer from "@/components/Footer";
 import SystemsDeepDive from "@/components/SystemsDeepDive";
 import { portfolioConfig } from "@/data/portfolioData";
@@ -69,6 +70,12 @@ export default function ConstructionSystemsWorkflowPage() {
 
   return (
     <div className="flex min-h-screen flex-col bg-zinc-950 text-zinc-100">
+      <BreadcrumbJsonLd
+        items={[
+          { name: "Workflow", path: "/workflow" },
+          { name: "Construction Systems", path: "/workflow/construction-systems" },
+        ]}
+      />
       <Navbar />
 
       <main className="flex-1">

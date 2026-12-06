@@ -1,0 +1,37 @@
+# Sunkanmi Olowonishaye
+
+> Construction Software Engineer, Chief Technology Officer (CTO), and Enterprise Systems Architect based in Lagos, Nigeria. Co-Founder of SK PROJECTS (skprojects.tech) and B.Tech. in Project Management Technology graduate (Lagos State University, 2025).
+
+Official Website: https://www.sunkanmiolowonishaye.dev
+Full Context for LLMs: https://www.sunkanmiolowonishaye.dev/llms-full.txt
+Sitemap: https://www.sunkanmiolowonishaye.dev/sitemap.xml
+
+## Core Expertise
+
+- **Construction Intelligence & IoT Telemetry**: Full-stack web platforms connecting field inspection hardware including Trimble Connect BIM, PUNDIT PL 200 ultrasonic concrete testers, and Ground-Penetrating Radar (GPR).
+- **Conversational Field Automation (Chat-Ops)**: WhatsApp Business API and Telegram bot pipelines for instant on-site reporting, daily diaries, and automated PDF milestone distribution.
+- **Enterprise SaaS & Governance**: Multi-tenant architectures, granular Role-Based Access Control (RBAC), email audit logging, and CI/CD cloud deployments (Next.js, TypeScript, Node.js, FastAPI, Django, PostgreSQL, Docker, GCP).
+- **Technical Project Management**: B.Tech. in Project Management Technology (LASU, 2025), Agile/Scrum sprint delivery, Critical Path Method (CPM) scheduling, and stakeholder risk governance.
+- **Construction & Industrial Branding (via SK PROJECTS)**: Modular site perimeter hoardings, heavy plant & vehicle fleet livery, HSE/OSHA wayfinding signage, and public procurement tender bid decks.
+
+## Primary Pages
+
+- [Home & Overview](https://www.sunkanmiolowonishaye.dev/): Executive summary, technical skills inventory, services, FAQ, and direct contact.
+- [Workflow Hub](https://www.sunkanmiolowonishaye.dev/workflow): Overview of the three specialized execution frameworks.
+- [Construction Systems Workflow](https://www.sunkanmiolowonishaye.dev/workflow/construction-systems): IoT telemetry pipelines (Trimble Connect, PUNDIT PL 200, GPR), field bots, and enterprise RBAC.
+- [Construction Branding Workflow](https://www.sunkanmiolowonishaye.dev/workflow/construction-branding): Site hoardings, fleet livery, safety wayfinding, and tender decks via SK PROJECTS.
+- [Project Management Workflow](https://www.sunkanmiolowonishaye.dev/workflow/project-management): Technical PM methodologies, LASU B.Tech. credentials, Agile & CPM delivery.
+- [Portfolio & Case Studies](https://www.sunkanmiolowonishaye.dev/projects): Selected software platforms, NDA-protected construction intelligence work, and branding deliverables.
+- [Partnership: Upwork & SK PROJECTS](https://www.sunkanmiolowonishaye.dev/partnership): Independent Fractional CTO / engineering contracts via Upwork vs. full creative & tech studio delivery via SK PROJECTS.
+- [About & Curriculum Vitae](https://www.sunkanmiolowonishaye.dev/about): Career timeline, education, and engineering credentials.
+- [SK PROJECTS Agency](https://www.sunkanmiolowonishaye.dev/agency): Creative and digital technology studio overview.
+- [Contact](https://www.sunkanmiolowonishaye.dev/contact): Direct email, phone call, and WhatsApp channels.
+
+## Verified Profiles & Contact
+
+- Email: skprojectx12@gmail.com
+- Direct Phone Call: +234 803 168 0058 (08031680058)
+- WhatsApp Only: +234 815 889 6523 (08158896523)
+- Upwork: https://www.upwork.com/freelancers/~016e0112602d07ca42
+- GitHub: https://github.com/OLOWONISHAYE-SUNKANMI
+- Agency: https://skprojects.tech/

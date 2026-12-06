@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Navbar from "@/components/Navbar";
+import BreadcrumbJsonLd from "@/components/BreadcrumbJsonLd";
 import Footer from "@/components/Footer";
 import { portfolioConfig } from "@/data/portfolioData";
 import {
@@ -44,6 +45,7 @@ export default function PartnershipPage() {
 
   return (
     <div className="flex min-h-screen flex-col bg-zinc-950 text-zinc-100">
+      <BreadcrumbJsonLd items={[{ name: "Partnership", path: "/partnership" }]} />
       <Navbar />
 
       <main className="flex-1">

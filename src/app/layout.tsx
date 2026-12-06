@@ -1,8 +1,16 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
+import Script from "next/script";
 import "./globals.css";
 import { portfolioConfig } from "@/data/portfolioData";
 import JsonLd from "@/components/JsonLd";
 import ScrollToTop from "@/components/ScrollToTop";
+
+export const viewport: Viewport = {
+  themeColor: "#09090b",
+  colorScheme: "dark",
+  width: "device-width",
+  initialScale: 1,
+};
 
 export const metadata: Metadata = {
   metadataBase: new URL(portfolioConfig.siteUrl),
@@ -15,10 +23,17 @@ export const metadata: Metadata = {
   authors: [{ name: portfolioConfig.personal.name, url: portfolioConfig.siteUrl }],
   creator: portfolioConfig.personal.name,
   publisher: portfolioConfig.agency.name,
+  applicationName: `${portfolioConfig.personal.name} Portfolio`,
+  category: "technology",
+  classification: "Construction Software Engineering, IoT Telemetry & Enterprise Systems Architecture",
+  referrer: "origin-when-cross-origin",
   formatDetection: {
     email: false,
     address: false,
     telephone: false,
+  },
+  verification: {
+    google: portfolioConfig.analytics.googleSiteVerification,
   },
   icons: {
     icon: [
@@ -36,7 +51,7 @@ export const metadata: Metadata = {
     title: `${portfolioConfig.personal.name} | Construction Software Engineer & CTO`,
     description: portfolioConfig.seo.description,
     url: portfolioConfig.siteUrl,
-    siteName: `${portfolioConfig.personal.name} Portfolio & SK PROJECTS`,
+    siteName: `${portfolioConfig.personal.name} — Portfolio & SK PROJECTS`,
     locale: "en_US",
     type: "website",
   },
@@ -48,9 +63,11 @@ export const metadata: Metadata = {
   robots: {
     index: true,
     follow: true,
+    nocache: false,
     googleBot: {
       index: true,
       follow: true,
+      noimageindex: false,
       "max-video-preview": -1,
       "max-image-preview": "large",
       "max-snippet": -1,
@@ -63,12 +80,46 @@ export default function RootLayout({
 }: {
   children: React.ReactNode;
 }) {
+  const gtmId = portfolioConfig.analytics.gtmId;
+
   return (
     <html lang="en" className="scroll-smooth dark">
       <head>
+        <link
+          rel="alternate"
+          type="text/plain"
+          href="/llms.txt"
+          title="LLMs.txt — AI & Generative Engine Context"
+        />
         <JsonLd />
       </head>
       <body className="min-h-screen bg-zinc-950 text-zinc-100 antialiased selection:bg-amber-500 selection:text-black">
+        {/* Google Tag Manager (noscript fallback) */}
+        <noscript>
+          <iframe
+            src={`https://www.googletagmanager.com/ns.html?id=${gtmId}`}
+            height="0"
+            width="0"
+            style={{ display: "none", visibility: "hidden" }}
+            title="Google Tag Manager"
+          />
+        </noscript>
+
+        {/* Google Tag Manager & dataLayer initialization */}
+        <Script
+          id="gtm-loader"
+          src={`https://www.googletagmanager.com/gtm.js?id=${gtmId}`}
+          strategy="afterInteractive"
+        />
+        <Script id="gtm-init" strategy="afterInteractive">
+          {`
+            window.dataLayer = window.dataLayer || [];
+            function gtag(){window.dataLayer.push(arguments);}
+            gtag('js', new Date());
+            window.dataLayer.push({'gtm.start': new Date().getTime(), event: 'gtm.js'});
+          `}
+        </Script>
+
         {children}
         <ScrollToTop />
       </body>

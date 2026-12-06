@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Navbar from "@/components/Navbar";
+import BreadcrumbJsonLd from "@/components/BreadcrumbJsonLd";
 import Footer from "@/components/Footer";
 import ContactSection from "@/components/ContactSection";
 import { Mail, Phone, MapPin, Sparkles, ArrowUpRight } from "lucide-react";
@@ -25,6 +26,7 @@ export const metadata: Metadata = {
 export default function ContactPage() {
   return (
     <div className="flex min-h-screen flex-col bg-zinc-950 text-zinc-100">
+      <BreadcrumbJsonLd items={[{ name: "Contact", path: "/contact" }]} />
       <Navbar />
 
       <main className="flex-1">

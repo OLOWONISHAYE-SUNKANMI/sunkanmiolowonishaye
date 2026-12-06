@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Navbar from "@/components/Navbar";
+import BreadcrumbJsonLd from "@/components/BreadcrumbJsonLd";
 import Footer from "@/components/Footer";
 import ProjectsSection from "@/components/ProjectsSection";
 import { portfolioConfig } from "@/data/portfolioData";
@@ -27,6 +28,7 @@ export const metadata: Metadata = {
 export default function ProjectsPage() {
   return (
     <div className="flex min-h-screen flex-col bg-zinc-950 text-zinc-100">
+      <BreadcrumbJsonLd items={[{ name: "Portfolio", path: "/projects" }]} />
       <Navbar />
 
       <main className="flex-1">
