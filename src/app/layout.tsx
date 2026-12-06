@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import Script from "next/script";
+import { Analytics } from "@vercel/analytics/next";
 import "./globals.css";
 import { portfolioConfig } from "@/data/portfolioData";
 import JsonLd from "@/components/JsonLd";
@@ -135,6 +136,7 @@ export default function RootLayout({
 
         {children}
         <ScrollToTop />
+        <Analytics />
       </body>
     </html>
   );
