@@ -5,6 +5,7 @@ import "./globals.css";
 import { portfolioConfig } from "@/data/portfolioData";
 import JsonLd from "@/components/JsonLd";
 import ScrollToTop from "@/components/ScrollToTop";
+import FloatingContactWidget from "@/components/FloatingContactWidget";
 
 export const viewport: Viewport = {
   themeColor: "#09090b",
@@ -135,6 +136,7 @@ export default function RootLayout({
         </Script>
 
         {children}
+        <FloatingContactWidget />
         <ScrollToTop />
         <Analytics />
       </body>

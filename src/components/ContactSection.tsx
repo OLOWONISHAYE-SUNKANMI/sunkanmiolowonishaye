@@ -5,6 +5,7 @@ import { portfolioConfig } from "@/data/portfolioData";
 import { Mail, PhoneCall, MapPin, Send, CheckCircle2, ArrowUpRight, Sparkles, Loader2, AlertCircle } from "lucide-react";
 import GithubIcon from "@/components/GithubIcon";
 import WhatsAppIcon from "@/components/WhatsAppIcon";
+import { trackLeadEvent } from "@/lib/analytics";
 
 export default function ContactSection() {
   const { personal, agency } = portfolioConfig;
@@ -39,6 +40,10 @@ export default function ContactSection() {
       }
 
       setIsSubmitted(true);
+      trackLeadEvent("contact_form_submit", {
+        subject: formData.subject,
+        location: "contact_section",
+      });
     } catch {
       setErrorMessage(
         "Network error while sending your inquiry. Please check your connection or email info@sunkanmiolowonishaye.dev directly."
@@ -69,6 +74,7 @@ export default function ContactSection() {
             <div className="mt-8 grid grid-cols-1 sm:grid-cols-3 gap-2.5">
               <a
                 href={personal.emailUrl}
+                onClick={() => trackLeadEvent("email_click", { location: "contact_quick_bar" })}
                 className="flex items-center justify-center gap-2 rounded-xl bg-amber-500 px-3.5 py-3 text-xs font-bold uppercase tracking-wider text-zinc-950 transition-all hover:bg-amber-400 active:scale-95 shadow-md shadow-amber-500/10 text-center"
               >
                 <Mail className="h-4 w-4" />
@@ -79,6 +85,7 @@ export default function ContactSection() {
                 href={personal.whatsappUrl}
                 target="_blank"
                 rel="noopener noreferrer"
+                onClick={() => trackLeadEvent("whatsapp_click", { location: "contact_quick_bar" })}
                 className="flex items-center justify-center gap-2 rounded-xl bg-emerald-500 px-3.5 py-3 text-xs font-bold uppercase tracking-wider text-zinc-950 transition-all hover:bg-emerald-400 active:scale-95 shadow-md shadow-emerald-500/10 text-center"
               >
                 <WhatsAppIcon className="h-4 w-4" />
@@ -87,6 +94,7 @@ export default function ContactSection() {
 
               <a
                 href={personal.phoneCallUrl}
+                onClick={() => trackLeadEvent("phone_call_click", { location: "contact_quick_bar" })}
                 className="flex items-center justify-center gap-2 rounded-xl bg-cyan-500 px-3.5 py-3 text-xs font-bold uppercase tracking-wider text-zinc-950 transition-all hover:bg-cyan-400 active:scale-95 shadow-md shadow-cyan-500/10 text-center"
               >
                 <PhoneCall className="h-4 w-4" />
@@ -190,6 +198,7 @@ export default function ContactSection() {
                 href={personal.upwork}
                 target="_blank"
                 rel="noopener noreferrer"
+                onClick={() => trackLeadEvent("upwork_click", { location: "contact_section" })}
                 className="flex items-center justify-between rounded-xl border border-zinc-800 bg-zinc-900/60 p-4 transition-colors hover:border-cyan-400 hover:bg-zinc-900"
               >
                 <div className="flex items-center gap-3.5">
@@ -218,6 +227,7 @@ export default function ContactSection() {
                   href={agency.websiteUrl}
                   target="_blank"
                   rel="noopener noreferrer"
+                  onClick={() => trackLeadEvent("agency_click", { location: "contact_section" })}
                   className="mt-4 inline-flex items-center gap-1.5 rounded-lg bg-amber-500 px-4 py-2 text-xs font-bold uppercase tracking-wider text-zinc-950 hover:bg-amber-400 transition-colors"
                 >
                   <span>Visit {agency.websiteUrl.replace("https://", "").replace("/", "")}</span>

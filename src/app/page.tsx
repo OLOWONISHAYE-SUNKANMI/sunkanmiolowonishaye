@@ -5,6 +5,7 @@ import TechnicalSkillsSection from "@/components/TechnicalSkillsSection";
 import ProjectsSection from "@/components/ProjectsSection";
 import BrandingShowcase from "@/components/BrandingShowcase";
 import ServicesSection from "@/components/ServicesSection";
+import MidPageCtaStrip from "@/components/MidPageCtaStrip";
 import AboutSection from "@/components/AboutSection";
 import FaqSection from "@/components/FaqSection";
 import ContactSection from "@/components/ContactSection";
@@ -35,6 +36,10 @@ export default function Home() {
 
         <ScrollReveal>
           <ServicesSection />
+        </ScrollReveal>
+
+        <ScrollReveal>
+          <MidPageCtaStrip />
         </ScrollReveal>
 
         <ScrollReveal>
