@@ -61,11 +61,21 @@ export async function POST(request: Request) {
     }
 
     const resend = new Resend(apiKey);
-    const fromAddress =
-      process.env.CONTACT_FROM_EMAIL ||
-      "Sunkanmi Olowonishaye <info@sunkanmiolowonishaye.dev>";
-    const toAddress =
-      process.env.CONTACT_TO_EMAIL || "info@sunkanmiolowonishaye.dev";
+    const cleanEnvValue = (val?: string) =>
+      (val || "").trim().replace(/^["']+|["']+$/g, "").trim();
+
+    const rawFrom = cleanEnvValue(process.env.CONTACT_FROM_EMAIL);
+    const rawTo = cleanEnvValue(process.env.CONTACT_TO_EMAIL);
+
+    const isValidFrom =
+      EMAIL_REGEX.test(rawFrom) || /^[^<>]+<[^\s@]+@[^\s@]+\.[^\s@]+>$/.test(rawFrom);
+
+    const fromAddress = isValidFrom
+      ? rawFrom
+      : "Sunkanmi Olowonishaye <info@sunkanmiolowonishaye.dev>";
+    const toAddress = EMAIL_REGEX.test(rawTo)
+      ? rawTo
+      : "info@sunkanmiolowonishaye.dev";
 
     const safeName = escapeHtml(name);
     const safeEmail = escapeHtml(email);
