@@ -62,8 +62,8 @@ export const portfolioConfig = {
     bio: "Software Engineer and technical leader with 5+ years of experience building scalable web platforms, enterprise SaaS, and AI-powered applications. Currently serving as CTO on construction technology products for government and industry stakeholders, combining software engineering depth with technical project management.",
     location: "Lagos, Nigeria",
     statusBadge: "CTO & Technical Architect | Available for Strategic Engagements",
-    contactEmail: "skprojectx12@gmail.com",
-    emailUrl: "mailto:skprojectx12@gmail.com?subject=Project%20Inquiry%20-%20Sunkanmi%20Olowonishaye",
+    contactEmail: "info@sunkanmiolowonishaye.dev",
+    emailUrl: "mailto:info@sunkanmiolowonishaye.dev?subject=Project%20Inquiry%20-%20Sunkanmi%20Olowonishaye",
     phone: "08031680058",
     phoneCallUrl: "tel:+2348031680058",
     whatsapp: "08158896523",
@@ -84,7 +84,7 @@ export const portfolioConfig = {
     socials: [
       { name: "WhatsApp (08158896523)", url: "https://wa.me/2348158896523?text=Hello%20Sunkanmi,%20I'm%20reaching%20out%20from%20your%20portfolio.", icon: "MessageCircle" },
       { name: "Direct Call (08031680058)", url: "tel:+2348031680058", icon: "PhoneCall" },
-      { name: "Email", url: "mailto:skprojectx12@gmail.com?subject=Project%20Inquiry%20-%20Sunkanmi%20Olowonishaye", icon: "Mail" },
+      { name: "Email", url: "mailto:info@sunkanmiolowonishaye.dev?subject=Project%20Inquiry%20-%20Sunkanmi%20Olowonishaye", icon: "Mail" },
       { name: "GitHub", url: "https://github.com/OLOWONISHAYE-SUNKANMI", icon: "Github" },
       { name: "Upwork Profile", url: "https://www.upwork.com/freelancers/~016e0112602d07ca42", icon: "Briefcase" },
       { name: "SK PROJECTS", url: "https://skprojects.tech/", icon: "Globe" },
@@ -232,7 +232,7 @@ export const portfolioConfig = {
       category: "Contact & Availability",
       question: "How can I contact Sunkanmi Olowonishaye for a project or CTO consultation?",
       answer:
-        "You can reach Sunkanmi directly via email at skprojectx12@gmail.com, by direct phone call on 08031680058 (+234 803 168 0058), via WhatsApp messaging on 08158896523 (+234 815 889 6523), or by initiating a contract through his verified Upwork profile.",
+        "You can reach Sunkanmi directly via email at info@sunkanmiolowonishaye.dev, by direct phone call on 08031680058 (+234 803 168 0058), via WhatsApp messaging on 08158896523 (+234 815 889 6523), or by initiating a contract through his verified Upwork profile.",
     },
   ] as FaqItem[],
 

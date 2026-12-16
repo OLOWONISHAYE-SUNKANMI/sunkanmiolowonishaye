@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { portfolioConfig } from "@/data/portfolioData";
-import { Mail, PhoneCall, MapPin, Send, CheckCircle2, ArrowUpRight, Sparkles, MessageCircle, MessageSquare } from "lucide-react";
+import { Mail, PhoneCall, MapPin, Send, CheckCircle2, ArrowUpRight, Sparkles, Loader2, AlertCircle } from "lucide-react";
 import GithubIcon from "@/components/GithubIcon";
 import WhatsAppIcon from "@/components/WhatsAppIcon";
 
@@ -13,12 +13,39 @@ export default function ContactSection() {
     email: "",
     subject: "Construction Intelligence & IoT Systems",
     message: "",
+    website: "", // honeypot field
   });
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [errorMessage, setErrorMessage] = useState<string | null>(null);
   const [isSubmitted, setIsSubmitted] = useState(false);
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    setIsSubmitted(true);
+    setErrorMessage(null);
+    setIsSubmitting(true);
+
+    try {
+      const response = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(formData),
+      });
+
+      const data = await response.json();
+
+      if (!response.ok) {
+        setErrorMessage(data.error || "Something went wrong. Please try again.");
+        return;
+      }
+
+      setIsSubmitted(true);
+    } catch {
+      setErrorMessage(
+        "Network error while sending your inquiry. Please check your connection or email info@sunkanmiolowonishaye.dev directly."
+      );
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   return (
@@ -212,12 +239,15 @@ export default function ContactSection() {
                     Message Sent Successfully
                   </h3>
                   <p className="mt-2 text-sm text-zinc-400 max-w-md mx-auto">
-                    Thank you for reaching out, Sunkanmi Olowonishaye or the team at {agency.name} will respond within 24 hours.
+                    Thank you for reaching out. A confirmation email has been sent to{" "}
+                    <span className="text-zinc-200 font-medium">{formData.email}</span>, and Sunkanmi Olowonishaye will respond from{" "}
+                    <span className="text-amber-400 font-mono text-xs">{personal.contactEmail}</span> within 24 hours.
                   </p>
                   <button
                     onClick={() => {
                       setIsSubmitted(false);
-                      setFormData({ name: "", email: "", subject: "Construction Intelligence & IoT Systems", message: "" });
+                      setErrorMessage(null);
+                      setFormData({ name: "", email: "", subject: "Construction Intelligence & IoT Systems", message: "", website: "" });
                     }}
                     className="mt-6 rounded-lg border border-zinc-800 px-4 py-2 text-xs font-semibold text-zinc-300 hover:bg-zinc-800"
                   >
@@ -229,6 +259,28 @@ export default function ContactSection() {
                   <h3 className="text-lg font-bold text-zinc-100">
                     Send a Project or Advisory Inquiry
                   </h3>
+
+                  {/* Hidden honeypot field for spam protection */}
+                  <input
+                    type="text"
+                    name="website"
+                    tabIndex={-1}
+                    autoComplete="off"
+                    value={formData.website}
+                    onChange={(e) => setFormData({ ...formData, website: e.target.value })}
+                    className="hidden"
+                    aria-hidden="true"
+                  />
+
+                  {errorMessage && (
+                    <div
+                      role="alert"
+                      className="flex items-start gap-2.5 rounded-xl border border-red-500/30 bg-red-500/10 p-3.5 text-xs text-red-300"
+                    >
+                      <AlertCircle className="h-4 w-4 shrink-0 mt-0.5 text-red-400" />
+                      <span>{errorMessage}</span>
+                    </div>
+                  )}
 
                   <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                     <div>
@@ -292,10 +344,20 @@ export default function ContactSection() {
 
                   <button
                     type="submit"
-                    className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-amber-500 py-3 text-xs font-bold uppercase tracking-wider text-zinc-950 transition-all hover:bg-amber-400 active:scale-[0.99] shadow-lg shadow-amber-500/10"
+                    disabled={isSubmitting}
+                    className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-amber-500 py-3 text-xs font-bold uppercase tracking-wider text-zinc-950 transition-all hover:bg-amber-400 active:scale-[0.99] shadow-lg shadow-amber-500/10 disabled:opacity-60 disabled:cursor-not-allowed"
                   >
-                    <Send className="h-4 w-4" />
-                    <span>Send Inquiry to Sunkanmi</span>
+                    {isSubmitting ? (
+                      <>
+                        <Loader2 className="h-4 w-4 animate-spin" />
+                        <span>Sending Inquiry...</span>
+                      </>
+                    ) : (
+                      <>
+                        <Send className="h-4 w-4" />
+                        <span>Send Inquiry to Sunkanmi</span>
+                      </>
+                    )}
                   </button>
 
                   <p className="text-[11px] text-zinc-500 text-center">
