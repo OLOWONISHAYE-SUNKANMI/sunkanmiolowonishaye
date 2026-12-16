@@ -59,12 +59,12 @@ URL: https://www.sunkanmiolowonishaye.dev/workflow/project-management
 
 ---
 
-## 5. Selected Portfolio Highlights
+## 5. Selected Portfolio Impact (NDA-Compliant)
 
 URL: https://www.sunkanmiolowonishaye.dev/projects
-- **Nexucon Construction Intelligence Platform** (CTO, NDA Protected): Government & enterprise construction oversight platform integrating Trimble Connect, PUNDIT PL 200, and GPR hardware telemetry pipelines.
-- **Civora Construction Management Platform** (CTO): Construction management platform with WhatsApp & Telegram conversational field logging and automated milestone report generation.
-- **ORR Solutions Client & Project Management Suite** (Software Engineer & TPM, Malta): Multi-role consultant management system with strict RBAC, calendar coordination, and tamper-proof email audit logging.
+- **Enterprise Construction Intelligence Platform** (CTO, Confidential): Multi-tenant construction oversight SaaS integrating field hardware telemetry and BIM models for 100% real-time stakeholder visibility.
+- **Field-First Construction Management SaaS** (CTO, Confidential): Construction operations platform with WhatsApp & Telegram conversational field logging achieving 98% site adoption, <30s update latency, and 100% automated milestone PDF reporting.
+- **Multi-Tenant Client & Project Management SaaS** (Software Engineer & TPM, Confidential): Enterprise SaaS for distributed consulting teams featuring strict Role-Based Access Control (RBAC), automated scheduling, and zero-loss email audit logging.
 - **SK PROJECTS Digital & Brand Architecture** (Co-Founder & Technical Lead): Flagship creative and engineering studio platform at skprojects.tech.
 - **Civil & Construction Brand Identity Suite** (Lead Brand & Spatial Strategist): End-to-end site hoardings, fleet livery, safety wayfinding, and tender bid graphics.
 

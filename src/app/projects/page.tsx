@@ -4,20 +4,19 @@ import BreadcrumbJsonLd from "@/components/BreadcrumbJsonLd";
 import Footer from "@/components/Footer";
 import ProjectsSection from "@/components/ProjectsSection";
 import { portfolioConfig } from "@/data/portfolioData";
-import { Briefcase, Lock, ArrowUpRight } from "lucide-react";
-import Link from "next/link";
+import { Briefcase, ShieldCheck, ArrowUpRight } from "lucide-react";
 
 export const metadata: Metadata = {
-  title: "Work & Project Portfolio | Construction Tech & Enterprise Systems",
+  title: "Work & Project Portfolio | Construction Tech & Enterprise SaaS",
   description:
-    "Explore projects delivered by Sunkanmi Olowonishaye: Nexucon (Government construction intelligence), Civora (Chat-ops field logging), ORR Solutions (RBAC client platform), and SK PROJECTS agency brand systems.",
+    "Explore Construction Tech and Enterprise SaaS platforms engineered by Sunkanmi Olowonishaye over 5+ years: hardware telemetry architectures, conversational field-reporting SaaS, RBAC client suites, and SK PROJECTS brand systems.",
   keywords: [
     "Construction Tech Portfolio",
-    "Nexucon",
-    "Civora",
+    "Construction SaaS Engineer",
+    "Enterprise SaaS Architecture",
     "Sunkanmi Olowonishaye Projects",
     "Construction Software Case Studies",
-    "Trimble Connect Case Study",
+    "IoT Telemetry Architecture",
     "SK PROJECTS Portfolio",
   ],
   alternates: {
@@ -38,37 +37,22 @@ export default function ProjectsPage() {
             <div className="max-w-3xl">
               <div className="inline-flex items-center gap-2 rounded-full border border-zinc-800 bg-zinc-900/90 px-3.5 py-1 text-xs font-semibold uppercase tracking-wider text-amber-400">
                 <Briefcase className="h-3.5 w-3.5" />
-                <span>Selected Works &amp; Case Studies</span>
+                <span>5+ Years • Construction &amp; SaaS Engineering Impact</span>
               </div>
               <h1 className="mt-4 text-4xl font-extrabold tracking-tight text-zinc-100 sm:text-5xl lg:text-6xl">
-                Project Portfolio &amp; Case Studies
+                Project Portfolio &amp; Architecture Impact
               </h1>
               <p className="mt-6 text-lg text-zinc-300 leading-relaxed">
-                A curated selection of construction intelligence platforms, conversational chat-ops engines, enterprise RBAC software, and industrial branding systems engineered across my career.
+                A curated overview of construction intelligence platforms, conversational field-reporting SaaS, enterprise RBAC systems, and industrial brand architectures delivered across 5+ years of engineering leadership.
               </p>
             </div>
 
-            {/* Quick Link Chips */}
-            <div className="mt-8 flex flex-wrap gap-3">
-              <a
-                href="https://nexucon.net/"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 rounded-lg border border-cyan-500/30 bg-cyan-500/10 px-3.5 py-2 text-xs font-semibold text-cyan-300 hover:bg-cyan-500/20"
-              >
-                <span>Nexucon (nexucon.net)</span>
-                <ArrowUpRight className="h-3.5 w-3.5" />
-              </a>
-
-              <a
-                href="https://amijad-civora.com/"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 rounded-lg border border-emerald-500/30 bg-emerald-500/10 px-3.5 py-2 text-xs font-semibold text-emerald-300 hover:bg-emerald-500/20"
-              >
-                <span>Civora (amijad-civora.com)</span>
-                <ArrowUpRight className="h-3.5 w-3.5" />
-              </a>
+            {/* NDA Compliance Notice & Verified Channels */}
+            <div className="mt-8 flex flex-wrap items-center gap-3">
+              <div className="inline-flex items-center gap-2 rounded-lg border border-zinc-800 bg-zinc-900/80 px-3.5 py-2 text-xs text-zinc-300">
+                <ShieldCheck className="h-4 w-4 text-emerald-400 shrink-0" />
+                <span>Client identities &amp; proprietary URLs are withheld to honor NDA agreements</span>
+              </div>
 
               <a
                 href={portfolioConfig.agency.websiteUrl}
@@ -77,6 +61,16 @@ export default function ProjectsPage() {
                 className="inline-flex items-center gap-1.5 rounded-lg border border-amber-500/30 bg-amber-500/10 px-3.5 py-2 text-xs font-semibold text-amber-300 hover:bg-amber-500/20"
               >
                 <span>SK PROJECTS (skprojects.tech)</span>
+                <ArrowUpRight className="h-3.5 w-3.5" />
+              </a>
+
+              <a
+                href={portfolioConfig.personal.upwork}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 rounded-lg border border-cyan-500/30 bg-cyan-500/10 px-3.5 py-2 text-xs font-semibold text-cyan-300 hover:bg-cyan-500/20"
+              >
+                <span>Verified Upwork Profile</span>
                 <ArrowUpRight className="h-3.5 w-3.5" />
               </a>
             </div>

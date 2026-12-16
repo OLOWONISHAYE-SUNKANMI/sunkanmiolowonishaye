@@ -106,15 +106,10 @@ export default function AboutSection({ isHomepage = false }: { isHomepage?: bool
                     {item.title}
                   </h4>
                   <div className="text-xs font-semibold text-zinc-400">
-                    {isHomepage && (item.organization === "Nexucon" || item.organization === "Civora")
-                      ? "Enterprise Construction Technology Platform"
-                      : item.organization}{" "}
-                    {item.location && `• ${item.location}`}
+                    {item.organization} {item.location && `• ${item.location}`}
                   </div>
                   <p className="mt-2 text-xs text-zinc-300 leading-relaxed">
-                    {isHomepage && (item.organization === "Nexucon" || item.organization === "Civora")
-                      ? item.description.replace("(nexucon.net)", "").replace("(amijad-civora.com)", "").replace(". Experience shared under NDA", "")
-                      : item.description}
+                    {item.description}
                   </p>
 
                   {item.bullets && item.bullets.length > 0 && (

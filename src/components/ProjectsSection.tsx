@@ -18,9 +18,7 @@ export default function ProjectsSection({ isHomepage = false }: { isHomepage?: b
   ];
 
   const sourceProjects = isHomepage
-    ? portfolioConfig.projects.filter(
-        (p) => p.id !== "nexucon-platform" && p.id !== "civora-platform"
-      )
+    ? portfolioConfig.projects.slice(0, 3)
     : portfolioConfig.projects;
 
   const filteredProjects =
@@ -289,6 +287,14 @@ export default function ProjectsSection({ isHomepage = false }: { isHomepage?: b
                       </div>
                     ))}
                   </div>
+                </div>
+              )}
+
+              {/* NDA Notice when applicable */}
+              {selectedProject.ndaProtected && selectedProject.ndaNotice && (
+                <div className="rounded-xl border border-amber-500/20 bg-amber-500/5 p-3.5 text-xs text-amber-200/90 leading-relaxed">
+                  <strong className="text-amber-300">Confidentiality Notice:</strong>{" "}
+                  {selectedProject.ndaNotice}
                 </div>
               )}
 

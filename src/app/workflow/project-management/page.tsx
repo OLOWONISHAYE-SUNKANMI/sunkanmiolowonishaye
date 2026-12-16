@@ -231,31 +231,31 @@ export default function ProjectManagementWorkflowPage() {
 
             <div className="mt-8 grid grid-cols-1 md:grid-cols-2 gap-6">
               <div className="rounded-xl border border-zinc-800 bg-zinc-900/40 p-6">
-                <span className="text-xs font-mono text-cyan-400 font-semibold">MALTA • ORR SOLUTIONS (2026)</span>
+                <span className="text-xs font-mono text-cyan-400 font-semibold">ENTERPRISE SAAS • INTERNATIONAL CONSULTING (NDA)</span>
                 <h3 className="text-lg font-bold text-zinc-100 mt-2">
-                  Client Management &amp; Role-Based Governance
+                  Multi-Tenant Client Management &amp; RBAC Governance
                 </h3>
                 <p className="mt-2 text-xs text-zinc-300 leading-relaxed">
-                  Served as Software Engineer &amp; Technical Project Manager, coordinating consultants, client meeting workflows, and tamper-evident email audit trails.
+                  Served as Software Engineer &amp; Technical Project Manager, delivering multi-role access control, automated scheduling workflows, and zero-loss email audit trails across distributed teams.
                 </p>
                 <div className="mt-4 flex flex-wrap gap-2 text-[11px]">
-                  <span className="rounded bg-zinc-800 px-2 py-0.5 text-zinc-300">RBAC Architecture</span>
-                  <span className="rounded bg-zinc-800 px-2 py-0.5 text-zinc-300">Audit Logging</span>
-                  <span className="rounded bg-zinc-800 px-2 py-0.5 text-zinc-300">Client Scheduling</span>
+                  <span className="rounded bg-zinc-800 px-2 py-0.5 text-zinc-300">100% RBAC Segregation</span>
+                  <span className="rounded bg-zinc-800 px-2 py-0.5 text-zinc-300">Tamper-Evident Audits</span>
+                  <span className="rounded bg-zinc-800 px-2 py-0.5 text-zinc-300">Agile Sprint Delivery</span>
                 </div>
               </div>
 
               <div className="rounded-xl border border-zinc-800 bg-zinc-900/40 p-6">
-                <span className="text-xs font-mono text-emerald-400 font-semibold">LAGOS, NIGERIA • CIVORA (2026)</span>
+                <span className="text-xs font-mono text-emerald-400 font-semibold">CONSTRUCTION SAAS • FIELD OPERATIONS (NDA)</span>
                 <h3 className="text-lg font-bold text-zinc-100 mt-2">
-                  Automated Milestone Reporting Engine
+                  Automated Milestone Reporting &amp; Chat-Ops Engine
                 </h3>
                 <p className="mt-2 text-xs text-zinc-300 leading-relaxed">
-                  Led engineering delivery connecting WhatsApp/Telegram site reporting with automatic milestone PDF distribution, giving stakeholders 100% progress visibility.
+                  Directed CTO-level architecture connecting WhatsApp/Telegram site reporting with automatic PDF milestone distribution—achieving 98% field adoption and &lt;30s update latency.
                 </p>
                 <div className="mt-4 flex flex-wrap gap-2 text-[11px]">
-                  <span className="rounded bg-zinc-800 px-2 py-0.5 text-zinc-300">Chat-Ops Webhooks</span>
-                  <span className="rounded bg-zinc-800 px-2 py-0.5 text-zinc-300">Automated PDF Reports</span>
+                  <span className="rounded bg-zinc-800 px-2 py-0.5 text-zinc-300">98% Field Adoption</span>
+                  <span className="rounded bg-zinc-800 px-2 py-0.5 text-zinc-300">100% Automated PDFs</span>
                   <span className="rounded bg-zinc-800 px-2 py-0.5 text-zinc-300">FastAPI &amp; PostgreSQL</span>
                 </div>
               </div>

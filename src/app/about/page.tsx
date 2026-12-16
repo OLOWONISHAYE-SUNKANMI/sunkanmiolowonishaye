@@ -11,15 +11,14 @@ import Link from "next/link";
 export const metadata: Metadata = {
   title: "About & Curriculum Vitae | Sunkanmi Olowonishaye",
   description:
-    "Curriculum Vitae and professional summary of Sunkanmi Olowonishaye: Software Engineer, CTO at Nexucon & Civora, B.Tech. in Project Management Technology from Lagos State University, with 5+ years building scalable platforms.",
+    "Curriculum Vitae and professional summary of Sunkanmi Olowonishaye: Construction & SaaS Software Engineer, CTO, and B.Tech. in Project Management Technology graduate (LASU) with 5+ years building scalable platforms.",
   keywords: [
     "Sunkanmi Olowonishaye CV",
     "Olowonishaye Sunkanmi Resume",
+    "Construction SaaS Engineer",
     "Construction CTO Lagos",
-    "Software Engineer Lagos Nigeria",
+    "Enterprise SaaS Architect Nigeria",
     "Lagos State University Project Management Technology",
-    "Nexucon CTO Experience",
-    "Civora CTO Experience",
   ],
   alternates: {
     canonical: "/about",
