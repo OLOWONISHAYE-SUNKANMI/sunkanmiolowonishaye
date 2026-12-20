@@ -111,6 +111,20 @@ body {
   will-change: transform;
 }
 
-.pause-on-hover:hover {
+.pause-on-hover:hover,
+.pause-on-hover:hover .animate-marquee-left,
+.pause-on-hover:hover .animate-marquee-right {
   animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee-left,
+  .animate-marquee-right,
+  .animate-photo-reveal,
+  .animate-fade-in-up {
+    animation: none !important;
+    transform: none !important;
+    filter: none !important;
+    opacity: 1 !important;
+  }
 }

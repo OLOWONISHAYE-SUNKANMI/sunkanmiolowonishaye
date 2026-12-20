@@ -1,16 +1,11 @@
 "use client";
 
-import { useState, useEffect } from "react";
 import Link from "next/link";
 import { portfolioConfig } from "@/data/portfolioData";
 import { ArrowUp, ArrowUpRight } from "lucide-react";
 
 export default function Footer() {
-  const [currentYear, setCurrentYear] = useState(2026);
-
-  useEffect(() => {
-    setCurrentYear(new Date().getFullYear());
-  }, []);
+  const currentYear = 2026;
 
   const scrollToTop = () => {
     window.scrollTo({ top: 0, behavior: "smooth" });
@@ -26,7 +21,7 @@ export default function Footer() {
               <Link href="/" className="font-bold text-base text-zinc-100 hover:text-amber-400 transition-colors">
                 {portfolioConfig.personal.name}
               </Link>
-              <span className="text-zinc-600">/</span>
+              <span className="text-zinc-500" aria-hidden="true">/</span>
               <a
                 href={portfolioConfig.agency.websiteUrl}
                 target="_blank"
@@ -104,7 +99,7 @@ export default function Footer() {
             </a>
           </div>
 
-          <div className="text-zinc-500">
+          <div className="text-zinc-300">
             Lagos, Nigeria • Global Remote
           </div>
         </div>

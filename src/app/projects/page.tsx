@@ -30,7 +30,7 @@ export default function ProjectsPage() {
       <BreadcrumbJsonLd items={[{ name: "Portfolio", path: "/projects" }]} />
       <Navbar />
 
-      <main className="flex-1">
+      <main id="main-content" className="flex-1">
         {/* Page Header */}
         <section className="border-b border-zinc-800/80 bg-zinc-950 py-16 sm:py-24 bg-grid-pattern">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">

@@ -1,5 +1,6 @@
 import { portfolioConfig } from "@/data/portfolioData";
 import { ArrowUpRight, CheckCircle2, Globe, Sparkles } from "lucide-react";
+import Link from "next/link";
 
 export default function AgencyBanner() {
   const { agency } = portfolioConfig;
@@ -44,12 +45,12 @@ export default function AgencyBanner() {
                   <ArrowUpRight className="h-4 w-4" />
                 </a>
 
-                <a
-                  href="#projects"
+                <Link
+                  href="/projects"
                   className="inline-flex items-center gap-2 rounded-xl border border-zinc-700 bg-zinc-800/80 px-5 py-3 text-xs font-semibold text-zinc-200 transition-colors hover:bg-zinc-700"
                 >
                   <span>View Agency Case Studies</span>
-                </a>
+                </Link>
               </div>
             </div>
 

@@ -1,8 +1,8 @@
 import { portfolioConfig } from "@/data/portfolioData";
-import { HardHat, LayoutDashboard, Palette, Cpu, CheckCircle } from "lucide-react";
+import { HardHat, LayoutDashboard, Palette, Cpu, CheckCircle, type LucideIcon } from "lucide-react";
 
 export default function ServicesSection() {
-  const iconMap: Record<string, any> = {
+  const iconMap: Record<string, LucideIcon> = {
     HardHat,
     LayoutDashboard,
     Palette,
