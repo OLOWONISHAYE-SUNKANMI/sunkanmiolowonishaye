@@ -128,8 +128,17 @@ export default function TechnicalSkillsSection() {
         </div>
       </div>
 
-      {/* Horizontal Scrolling Tracks Container */}
-      <div className="mt-14 relative w-full overflow-hidden">
+      {/* Single Semantic Skills List for Screen Readers (Prevents 3x Marquee Duplication) */}
+      <ul className="sr-only" aria-label="Technical skills inventory">
+        {[...row1, ...row2, ...row3].map((item) => (
+          <li key={`${item.cat}-${item.name}`}>
+            {item.name} ({item.cat})
+          </li>
+        ))}
+      </ul>
+
+      {/* Horizontal Scrolling Tracks Container (Visual Decorative Stream) */}
+      <div className="mt-14 relative w-full overflow-hidden" aria-hidden="true">
         {/* Left Edge Fade Mask */}
         <div className="pointer-events-none absolute inset-y-0 left-0 w-24 sm:w-48 bg-gradient-to-r from-zinc-950 via-zinc-950/80 to-transparent z-20" />
         {/* Right Edge Fade Mask */}
@@ -231,32 +240,32 @@ export default function TechnicalSkillsSection() {
         <div className="grid grid-cols-2 md:grid-cols-5 gap-3 text-left">
           <div className="rounded-xl border border-zinc-800/80 bg-zinc-900/40 p-4">
             <span className="text-[10px] font-mono uppercase tracking-wider text-cyan-400">Pillar 01</span>
-            <h4 className="text-sm font-bold text-zinc-100 mt-1">Frontend &amp; UI</h4>
-            <p className="text-[11px] text-zinc-400 mt-1">Next.js 16, TypeScript, React 19, Tailwind CSS v4, Responsive Architecture</p>
+            <h3 className="text-sm font-bold text-zinc-100 mt-1">Frontend &amp; UI</h3>
+            <p className="text-[11px] text-zinc-300 mt-1">Next.js 16, TypeScript, React 19, Tailwind CSS v4, Responsive Architecture</p>
           </div>
 
           <div className="rounded-xl border border-zinc-800/80 bg-zinc-900/40 p-4">
             <span className="text-[10px] font-mono uppercase tracking-wider text-emerald-400">Pillar 02</span>
-            <h4 className="text-sm font-bold text-zinc-100 mt-1">Backend &amp; DBs</h4>
-            <p className="text-[11px] text-zinc-400 mt-1">Node.js, FastAPI, PostgreSQL, Prisma ORM, Supabase, Microservices</p>
+            <h3 className="text-sm font-bold text-zinc-100 mt-1">Backend &amp; DBs</h3>
+            <p className="text-[11px] text-zinc-300 mt-1">Node.js, FastAPI, PostgreSQL, Prisma ORM, Supabase, Microservices</p>
           </div>
 
           <div className="rounded-xl border border-zinc-800/80 bg-zinc-900/40 p-4">
             <span className="text-[10px] font-mono uppercase tracking-wider text-amber-400">Pillar 03</span>
-            <h4 className="text-sm font-bold text-zinc-100 mt-1">Hardware &amp; IoT</h4>
-            <p className="text-[11px] text-zinc-400 mt-1">Trimble Connect, PUNDIT PL 200, Ground-Penetrating Radar, Sensor Telemetry</p>
+            <h3 className="text-sm font-bold text-zinc-100 mt-1">Hardware &amp; IoT</h3>
+            <p className="text-[11px] text-zinc-300 mt-1">Trimble Connect, PUNDIT PL 200, Ground-Penetrating Radar, Sensor Telemetry</p>
           </div>
 
           <div className="rounded-xl border border-zinc-800/80 bg-zinc-900/40 p-4">
             <span className="text-[10px] font-mono uppercase tracking-wider text-purple-400">Pillar 04</span>
-            <h4 className="text-sm font-bold text-zinc-100 mt-1">AI &amp; Chat-Ops</h4>
-            <p className="text-[11px] text-zinc-400 mt-1">WhatsApp &amp; Telegram Bot Webhooks, OpenAI / Gemini APIs, n8n Pipelines</p>
+            <h3 className="text-sm font-bold text-zinc-100 mt-1">AI &amp; Chat-Ops</h3>
+            <p className="text-[11px] text-zinc-300 mt-1">WhatsApp &amp; Telegram Bot Webhooks, OpenAI / Gemini APIs, n8n Pipelines</p>
           </div>
 
           <div className="rounded-xl border border-zinc-800/80 bg-zinc-900/40 p-4 col-span-2 md:col-span-1">
             <span className="text-[10px] font-mono uppercase tracking-wider text-indigo-400">Pillar 05</span>
-            <h4 className="text-sm font-bold text-zinc-100 mt-1">DevOps &amp; Security</h4>
-            <p className="text-[11px] text-zinc-400 mt-1">Enterprise RBAC, Docker, GCP, GitHub Actions, Agile Technical Management</p>
+            <h3 className="text-sm font-bold text-zinc-100 mt-1">DevOps &amp; Security</h3>
+            <p className="text-[11px] text-zinc-300 mt-1">Enterprise RBAC, Docker, GCP, GitHub Actions, Agile Technical Management</p>
           </div>
         </div>
       </div>

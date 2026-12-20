@@ -21,7 +21,7 @@ import {
 import Link from "next/link";
 
 export const metadata: Metadata = {
-  title: "Partnership: Upwork & SK PROJECTS | Sunkanmi Olowonishaye",
+  title: "Partnership: Upwork & SK PROJECTS",
   description:
     "Engagement models with Sunkanmi Olowonishaye: Specialized independent technical consulting and Fractional CTO roles on Upwork, alongside multi-disciplinary creative and digital engineering through SK PROJECTS.",
   keywords: [
@@ -48,7 +48,7 @@ export default function PartnershipPage() {
       <BreadcrumbJsonLd items={[{ name: "Partnership", path: "/partnership" }]} />
       <Navbar />
 
-      <main className="flex-1">
+      <main id="main-content" className="flex-1">
         {/* Hero Section */}
         <section className="border-b border-zinc-800/80 bg-zinc-950 py-16 sm:py-24 bg-grid-pattern relative">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">

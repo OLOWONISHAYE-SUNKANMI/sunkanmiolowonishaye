@@ -8,7 +8,7 @@ import { portfolioConfig } from "@/data/portfolioData";
 import GithubIcon from "@/components/GithubIcon";
 
 export const metadata: Metadata = {
-  title: "Contact & Project Inquiries | Sunkanmi Olowonishaye",
+  title: "Contact & Project Inquiries",
   description:
     "Direct contact page for Sunkanmi Olowonishaye: CTO roles, construction technology advisory, enterprise software builds, construction branding, and studio commissions via SK PROJECTS.",
   keywords: [
@@ -29,7 +29,7 @@ export default function ContactPage() {
       <BreadcrumbJsonLd items={[{ name: "Contact", path: "/contact" }]} />
       <Navbar />
 
-      <main className="flex-1">
+      <main id="main-content" className="flex-1">
         {/* Header */}
         <section className="border-b border-zinc-800/80 bg-zinc-950 py-16 sm:py-24 bg-grid-pattern">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">

@@ -22,7 +22,7 @@ import {
 import Link from "next/link";
 
 export const metadata: Metadata = {
-  title: "Engineering & Creative Workflows | Sunkanmi Olowonishaye",
+  title: "Engineering & Creative Workflows",
   description:
     "Explore the three core workflow pillars engineered by Sunkanmi Olowonishaye: Construction Branding (SK PROJECTS), Construction Systems (IoT & telemetry), and Project Management (Agile & B.Tech. LASU credentials).",
   keywords: [
@@ -135,7 +135,7 @@ export default function WorkflowHubPage() {
       <BreadcrumbJsonLd items={[{ name: "Workflow", path: "/workflow" }]} />
       <Navbar />
 
-      <main className="py-16 sm:py-24">
+      <main id="main-content" className="py-16 sm:py-24">
         {/* Hero Section */}
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="max-w-3xl">

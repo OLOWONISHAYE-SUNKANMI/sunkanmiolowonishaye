@@ -1,4 +1,6 @@
 import { HardHat, Shield, Truck, Compass, Building2, CheckCircle2, ArrowRight } from "lucide-react";
+import Link from "next/link";
+import { getInquiryHref } from "@/lib/routes";
 
 export default function BrandingShowcase() {
   const pillars = [
@@ -90,20 +92,20 @@ export default function BrandingShowcase() {
         {/* Bottom Callout Box */}
         <div className="mt-12 rounded-2xl border border-zinc-800 bg-zinc-900/40 p-6 sm:p-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
           <div>
-            <h4 className="text-base font-bold text-zinc-100">
+            <h3 className="text-base font-bold text-zinc-100">
               Need a full site identity rollout or multi-vehicle fleet rebrand?
-            </h4>
+            </h3>
             <p className="text-sm text-zinc-400 mt-1">
               Engagements are handled with complete material specification, vinyl print-ready vectors, and contractor guidelines.
             </p>
           </div>
-          <a
-            href="#contact"
+          <Link
+            href={getInquiryHref({ serviceSlug: "construction-branding", source: "branding_showcase" })}
             className="inline-flex shrink-0 items-center gap-2 rounded-xl bg-amber-500 px-5 py-3 text-xs font-bold uppercase tracking-wider text-zinc-950 hover:bg-amber-400 transition-colors"
           >
             <span>Discuss Construction Brand</span>
             <ArrowRight className="h-4 w-4" />
-          </a>
+          </Link>
         </div>
       </div>
     </section>

@@ -1,14 +1,50 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { portfolioConfig, Project } from "@/data/portfolioData";
-import { ArrowUpRight, ExternalLink, HardHat, LayoutDashboard, Palette, Sparkles, X, CheckCircle, ChevronRight } from "lucide-react";
-
+import { HardHat, LayoutDashboard, Sparkles, X, CheckCircle, ChevronRight } from "lucide-react";
 import Link from "next/link";
+import { getInquiryHref } from "@/lib/routes";
+import { trackLeadEvent } from "@/lib/analytics";
 
 export default function ProjectsSection({ isHomepage = false }: { isHomepage?: boolean }) {
   const [activeCategory, setActiveCategory] = useState<string>("all");
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
+  const closeButtonRef = useRef<HTMLButtonElement>(null);
+  const lastTriggerRef = useRef<HTMLElement | null>(null);
+
+  const openProjectModal = (project: Project, triggerEl?: HTMLElement | null) => {
+    lastTriggerRef.current = triggerEl || (document.activeElement as HTMLElement | null);
+    setSelectedProject(project);
+  };
+
+  const closeProjectModal = () => {
+    setSelectedProject(null);
+    requestAnimationFrame(() => {
+      lastTriggerRef.current?.focus();
+    });
+  };
+
+  useEffect(() => {
+    if (!selectedProject) return;
+
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    closeButtonRef.current?.focus();
+
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        e.preventDefault();
+        closeProjectModal();
+      }
+    };
+
+    document.addEventListener("keydown", handleKeyDown);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      document.removeEventListener("keydown", handleKeyDown);
+    };
+  }, [selectedProject]);
 
   const categories = [
     { id: "all", label: "All Projects" },
@@ -45,15 +81,17 @@ export default function ProjectsSection({ isHomepage = false }: { isHomepage?: b
           </div>
 
           {/* Category Filter Tabs */}
-          <div className="flex flex-wrap gap-2">
+          <div className="flex flex-wrap gap-2" role="group" aria-label="Filter projects by category">
             {categories.map((cat) => {
               const Icon = cat.icon;
               const isActive = activeCategory === cat.id;
               return (
                 <button
+                  type="button"
                   key={cat.id}
+                  aria-pressed={isActive}
                   onClick={() => setActiveCategory(cat.id)}
-                  className={`flex items-center gap-2 rounded-xl px-4 py-2 text-xs font-semibold transition-all ${
+                  className={`flex items-center gap-2 rounded-xl px-4 py-2 text-xs font-semibold transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400 ${
                     isActive
                       ? "bg-zinc-100 text-zinc-950 shadow-md"
                       : "border border-zinc-800 bg-zinc-900/60 text-zinc-400 hover:border-zinc-700 hover:text-zinc-200"
@@ -70,10 +108,9 @@ export default function ProjectsSection({ isHomepage = false }: { isHomepage?: b
         {/* Project Cards Grid */}
         <div className="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3">
           {filteredProjects.map((project) => (
-            <div
+            <article
               key={project.id}
-              onClick={() => setSelectedProject(project)}
-              className="group relative flex flex-col justify-between rounded-2xl border border-zinc-800 bg-gradient-to-b from-zinc-900/70 to-zinc-950 p-6 sm:p-7 transition-all duration-300 hover:-translate-y-1 hover:border-zinc-700 hover:shadow-xl cursor-pointer"
+              className="group relative flex flex-col justify-between rounded-2xl border border-zinc-800 bg-gradient-to-b from-zinc-900/70 to-zinc-950 p-6 sm:p-7 transition-all duration-300 hover:-translate-y-1 hover:border-zinc-700 hover:shadow-xl"
             >
               <div>
                 {/* Category & Year Header */}
@@ -136,12 +173,16 @@ export default function ProjectsSection({ isHomepage = false }: { isHomepage?: b
                   )}
                 </div>
 
-                <div className="flex items-center justify-between text-xs font-semibold text-zinc-300 group-hover:text-amber-400 transition-colors">
+                <button
+                  type="button"
+                  onClick={(e) => openProjectModal(project, e.currentTarget)}
+                  className="flex w-full items-center justify-between text-xs font-semibold text-zinc-200 group-hover:text-amber-400 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400 rounded-md py-1"
+                >
                   <span>View Case Study</span>
                   <ChevronRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
-                </div>
+                </button>
               </div>
-            </div>
+            </article>
           ))}
         </div>
 
@@ -158,18 +199,26 @@ export default function ProjectsSection({ isHomepage = false }: { isHomepage?: b
         )}
       </div>
 
-      {/* Case Study Modal */}
+      {/* Accessible Case Study Dialog */}
       {selectedProject && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-black/80 backdrop-blur-sm animate-in fade-in">
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-black/80 backdrop-blur-sm animate-in fade-in"
+          onClick={closeProjectModal}
+        >
           <div
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="case-study-modal-title"
             className="relative max-h-[90vh] w-full max-w-3xl overflow-y-auto rounded-2xl border border-zinc-800 bg-zinc-950 p-6 sm:p-8 shadow-2xl text-left"
             onClick={(e) => e.stopPropagation()}
           >
             {/* Close Button */}
             <button
-              onClick={() => setSelectedProject(null)}
-              className="absolute right-4 top-4 rounded-full p-2 text-zinc-400 hover:bg-zinc-900 hover:text-zinc-100"
-              aria-label="Close modal"
+              ref={closeButtonRef}
+              type="button"
+              onClick={closeProjectModal}
+              className="absolute right-4 top-4 rounded-full p-2 text-zinc-300 hover:bg-zinc-900 hover:text-zinc-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400"
+              aria-label="Close case study dialog"
             >
               <X className="h-5 w-5" />
             </button>
@@ -195,7 +244,7 @@ export default function ProjectsSection({ isHomepage = false }: { isHomepage?: b
               )}
             </div>
 
-            <h3 className="mt-3 text-2xl sm:text-3xl font-extrabold text-zinc-100">
+            <h3 id="case-study-modal-title" className="mt-3 text-2xl sm:text-3xl font-extrabold text-zinc-100">
               {selectedProject.title}
             </h3>
             <p className="text-sm font-medium text-zinc-400 mt-1">
@@ -322,16 +371,26 @@ export default function ProjectsSection({ isHomepage = false }: { isHomepage?: b
                 Want to discuss this case study or request raw assets?
               </div>
               <div className="flex items-center gap-3">
-                <a
-                  href="#contact"
-                  onClick={() => setSelectedProject(null)}
-                  className="rounded-lg bg-zinc-100 px-4 py-2 text-xs font-semibold text-zinc-950 hover:bg-zinc-200"
+                <Link
+                  href={getInquiryHref({
+                    projectSlug: selectedProject.id,
+                    source: "case_study_modal",
+                  })}
+                  onClick={() => {
+                    trackLeadEvent("contact_cta_click", {
+                      location: "case_study_modal",
+                      project_slug: selectedProject.id,
+                    });
+                    setSelectedProject(null);
+                  }}
+                  className="rounded-lg bg-amber-500 px-4 py-2 text-xs font-bold text-zinc-950 hover:bg-amber-400 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-300"
                 >
                   Inquire About This Build
-                </a>
+                </Link>
                 <button
-                  onClick={() => setSelectedProject(null)}
-                  className="rounded-lg border border-zinc-800 px-4 py-2 text-xs font-medium text-zinc-400 hover:bg-zinc-900 hover:text-zinc-200"
+                  type="button"
+                  onClick={closeProjectModal}
+                  className="rounded-lg border border-zinc-700 px-4 py-2 text-xs font-medium text-zinc-300 hover:bg-zinc-900 hover:text-zinc-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400"
                 >
                   Close
                 </button>

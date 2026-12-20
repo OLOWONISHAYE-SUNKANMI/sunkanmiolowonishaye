@@ -9,7 +9,7 @@ import GithubIcon from "@/components/GithubIcon";
 import Link from "next/link";
 
 export const metadata: Metadata = {
-  title: "About & Curriculum Vitae | Sunkanmi Olowonishaye",
+  title: "About & Curriculum Vitae",
   description:
     "Curriculum Vitae and professional summary of Sunkanmi Olowonishaye: Construction & SaaS Software Engineer, CTO, and B.Tech. in Project Management Technology graduate (LASU) with 5+ years building scalable platforms.",
   keywords: [
@@ -33,7 +33,7 @@ export default function AboutPage() {
       <BreadcrumbJsonLd items={[{ name: "About & CV", path: "/about" }]} />
       <Navbar />
 
-      <main className="flex-1">
+      <main id="main-content" className="flex-1">
         {/* Header */}
         <section className="border-b border-zinc-800/80 bg-zinc-950 py-16 sm:py-24 bg-grid-pattern relative">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">

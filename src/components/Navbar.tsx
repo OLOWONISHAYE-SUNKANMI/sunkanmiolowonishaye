@@ -36,14 +36,26 @@ export default function Navbar() {
       }
     }
     document.addEventListener("mousedown", handleClickOutside);
-    return () => document.removeEventListener("mousedown", handleClickOutside);
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        setWorkflowDropdownOpen(false);
+        setMobileMenuOpen(false);
+      }
+    };
+    document.addEventListener("keydown", handleKeyDown);
+    return () => {
+      document.removeEventListener("mousedown", handleClickOutside);
+      document.removeEventListener("keydown", handleKeyDown);
+    };
   }, []);
 
-  // Close dropdown and mobile menu on route change
-  useEffect(() => {
-    setWorkflowDropdownOpen(false);
-    setMobileMenuOpen(false);
-  }, [pathname]);
+  // Track previous pathname to close menus on route change without effect setState
+  const [prevPathname, setPrevPathname] = useState(pathname);
+  if (pathname !== prevPathname) {
+    setPrevPathname(pathname);
+    if (workflowDropdownOpen) setWorkflowDropdownOpen(false);
+    if (mobileMenuOpen) setMobileMenuOpen(false);
+  }
 
   const workflowItems = [
     {
@@ -74,7 +86,6 @@ export default function Navbar() {
 
   const standardNavLinks = [
     { href: "/projects", label: "Portfolio" },
-    { href: "/partnership", label: "Partnership" },
     { href: "/about", label: "About & CV" },
   ];
 
@@ -82,6 +93,13 @@ export default function Navbar() {
 
   return (
     <header className="sticky top-0 z-50 w-full border-b border-zinc-800/80 bg-zinc-950/85 backdrop-blur-md">
+      {/* Accessible Skip to Main Content Link */}
+      <a
+        href="#main-content"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-lg focus:bg-amber-500 focus:px-4 focus:py-2 focus:text-xs focus:font-bold focus:text-zinc-950 focus:shadow-lg focus:outline-none"
+      >
+        Skip to main content
+      </a>
       <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-3 sm:px-6 lg:px-8">
         {/* Logo / Brand */}
         <Link href="/" className="flex items-center gap-3 group">
@@ -253,9 +271,12 @@ export default function Navbar() {
 
         {/* Mobile Menu Toggle */}
         <button
+          type="button"
           onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-          className="rounded-lg p-2 text-zinc-400 hover:bg-zinc-900 hover:text-zinc-100 md:hidden"
-          aria-label="Toggle Menu"
+          aria-expanded={mobileMenuOpen}
+          aria-controls="mobile-nav-drawer"
+          className="rounded-lg p-2 text-zinc-300 hover:bg-zinc-900 hover:text-zinc-100 md:hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400"
+          aria-label={mobileMenuOpen ? "Close navigation menu" : "Open navigation menu"}
         >
           {mobileMenuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
         </button>
@@ -263,7 +284,10 @@ export default function Navbar() {
 
       {/* Mobile Drawer */}
       {mobileMenuOpen && (
-        <div className="border-b border-zinc-800 bg-zinc-950 px-4 py-5 md:hidden max-h-[85vh] overflow-y-auto">
+        <div
+          id="mobile-nav-drawer"
+          className="border-b border-zinc-800 bg-zinc-950 px-4 py-5 md:hidden max-h-[85vh] overflow-y-auto"
+        >
           <nav className="flex flex-col gap-3">
             <Link
               href="/"

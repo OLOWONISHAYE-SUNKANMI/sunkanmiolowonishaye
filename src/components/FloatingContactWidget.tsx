@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import { portfolioConfig } from "@/data/portfolioData";
 import { Mail, PhoneCall, X, MessageSquare, ArrowUpRight } from "lucide-react";
@@ -11,8 +11,17 @@ export default function FloatingContactWidget() {
   const [open, setOpen] = useState(false);
   const { personal } = portfolioConfig;
 
+  useEffect(() => {
+    if (!open) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setOpen(false);
+    };
+    document.addEventListener("keydown", onKeyDown);
+    return () => document.removeEventListener("keydown", onKeyDown);
+  }, [open]);
+
   return (
-    <div className="fixed bottom-6 left-4 sm:left-6 z-40 flex flex-col items-start gap-2.5">
+    <div className="fixed bottom-[max(1.25rem,env(safe-area-inset-bottom))] left-4 sm:left-6 z-40 flex flex-col items-start gap-2.5">
       {open && (
         <div className="w-72 rounded-2xl border border-zinc-800 bg-zinc-950/95 p-4 shadow-2xl backdrop-blur-xl ring-1 ring-white/10 animate-in fade-in slide-in-from-bottom-2 duration-200">
           <div className="flex items-center justify-between pb-3 border-b border-zinc-800">

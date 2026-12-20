@@ -1,18 +1,47 @@
 "use client";
 
-import { useState } from "react";
+import { Suspense, useCallback, useEffect, useRef, useState } from "react";
+import { useSearchParams } from "next/navigation";
 import { portfolioConfig } from "@/data/portfolioData";
-import { Mail, PhoneCall, MapPin, Send, CheckCircle2, ArrowUpRight, Sparkles, Loader2, AlertCircle } from "lucide-react";
-import GithubIcon from "@/components/GithubIcon";
+import { Mail, PhoneCall, MapPin, Send, CheckCircle2, ArrowUpRight, Sparkles, Loader2, AlertCircle, BookmarkCheck } from "lucide-react";
 import WhatsAppIcon from "@/components/WhatsAppIcon";
 import { trackLeadEvent } from "@/lib/analytics";
+import { INQUIRY_SERVICE_OPTIONS, resolveInquiryPrefill } from "@/lib/routes";
+
+function ContactPrefillReader({
+  onPrefill,
+}: {
+  onPrefill: (data: { projectTitle: string | null; serviceValue: string }) => void;
+}) {
+  const searchParams = useSearchParams();
+
+  useEffect(() => {
+    const projectSlug = searchParams.get("project");
+    const serviceSlug = searchParams.get("service");
+    const { matchedProjectTitle, matchedServiceValue } = resolveInquiryPrefill(
+      projectSlug,
+      serviceSlug
+    );
+
+    if (matchedProjectTitle || matchedServiceValue) {
+      onPrefill({
+        projectTitle: matchedProjectTitle,
+        serviceValue: matchedServiceValue,
+      });
+    }
+  }, [searchParams, onPrefill]);
+
+  return null;
+}
 
 export default function ContactSection() {
   const { personal, agency } = portfolioConfig;
+  const nameInputRef = useRef<HTMLInputElement>(null);
+  const [referencedProject, setReferencedProject] = useState<string | null>(null);
   const [formData, setFormData] = useState({
     name: "",
     email: "",
-    subject: "Construction Intelligence & IoT Systems",
+    subject: "",
     message: "",
     website: "", // honeypot field
   });
@@ -20,9 +49,37 @@ export default function ContactSection() {
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
   const [isSubmitted, setIsSubmitted] = useState(false);
 
+  const handlePrefill = useCallback(
+    ({ projectTitle, serviceValue }: { projectTitle: string | null; serviceValue: string }) => {
+      if (projectTitle) {
+        setReferencedProject(projectTitle);
+      }
+      if (serviceValue) {
+        setFormData((prev) => ({
+          ...prev,
+          subject: prev.subject || serviceValue,
+          message:
+            !prev.message && projectTitle
+              ? `Hi Sunkanmi, I'm interested in discussing a project similar to "${projectTitle}".\n\nProject goals / timeline:\n`
+              : prev.message,
+        }));
+      }
+      if (typeof window !== "undefined" && window.location.hash === "#contact-form") {
+        setTimeout(() => nameInputRef.current?.focus({ preventScroll: false }), 120);
+      }
+    },
+    []
+  );
+
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setErrorMessage(null);
+
+    if (!formData.subject) {
+      setErrorMessage("Please select a project scope before sending your inquiry.");
+      return;
+    }
+
     setIsSubmitting(true);
 
     try {
@@ -238,10 +295,13 @@ export default function ContactSection() {
           </div>
 
           {/* Right Column: Contact Inquiry Form */}
-          <div className="lg:col-span-7">
+          <div id="contact-form" className="lg:col-span-7 scroll-mt-24">
+            <Suspense fallback={null}>
+              <ContactPrefillReader onPrefill={handlePrefill} />
+            </Suspense>
             <div className="rounded-2xl border border-zinc-800 bg-zinc-900/60 p-6 sm:p-8">
               {isSubmitted ? (
-                <div className="py-12 text-center">
+                <div role="status" aria-live="polite" className="py-12 text-center">
                   <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-emerald-500/10 text-emerald-400">
                     <CheckCircle2 className="h-8 w-8" />
                   </div>
@@ -254,21 +314,31 @@ export default function ContactSection() {
                     <span className="text-amber-400 font-mono text-xs">{personal.contactEmail}</span> within 24 hours.
                   </p>
                   <button
+                    type="button"
                     onClick={() => {
                       setIsSubmitted(false);
                       setErrorMessage(null);
-                      setFormData({ name: "", email: "", subject: "Construction Intelligence & IoT Systems", message: "", website: "" });
+                      setReferencedProject(null);
+                      setFormData({ name: "", email: "", subject: "", message: "", website: "" });
                     }}
-                    className="mt-6 rounded-lg border border-zinc-800 px-4 py-2 text-xs font-semibold text-zinc-300 hover:bg-zinc-800"
+                    className="mt-6 rounded-lg border border-zinc-700 px-4 py-2 text-xs font-semibold text-zinc-200 hover:bg-zinc-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400"
                   >
                     Send Another Inquiry
                   </button>
                 </div>
               ) : (
-                <form onSubmit={handleSubmit} className="space-y-5">
-                  <h3 className="text-lg font-bold text-zinc-100">
-                    Send a Project or Advisory Inquiry
-                  </h3>
+                <form onSubmit={handleSubmit} className="space-y-5" noValidate={false}>
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <h3 className="text-lg font-bold text-zinc-100">
+                      Send a Project or Advisory Inquiry
+                    </h3>
+                    {referencedProject && (
+                      <span className="inline-flex items-center gap-1.5 rounded-full border border-cyan-500/30 bg-cyan-500/10 px-3 py-1 text-[11px] font-medium text-cyan-300">
+                        <BookmarkCheck className="h-3.5 w-3.5" />
+                        <span>Ref: {referencedProject}</span>
+                      </span>
+                    )}
+                  </div>
 
                   {/* Hidden honeypot field for spam protection */}
                   <input
@@ -278,14 +348,15 @@ export default function ContactSection() {
                     autoComplete="off"
                     value={formData.website}
                     onChange={(e) => setFormData({ ...formData, website: e.target.value })}
-                    className="hidden"
+                    className="sr-only"
                     aria-hidden="true"
                   />
 
                   {errorMessage && (
                     <div
                       role="alert"
-                      className="flex items-start gap-2.5 rounded-xl border border-red-500/30 bg-red-500/10 p-3.5 text-xs text-red-300"
+                      aria-live="assertive"
+                      className="flex items-start gap-2.5 rounded-xl border border-red-500/30 bg-red-500/10 p-3.5 text-xs text-red-200"
                     >
                       <AlertCircle className="h-4 w-4 shrink-0 mt-0.5 text-red-400" />
                       <span>{errorMessage}</span>
@@ -294,68 +365,88 @@ export default function ContactSection() {
 
                   <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                     <div>
-                      <label className="block text-xs font-medium text-zinc-300 mb-1.5">
+                      <label htmlFor="contact-name" className="block text-xs font-medium text-zinc-200 mb-1.5">
                         Your Name
                       </label>
                       <input
+                        ref={nameInputRef}
+                        id="contact-name"
+                        name="name"
                         type="text"
+                        autoComplete="name"
                         required
+                        minLength={2}
+                        maxLength={120}
                         value={formData.name}
                         onChange={(e) => setFormData({ ...formData, name: e.target.value })}
                         placeholder="e.g. John Doe"
-                        className="w-full rounded-xl border border-zinc-800 bg-zinc-950 px-4 py-2.5 text-sm text-zinc-100 placeholder-zinc-600 focus:border-amber-400 focus:outline-none"
+                        className="w-full rounded-xl border border-zinc-700 bg-zinc-950 px-4 py-2.5 text-sm text-zinc-100 placeholder-zinc-500 focus:border-amber-400 focus:outline-none focus:ring-2 focus:ring-amber-400/20"
                       />
                     </div>
                     <div>
-                      <label className="block text-xs font-medium text-zinc-300 mb-1.5">
+                      <label htmlFor="contact-email" className="block text-xs font-medium text-zinc-200 mb-1.5">
                         Your Email
                       </label>
                       <input
+                        id="contact-email"
+                        name="email"
                         type="email"
+                        autoComplete="email"
                         required
+                        maxLength={200}
                         value={formData.email}
                         onChange={(e) => setFormData({ ...formData, email: e.target.value })}
                         placeholder="john@company.com"
-                        className="w-full rounded-xl border border-zinc-800 bg-zinc-950 px-4 py-2.5 text-sm text-zinc-100 placeholder-zinc-600 focus:border-amber-400 focus:outline-none"
+                        className="w-full rounded-xl border border-zinc-700 bg-zinc-950 px-4 py-2.5 text-sm text-zinc-100 placeholder-zinc-500 focus:border-amber-400 focus:outline-none focus:ring-2 focus:ring-amber-400/20"
                       />
                     </div>
                   </div>
 
                   <div>
-                    <label className="block text-xs font-medium text-zinc-300 mb-1.5">
+                    <label htmlFor="contact-subject" className="block text-xs font-medium text-zinc-200 mb-1.5">
                       Subject / Project Scope
                     </label>
                     <select
+                      id="contact-subject"
+                      name="subject"
+                      required
                       value={formData.subject}
                       onChange={(e) => setFormData({ ...formData, subject: e.target.value })}
-                      className="w-full rounded-xl border border-zinc-800 bg-zinc-950 px-4 py-2.5 text-sm text-zinc-100 focus:border-amber-400 focus:outline-none"
+                      className="w-full rounded-xl border border-zinc-700 bg-zinc-950 px-4 py-2.5 text-sm text-zinc-100 focus:border-amber-400 focus:outline-none focus:ring-2 focus:ring-amber-400/20"
                     >
-                      <option value="Construction Intelligence & IoT Systems">Construction Intelligence Platform / Hardware IoT Integration</option>
-                      <option value="Conversational Field System (WhatsApp/Telegram)">WhatsApp / Telegram Field Ops Bot System</option>
-                      <option value="Construction Branding">Construction Branding &amp; Hoardings (SK PROJECTS)</option>
-                      <option value="Enterprise SaaS / RBAC Architecture">Enterprise SaaS &amp; Custom Management System Build</option>
-                      <option value="CTO Advisory / Strategic Retainer">CTO Advisory / Fractional Leadership</option>
+                      <option value="" disabled>
+                        Select a project scope...
+                      </option>
+                      {INQUIRY_SERVICE_OPTIONS.map((opt) => (
+                        <option key={opt.slug} value={opt.value}>
+                          {opt.label}
+                        </option>
+                      ))}
                     </select>
                   </div>
 
                   <div>
-                    <label className="block text-xs font-medium text-zinc-300 mb-1.5">
+                    <label htmlFor="contact-message" className="block text-xs font-medium text-zinc-200 mb-1.5">
                       Message / Project Details
                     </label>
                     <textarea
+                      id="contact-message"
+                      name="message"
                       required
+                      minLength={10}
+                      maxLength={5000}
                       rows={4}
                       value={formData.message}
                       onChange={(e) => setFormData({ ...formData, message: e.target.value })}
                       placeholder="Share your goals, current architecture challenges, or scope of work..."
-                      className="w-full rounded-xl border border-zinc-800 bg-zinc-950 px-4 py-2.5 text-sm text-zinc-100 placeholder-zinc-600 focus:border-amber-400 focus:outline-none resize-none"
+                      className="w-full rounded-xl border border-zinc-700 bg-zinc-950 px-4 py-2.5 text-sm text-zinc-100 placeholder-zinc-500 focus:border-amber-400 focus:outline-none focus:ring-2 focus:ring-amber-400/20 resize-none"
                     />
                   </div>
 
                   <button
                     type="submit"
                     disabled={isSubmitting}
-                    className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-amber-500 py-3 text-xs font-bold uppercase tracking-wider text-zinc-950 transition-all hover:bg-amber-400 active:scale-[0.99] shadow-lg shadow-amber-500/10 disabled:opacity-60 disabled:cursor-not-allowed"
+                    className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-amber-500 py-3 text-xs font-bold uppercase tracking-wider text-zinc-950 transition-all hover:bg-amber-400 active:scale-[0.99] shadow-lg shadow-amber-500/10 disabled:opacity-60 disabled:cursor-not-allowed focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-300"
                   >
                     {isSubmitting ? (
                       <>
@@ -370,8 +461,8 @@ export default function ContactSection() {
                     )}
                   </button>
 
-                  <p className="text-[11px] text-zinc-500 text-center">
-                    Direct communications are monitored directly by Sunkanmi Olowonishaye.
+                  <p className="text-xs text-zinc-400 text-center">
+                    Direct communications are reviewed personally by Sunkanmi Olowonishaye. Your details are used solely to respond to your inquiry.
                   </p>
                 </form>
               )}
