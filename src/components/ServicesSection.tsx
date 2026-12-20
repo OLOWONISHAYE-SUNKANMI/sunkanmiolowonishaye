@@ -1,5 +1,21 @@
+import Link from "next/link";
 import { portfolioConfig } from "@/data/portfolioData";
-import { HardHat, LayoutDashboard, Palette, Cpu, CheckCircle, type LucideIcon } from "lucide-react";
+import {
+  HardHat,
+  LayoutDashboard,
+  Palette,
+  Cpu,
+  CheckCircle,
+  ArrowRight,
+  type LucideIcon,
+} from "lucide-react";
+
+const SERVICE_HREF_MAP: Record<string, string> = {
+  "construction-tech-systems": "/services/construction-technology",
+  "construction-branding": "/workflow/construction-branding",
+  "enterprise-saas-rbac": "/services/saas-development",
+  "ai-automation-agents": "/services/ai-automation",
+};
 
 export default function ServicesSection() {
   const iconMap: Record<string, LucideIcon> = {
@@ -12,33 +28,49 @@ export default function ServicesSection() {
   return (
     <section id="services" className="border-b border-zinc-800/80 bg-zinc-950 py-20 sm:py-28">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="max-w-3xl">
-          <div className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-amber-400">
-            <span className="h-1.5 w-1.5 rounded-full bg-amber-400" />
-            <span>Core Capabilities &amp; Services</span>
+        <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-6">
+          <div className="max-w-3xl">
+            <div className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-amber-400">
+              <span className="h-1.5 w-1.5 rounded-full bg-amber-400" />
+              <span>Core Capabilities &amp; Services</span>
+            </div>
+            <h2 className="mt-3 text-3xl font-extrabold tracking-tight text-zinc-100 sm:text-4xl">
+              How I Create Value
+            </h2>
+            <p className="mt-3 text-base text-zinc-400">
+              From multi-tenant SaaS, AI automation, and codebase audits to construction intelligence platforms and industrial branding via {portfolioConfig.agency.name}.
+            </p>
           </div>
-          <h2 className="mt-3 text-3xl font-extrabold tracking-tight text-zinc-100 sm:text-4xl">
-            How I Create Value
-          </h2>
-          <p className="mt-3 text-base text-zinc-400">
-            From strategic visual identity for physical industry to full-stack engineering of internal business tools, delivered individually or backed by the team at {portfolioConfig.agency.name}.
-          </p>
+
+          <Link
+            href="/services"
+            className="inline-flex shrink-0 items-center gap-2 rounded-xl border border-amber-500/40 bg-amber-500/10 px-5 py-3 text-xs font-bold uppercase tracking-wider text-amber-300 hover:bg-amber-500/20 transition-colors"
+          >
+            <span>Explore All 8 Services</span>
+            <ArrowRight className="h-4 w-4" />
+          </Link>
         </div>
 
         <div className="mt-14 grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-4">
           {portfolioConfig.services.map((service) => {
             const Icon = iconMap[service.iconName] || Palette;
+            const targetHref = SERVICE_HREF_MAP[service.id] || "/services";
             return (
               <div
                 key={service.id}
-                className="flex flex-col justify-between rounded-2xl border border-zinc-800 bg-gradient-to-b from-zinc-900/60 to-zinc-950 p-6 transition-all hover:border-zinc-700"
+                className="group flex flex-col justify-between rounded-2xl border border-zinc-800 bg-gradient-to-b from-zinc-900/60 to-zinc-950 p-6 transition-all hover:border-zinc-700"
               >
                 <div>
                   <div className="flex h-11 w-11 items-center justify-center rounded-xl border border-zinc-800 bg-zinc-900 text-amber-400">
                     <Icon className="h-5 w-5" />
                   </div>
                   <h3 className="mt-5 text-lg font-bold text-zinc-100">
-                    {service.title}
+                    <Link
+                      href={targetHref}
+                      className="hover:text-amber-400 transition-colors"
+                    >
+                      {service.title}
+                    </Link>
                   </h3>
                   <p className="mt-2 text-xs text-zinc-400 leading-relaxed">
                     {service.description}
@@ -57,6 +89,13 @@ export default function ServicesSection() {
                       </li>
                     ))}
                   </ul>
+                  <Link
+                    href={targetHref}
+                    className="mt-4 inline-flex items-center gap-1.5 text-xs font-semibold text-amber-400 hover:text-amber-300 transition-colors"
+                  >
+                    <span>View Service Scope</span>
+                    <ArrowRight className="h-3.5 w-3.5" />
+                  </Link>
                 </div>
               </div>
             );

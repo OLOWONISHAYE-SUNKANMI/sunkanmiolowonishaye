@@ -39,6 +39,9 @@ export default function Footer() {
 
           {/* Page Links */}
           <div className="flex flex-wrap items-center gap-6 text-xs text-zinc-400">
+            <Link href="/services" className="hover:text-zinc-200 transition-colors">
+              Services
+            </Link>
             <Link href="/workflow" className="hover:text-zinc-200 transition-colors">
               Workflow Hub
             </Link>
