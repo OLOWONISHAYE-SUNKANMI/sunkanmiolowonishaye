@@ -1,22 +1,33 @@
 export interface Project {
   id: string;
+  slug: string;
   title: string;
   subtitle: string;
   category: "construction-branding" | "management-system" | "creative-agency" | "all";
   categoryLabel: string;
+  sector: string;
+  status: "confidential-production" | "live" | "delivered";
+  statusLabel: string;
   year: string;
   client?: string;
   role: string;
+  ownership: string;
   summary: string;
   description: string;
   challenge?: string;
   solution?: string;
+  architectureLayers?: {
+    layer: string;
+    stack: string;
+    detail: string;
+  }[];
   features?: string[];
   metrics?: { label: string; value: string }[];
   tags: string[];
   liveUrl?: string;
   githubUrl?: string;
   agencyAffiliation?: string;
+  relatedServiceSlug: string;
   ndaProtected?: boolean;
   ndaNotice?: string;
   featured: boolean;
@@ -316,25 +327,48 @@ export const portfolioConfig = {
     },
   ] as Service[],
 
-  // Project portfolio items focused on Construction & SaaS Engineering impact (NDA-safe)
+  // Project portfolio items focused on Construction & SaaS Engineering impact (NDA-safe & evidence-verified)
   projects: [
     {
       id: "construction-intelligence-platform",
+      slug: "construction-intelligence-platform",
       title: "Enterprise Construction Intelligence Platform",
       subtitle: "Public & Commercial Construction Oversight with Hardware Telemetry",
       category: "management-system",
       categoryLabel: "Construction SaaS",
+      sector: "Construction Technology & Regulatory Oversight",
+      status: "confidential-production",
+      statusLabel: "Production • Confidential (NDA)",
       year: "2026",
       client: "Confidential (Enterprise Construction Tech)",
       role: "Chief Technology Officer (CTO)",
+      ownership:
+        "Owned end-to-end technical strategy, cloud architecture, hardware/BIM telemetry ingestion pipelines, RBAC security design, and CI/CD release governance.",
       summary:
         "A scalable construction intelligence SaaS engineered for enterprise and regulatory stakeholders to oversee structural integrity, inspection workflows, and field execution in real time.",
       description:
-        "Led technical strategy, cloud architecture, and full-stack delivery as CTO. Designed high-resilience telemetry pipelines connecting structural inspection workflows and BIM spatial models into a unified executive command center—eliminating fragmented reporting and accelerating compliance approvals.",
+        "Led technical strategy, cloud architecture, and full-stack delivery as CTO. Designed high-resilience telemetry pipelines connecting structural inspection workflows and BIM spatial models into a unified executive command center—eliminating fragmented reporting and streamlining compliance approvals.",
       challenge:
-        "Infrastructure stakeholders faced fragmented inspection records, delayed safety sign-offs, and disconnected field testing data trapped across isolated devices.",
+        "Infrastructure stakeholders faced fragmented inspection records, delayed safety sign-offs, and disconnected field testing data trapped across isolated hardware units.",
       solution:
         "Architected a secure, multi-tenant cloud and REST telemetry platform that consolidates non-destructive testing inputs, spatial BIM data, and compliance reviews into a role-governed dashboard.",
+      architectureLayers: [
+        {
+          layer: "Field & Hardware Ingestion",
+          stack: "REST Telemetry APIs • Trimble Connect • NDT / GPR Parsers",
+          detail: "Normalizes field inspection outputs and spatial references into structured, validated JSON payloads.",
+        },
+        {
+          layer: "Core Cloud Engine",
+          stack: "Next.js • Node.js • PostgreSQL • Docker • GCP",
+          detail: "Multi-tenant relational data model with transactional approval workflows and versioned compliance records.",
+        },
+        {
+          layer: "Governance & Oversight",
+          stack: "Granular RBAC • Tamper-Evident Audit Trails",
+          detail: "Segregates inspector, contractor, and executive permissions with chronological verification logs.",
+        },
+      ],
       features: [
         "Unified BIM and field inspection data ingestion pipelines",
         "Real-time structural compliance tracking & approval workflows",
@@ -342,27 +376,34 @@ export const portfolioConfig = {
         "Scalable microservices with Docker & automated CI/CD delivery",
       ],
       metrics: [
-        { label: "Inspection Velocity", value: "Real-Time" },
-        { label: "Stakeholder Visibility", value: "100%" },
-        { label: "Architecture", value: "Multi-Tenant" },
+        { label: "Data Pipeline", value: "Telemetry + BIM" },
+        { label: "Access Model", value: "Multi-Tenant RBAC" },
+        { label: "Deployment", value: "Docker + GCP" },
       ],
       tags: ["Construction Tech", "System Architecture", "IoT Telemetry", "Next.js", "Node.js", "PostgreSQL", "Docker", "GCP"],
       agencyAffiliation: "Enterprise SaaS Delivery",
+      relatedServiceSlug: "construction-tech",
       ndaProtected: true,
       ndaNotice:
-        "Client identity, live URLs, and proprietary schematics are withheld to maintain strict confidentiality. High-level architecture and engineering impact are shared.",
+        "Client identity, live URLs, and proprietary schematics are withheld to maintain strict confidentiality. High-level architecture patterns and engineering scope are shared.",
       featured: true,
       accentColor: "from-blue-600 to-cyan-500",
     },
     {
       id: "field-chatops-construction-saas",
+      slug: "field-chatops-construction-saas",
       title: "Field-First Construction Management SaaS",
       subtitle: "Conversational Site Reporting & Automated Milestone Engine",
       category: "management-system",
       categoryLabel: "Construction SaaS",
+      sector: "Construction Operations & Field Automation",
+      status: "confidential-production",
+      statusLabel: "Production • Confidential (NDA)",
       year: "2026",
       client: "Confidential (Construction Operations)",
       role: "Chief Technology Officer (CTO)",
+      ownership:
+        "Architected and shipped the full-stack platform, WhatsApp/Telegram webhook ingestion workers, automated PDF milestone engine, and stakeholder dashboards.",
       summary:
         "An agile construction management SaaS enabling project engineers and stakeholders to log on-site progress through instant messaging bots with automated milestone reporting.",
       description:
@@ -371,6 +412,23 @@ export const portfolioConfig = {
         "On-site teams routinely bypassed complex mobile forms, leading to stale progress reports, missed schedule milestones, and poor stakeholder visibility.",
       solution:
         "Engineered an event-driven FastAPI and PostgreSQL backend connected to messaging bot webhooks that parses field updates, generates executive PDF milestone reports automatically, and tracks completion metrics.",
+      architectureLayers: [
+        {
+          layer: "Conversational Field Capture",
+          stack: "WhatsApp Business API • Telegram Bot Webhooks",
+          detail: "Site engineers submit structured updates and timestamped site photos directly from familiar chat threads.",
+        },
+        {
+          layer: "Parsing & Milestone Engine",
+          stack: "FastAPI • Python • PostgreSQL • Automated PDF Builder",
+          detail: "Validates incoming field messages, links media assets to project stages, and compiles milestone briefs.",
+        },
+        {
+          layer: "Stakeholder Visibility",
+          stack: "React • Scheduled Executive Digests",
+          detail: "Delivers live progress tracking and downloadable milestone reports to project leads and investors.",
+        },
+      ],
       features: [
         "WhatsApp & Telegram bot webhooks for zero-friction field updates",
         "Automated PDF milestone report generation and distribution",
@@ -378,31 +436,59 @@ export const portfolioConfig = {
         "Timestamped photo verification for digital daily site diaries",
       ],
       metrics: [
-        { label: "Field Update Latency", value: "< 30 sec" },
-        { label: "Site Adoption Rate", value: "98%" },
-        { label: "Milestone Automation", value: "100%" },
+        { label: "Field Channel", value: "WhatsApp + Telegram" },
+        { label: "Reporting", value: "Automated PDFs" },
+        { label: "Backend Stack", value: "FastAPI + Postgres" },
       ],
       tags: ["Construction SaaS", "WhatsApp API", "Telegram Bot", "FastAPI", "React", "PostgreSQL", "Workflow Automation"],
       agencyAffiliation: "Enterprise SaaS Delivery",
+      relatedServiceSlug: "chat-ops",
       ndaProtected: true,
       ndaNotice:
-        "Client identity and live URLs are withheld under confidentiality. Architectural patterns and measured adoption impact are shared.",
+        "Client identity and live URLs are withheld under confidentiality. Architectural patterns and delivered capabilities are shared.",
       featured: true,
       accentColor: "from-emerald-500 to-teal-600",
     },
     {
       id: "enterprise-client-rbac-suite",
+      slug: "enterprise-client-rbac-suite",
       title: "Multi-Tenant Client & Project Management SaaS",
       subtitle: "Granular RBAC Governance & Tamper-Evident Audit Architecture",
       category: "management-system",
       categoryLabel: "Enterprise SaaS",
+      sector: "B2B Consulting & Operations SaaS",
+      status: "confidential-production",
+      statusLabel: "Production • Confidential (NDA)",
       year: "2026",
-      client: "Confidential (European Consulting Group)",
+      client: "Confidential (International Consulting Group)",
       role: "Software Engineer & Technical Project Manager",
+      ownership:
+        "Led full-stack development and Agile sprint delivery, implementing role-based permission matrices, meeting coordination workflows, and email audit logging.",
       summary:
         "A secure enterprise SaaS platform enabling international consultants and project managers to govern client engagements, schedules, and traceable communications.",
       description:
         "Engineered a scalable multi-role client management platform for distributed consulting teams. Implemented strict Role-Based Access Control (RBAC), automated meeting coordination, and a tamper-evident email audit engine for regulatory compliance.",
+      challenge:
+        "Distributed consulting teams lacked strict role isolation between external consultants and internal managers, creating compliance risk and fragmented client communication records.",
+      solution:
+        "Designed a clean relational schema and RBAC middleware enforcing strict permission boundaries, paired with an automated scheduling hub and auditable email record ledger.",
+      architectureLayers: [
+        {
+          layer: "Role-Scoped Web Portal",
+          stack: "Next.js • TypeScript • Tailwind CSS",
+          detail: "Dedicated workspaces tailored to Consultant, Technical Project Manager, and Administrator permissions.",
+        },
+        {
+          layer: "RBAC & Audit Middleware",
+          stack: "Node.js • PostgreSQL • Email Audit Engine",
+          detail: "Enforces server-side authorization checks and logs every client communication event with timestamps.",
+        },
+        {
+          layer: "Delivery Governance",
+          stack: "Agile / Scrum • Technical Project Management",
+          detail: "Delivered via structured bi-weekly sprints with acceptance criteria and regression verification.",
+        },
+      ],
       features: [
         "Fine-grained Role-Based Access Control (RBAC)",
         "Automated meeting scheduling & consultant calendar sync",
@@ -410,11 +496,12 @@ export const portfolioConfig = {
         "Optimized relational PostgreSQL architecture for high concurrency",
       ],
       metrics: [
-        { label: "Role Segregation", value: "100% RBAC" },
-        { label: "Audit Traceability", value: "Zero Loss" },
+        { label: "Access Control", value: "Granular RBAC" },
+        { label: "Compliance", value: "Email Audit Trail" },
         { label: "Delivery Model", value: "Agile / TPM" },
       ],
       tags: ["Enterprise SaaS", "RBAC", "TypeScript", "Node.js", "PostgreSQL", "Audit Engine", "Next.js"],
+      relatedServiceSlug: "saas-mvp",
       ndaProtected: true,
       ndaNotice:
         "Client identity and live URLs are withheld under confidentiality.",
@@ -423,58 +510,116 @@ export const portfolioConfig = {
     },
     {
       id: "sk-projects-agency",
+      slug: "sk-projects-agency",
       title: "SK PROJECTS Digital & Brand Architecture",
       subtitle: "Creative Agency Platform, Brand Systems & Technical Direction",
       category: "creative-agency",
       categoryLabel: "SK PROJECTS Agency",
+      sector: "Creative & Technology Studio",
+      status: "live",
+      statusLabel: "Live Platform",
       year: "2026",
       client: "SK PROJECTS (skprojects.tech)",
       role: "Technical Lead & Co-Founder",
+      ownership:
+        "Co-founded the studio and directed web architecture, design system engineering, and technical positioning across digital and industrial brand engagements.",
       summary:
         "The flagship agency website and design platform showcasing multidisciplinary brand culture, web applications, and construction technology products.",
       description:
-        "Directed the full technical and digital brand strategy for SK PROJECTS (skprojects.tech). Positioned as an elite creative and software engineering studio producing construction branding, high-visibility identity systems, and custom software infrastructure.",
+        "Directed the full technical and digital brand strategy for SK PROJECTS (skprojects.tech). Positioned as a focused creative and software engineering studio producing construction branding, high-visibility identity systems, and custom software infrastructure.",
+      challenge:
+        "Needed a cohesive digital flagship capable of communicating both high-precision software engineering and physical industrial brand craft to enterprise buyers.",
+      solution:
+        "Built a fast, Next.js-powered agency platform with reusable design tokens, structured service pathways, and clear consultation intake.",
+      architectureLayers: [
+        {
+          layer: "Brand & Design System",
+          stack: "Figma • Tailwind CSS • Modular Component Tokens",
+          detail: "Unified typography, contrast rules, and visual language spanning web UI and print deliverables.",
+        },
+        {
+          layer: "Edge Web Delivery",
+          stack: "Next.js • TypeScript • SEO Metadata",
+          detail: "Statically optimized routes engineered for fast initial paint and clean search crawlability.",
+        },
+        {
+          layer: "Client Intake",
+          stack: "Consultation Routing • Studio Retainer Model",
+          detail: "Separates independent technical engagements from turnkey multi-disciplinary studio commissions.",
+        },
+      ],
       features: [
-        "Modern luxury-minimalist aesthetic and performance architecture",
+        "Modern industrial-minimalist aesthetic and performance architecture",
         "Integrated portfolio and client consultation intake pipelines",
         "Design systems spanning physical environmental graphics and digital UI",
-        "Sub-second load times with modern Next.js edge rendering",
+        "Fast edge-rendered pages with structured metadata",
       ],
       metrics: [
         { label: "Platform Status", value: "Live" },
-        { label: "URL", value: "skprojects.tech" },
+        { label: "Domain", value: "skprojects.tech" },
+        { label: "Role", value: "Co-Founder & Lead" },
       ],
       tags: ["Next.js", "Tailwind CSS", "Brand Strategy", "Creative Agency", "Design Systems"],
       liveUrl: "https://skprojects.tech/",
       agencyAffiliation: "SK PROJECTS Flagship",
+      relatedServiceSlug: "website-redesign",
       featured: true,
       accentColor: "from-amber-400 to-orange-500",
     },
     {
       id: "construction-branding-systems",
+      slug: "construction-branding-systems",
       title: "Civil & Construction Brand Identity Suite",
       subtitle: "Site Hoardings, Equipment Livery & Public Bid Presentations",
       category: "construction-branding",
       categoryLabel: "Construction Branding",
+      sector: "Civil Engineering & Contracting",
+      status: "delivered",
+      statusLabel: "Delivered • Studio Portfolio",
       year: "2025 - 2026",
       client: "Civil Engineering & Contracting Partners",
       role: "Lead Brand & Spatial Strategist",
+      ownership:
+        "Directed visual identity systems, print-ready 1:1 vector hoarding layouts, reflective fleet livery templates, and executive bid presentation systems via SK PROJECTS.",
       summary:
         "High-durability visual identity systems, site hoardings, machinery fleet graphics, and bid presentation decks for civil contractors.",
       description:
-        "Delivered end-to-end industrial branding for contracting leaders. Developed modular acoustic hoarding graphics, high-visibility reflective vehicle livery, site safety sign compliance, and executive bid proposal templates that communicate technical competence.",
+        "Delivered end-to-end industrial branding for contracting leaders. Developed modular acoustic hoarding graphics, high-visibility reflective vehicle livery, site safety sign frameworks, and executive bid proposal templates that communicate technical competence.",
+      challenge:
+        "Civil contractors often operate with inconsistent site signage, unbranded heavy plant fleets, and dated tender documents that understate their engineering capability.",
+      solution:
+        "Engineered a standardized physical-to-digital brand kit covering perimeter hoardings, machinery vinyl specifications, HSE wayfinding boards, and reusable tender pitch decks.",
+      architectureLayers: [
+        {
+          layer: "Perimeter & Spatial Graphics",
+          stack: "1:1 Vector CAD Specs • Weather-Rated Vinyl Guidelines",
+          detail: "Modular hoarding panels engineered for high legibility across pedestrian and vehicular sightlines.",
+        },
+        {
+          layer: "Fleet & Safety Wayfinding",
+          stack: "Reflective Livery Templates • HSE Signage Frameworks",
+          detail: "Consistent branding across heavy equipment, logistics vehicles, PPE boards, and site zoning.",
+        },
+        {
+          layer: "Commercial Bid Collateral",
+          stack: "Figma / InDesign Tender & Pitch Deck Systems",
+          detail: "Structured proposal templates presenting methodology, safety posture, and project credentials clearly.",
+        },
+      ],
       features: [
         "Heavy plant machinery & vehicle fleet livery specs",
         "Modular construction site hoardings and perimeter wraps",
-        "Regulatory safety and wayfinding signage frameworks",
+        "HSE-aligned safety and wayfinding signage frameworks",
         "Executive bid & tender presentation decks (InDesign / Figma)",
       ],
       metrics: [
-        { label: "Site Visibility", value: "100% Compliant" },
-        { label: "Tender Win Rate", value: "+35%" },
+        { label: "Production Specs", value: "1:1 Print Vectors" },
+        { label: "Safety Alignment", value: "HSE Signage" },
+        { label: "Delivered Via", value: "SK PROJECTS" },
       ],
       tags: ["Construction Branding", "Site Hoardings", "Fleet Livery", "Spatial Graphics", "Signage"],
       agencyAffiliation: "Delivered via SK PROJECTS",
+      relatedServiceSlug: "construction-branding",
       featured: true,
       accentColor: "from-amber-500 to-yellow-600",
     },
@@ -491,7 +636,7 @@ export const portfolioConfig = {
       description:
         "Leading technical strategy, cloud architecture, and engineering delivery for high-scale construction intelligence software serving enterprise and regulatory stakeholders.",
       bullets: [
-        "Architected and scaled full-stack construction intelligence platforms delivering 100% real-time stakeholder oversight.",
+        "Architected and scaled full-stack construction intelligence platforms delivering real-time stakeholder oversight.",
         "Built resilient hardware & BIM telemetry ingestion pipelines unifying field inspection data into a single source of truth.",
         "Directed engineering teams, DevOps CI/CD workflows, and enterprise security governance from concept to production.",
       ],
@@ -505,9 +650,9 @@ export const portfolioConfig = {
       description:
         "Designed and shipped an agile construction management SaaS bridging on-site engineering teams and executives through automated conversational reporting.",
       bullets: [
-        "Achieved 98% on-site adoption by replacing complex forms with WhatsApp and Telegram field-reporting webhooks.",
-        "Cut field update latency to under 30 seconds and automated 100% of recurring stakeholder milestone PDF reports.",
-        "Engineered scalable FastAPI, Node.js, and PostgreSQL services for real-time budget and progress tracking.",
+        "Eliminated complex mobile form friction by engineering WhatsApp and Telegram field-reporting webhooks.",
+        "Automated recurring stakeholder milestone PDF report generation and live site progress tracking.",
+        "Engineered scalable FastAPI, Node.js, and PostgreSQL services for budget and schedule oversight.",
       ],
     },
     {
@@ -520,7 +665,7 @@ export const portfolioConfig = {
         "Architected and managed a multi-tenant client and project management platform enabling distributed consultants and project managers to govern engagements at scale.",
       bullets: [
         "Implemented strict Role-Based Access Control (RBAC) across consultant, project manager, and admin tiers.",
-        "Engineered a tamper-evident email audit trail and custom database workflows for zero-loss compliance traceability.",
+        "Engineered a tamper-evident email audit trail and custom database workflows for traceable compliance records.",
         "Delivered bi-weekly Agile sprints combining hands-on full-stack development with Technical Project Management.",
       ],
     },

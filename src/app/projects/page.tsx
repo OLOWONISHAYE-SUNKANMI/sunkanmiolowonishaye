@@ -77,8 +77,34 @@ export default function ProjectsPage() {
           </div>
         </section>
 
-        {/* Projects Section with Full Filtering and Case Study Modals */}
+        {/* Projects Section with Full Filtering and Case Study Links / Quick Preview */}
         <ProjectsSection />
+
+        {/* NDA-Safe Verification & Private Reference Note */}
+        <section className="border-b border-zinc-800/80 bg-zinc-950 py-14">
+          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <div className="rounded-2xl border border-zinc-800 bg-zinc-900/40 p-6 sm:p-8 flex flex-col md:flex-row md:items-center md:justify-between gap-6">
+              <div className="max-w-2xl">
+                <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-emerald-400">
+                  <ShieldCheck className="h-4 w-4" />
+                  <span>Verified Delivery &amp; Private References</span>
+                </div>
+                <p className="mt-2 text-sm text-zinc-300 leading-relaxed">
+                  To protect client confidentiality and NDA commitments, proprietary screenshots, client logos, and private URLs are not published publicly. Architecture walkthroughs, code samples, and verified Upwork history are available during discovery calls.
+                </p>
+              </div>
+              <a
+                href={portfolioConfig.personal.upwork}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex shrink-0 items-center gap-2 rounded-xl border border-cyan-500/40 bg-cyan-500/10 px-5 py-3 text-xs font-bold uppercase tracking-wider text-cyan-300 hover:bg-cyan-500/20 transition-colors"
+              >
+                <span>View Verified Upwork History</span>
+                <ArrowUpRight className="h-4 w-4" />
+              </a>
+            </div>
+          </div>
+        </section>
       </main>
 
       <Footer />

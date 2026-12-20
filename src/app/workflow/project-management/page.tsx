@@ -239,7 +239,7 @@ export default function ProjectManagementWorkflowPage() {
                   Served as Software Engineer &amp; Technical Project Manager, delivering multi-role access control, automated scheduling workflows, and zero-loss email audit trails across distributed teams.
                 </p>
                 <div className="mt-4 flex flex-wrap gap-2 text-[11px]">
-                  <span className="rounded bg-zinc-800 px-2 py-0.5 text-zinc-300">100% RBAC Segregation</span>
+                  <span className="rounded bg-zinc-800 px-2 py-0.5 text-zinc-300">Granular RBAC</span>
                   <span className="rounded bg-zinc-800 px-2 py-0.5 text-zinc-300">Tamper-Evident Audits</span>
                   <span className="rounded bg-zinc-800 px-2 py-0.5 text-zinc-300">Agile Sprint Delivery</span>
                 </div>
@@ -251,11 +251,11 @@ export default function ProjectManagementWorkflowPage() {
                   Automated Milestone Reporting &amp; Chat-Ops Engine
                 </h3>
                 <p className="mt-2 text-xs text-zinc-300 leading-relaxed">
-                  Directed CTO-level architecture connecting WhatsApp/Telegram site reporting with automatic PDF milestone distribution—achieving 98% field adoption and &lt;30s update latency.
+                  Directed CTO-level architecture connecting WhatsApp/Telegram site reporting with automated PDF milestone distribution for consistent stakeholder progress visibility.
                 </p>
                 <div className="mt-4 flex flex-wrap gap-2 text-[11px]">
-                  <span className="rounded bg-zinc-800 px-2 py-0.5 text-zinc-300">98% Field Adoption</span>
-                  <span className="rounded bg-zinc-800 px-2 py-0.5 text-zinc-300">100% Automated PDFs</span>
+                  <span className="rounded bg-zinc-800 px-2 py-0.5 text-zinc-300">Chat-Ops Webhooks</span>
+                  <span className="rounded bg-zinc-800 px-2 py-0.5 text-zinc-300">Automated PDFs</span>
                   <span className="rounded bg-zinc-800 px-2 py-0.5 text-zinc-300">FastAPI &amp; PostgreSQL</span>
                 </div>
               </div>

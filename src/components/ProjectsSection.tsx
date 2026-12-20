@@ -129,13 +129,21 @@ export default function ProjectsSection({ isHomepage = false }: { isHomepage?: b
                   <span className="text-xs text-zinc-400 font-mono">{project.year}</span>
                 </div>
 
-                {/* Title & Subtitle */}
+                {/* Title & Subtitle — Real Shareable Case Study Link */}
                 <h3 className="text-xl font-bold text-zinc-100 group-hover:text-amber-400 transition-colors">
-                  {project.title}
+                  <Link
+                    href={`/projects/${project.slug}`}
+                    className="hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400 rounded"
+                  >
+                    {project.title}
+                  </Link>
                 </h3>
                 <p className="mt-1 text-xs font-medium text-zinc-400">
                   {project.subtitle}
                 </p>
+                <div className="mt-2 text-[11px] font-mono text-emerald-400/90">
+                  {project.statusLabel}
+                </div>
 
                 {/* Summary */}
                 <p className="mt-4 text-sm text-zinc-300 line-clamp-3 leading-relaxed">
@@ -173,14 +181,22 @@ export default function ProjectsSection({ isHomepage = false }: { isHomepage?: b
                   )}
                 </div>
 
-                <button
-                  type="button"
-                  onClick={(e) => openProjectModal(project, e.currentTarget)}
-                  className="flex w-full items-center justify-between text-xs font-semibold text-zinc-200 group-hover:text-amber-400 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400 rounded-md py-1"
-                >
-                  <span>View Case Study</span>
-                  <ChevronRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
-                </button>
+                <div className="flex items-center justify-between gap-3">
+                  <Link
+                    href={`/projects/${project.slug}`}
+                    className="inline-flex items-center gap-1.5 text-xs font-semibold text-amber-400 hover:text-amber-300 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400 rounded py-1"
+                  >
+                    <span>Read Case Study</span>
+                    <ChevronRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
+                  </Link>
+                  <button
+                    type="button"
+                    onClick={(e) => openProjectModal(project, e.currentTarget)}
+                    className="rounded-lg border border-zinc-800 bg-zinc-900/80 px-2.5 py-1 text-[11px] font-medium text-zinc-300 hover:border-zinc-700 hover:text-zinc-100 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400"
+                  >
+                    Quick Preview
+                  </button>
+                </div>
               </div>
             </article>
           ))}
@@ -370,16 +386,24 @@ export default function ProjectsSection({ isHomepage = false }: { isHomepage?: b
               <div className="text-xs text-zinc-400">
                 Want to discuss this case study or request raw assets?
               </div>
-              <div className="flex items-center gap-3">
+              <div className="flex flex-wrap items-center gap-3">
+                <Link
+                  href={`/projects/${selectedProject.slug}`}
+                  onClick={() => setSelectedProject(null)}
+                  className="rounded-lg border border-zinc-700 bg-zinc-900 px-4 py-2 text-xs font-semibold text-zinc-200 hover:border-amber-400 hover:text-amber-300 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400"
+                >
+                  Open Full Case Study
+                </Link>
                 <Link
                   href={getInquiryHref({
-                    projectSlug: selectedProject.id,
+                    projectSlug: selectedProject.slug,
+                    serviceSlug: selectedProject.relatedServiceSlug,
                     source: "case_study_modal",
                   })}
                   onClick={() => {
                     trackLeadEvent("contact_cta_click", {
                       location: "case_study_modal",
-                      project_slug: selectedProject.id,
+                      project_slug: selectedProject.slug,
                     });
                     setSelectedProject(null);
                   }}
