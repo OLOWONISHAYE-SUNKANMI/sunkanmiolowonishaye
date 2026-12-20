@@ -175,12 +175,12 @@ export default function SystemsDeepDive() {
 
                   <div className="grid grid-cols-2 gap-3 text-xs">
                     <div className="rounded-xl border border-zinc-800 bg-zinc-950/80 p-3">
-                      <div className="text-zinc-400">Measured Adoption</div>
-                      <div className="text-lg font-bold text-emerald-400 mt-1">98% Field Usage</div>
+                      <div className="text-zinc-400">Field UX</div>
+                      <div className="text-lg font-bold text-emerald-400 mt-1">Chat-First Entry</div>
                     </div>
                     <div className="rounded-xl border border-zinc-800 bg-zinc-950/80 p-3">
                       <div className="text-zinc-400">Milestone Reporting</div>
-                      <div className="text-lg font-bold text-zinc-100 mt-1">100% Automated</div>
+                      <div className="text-lg font-bold text-zinc-100 mt-1">Automated PDFs</div>
                     </div>
                   </div>
                 </div>
@@ -208,7 +208,7 @@ export default function SystemsDeepDive() {
                       </div>
                       <div className="flex items-center justify-between rounded-lg bg-zinc-900/60 p-2.5">
                         <span className="text-zinc-200">Email &amp; Document Audit Engine</span>
-                        <span className="rounded bg-emerald-500/10 px-2 py-0.5 text-emerald-400 font-mono text-[10px]">Zero-Loss Logs</span>
+                        <span className="rounded bg-emerald-500/10 px-2 py-0.5 text-emerald-400 font-mono text-[10px]">Tamper-Evident Logs</span>
                       </div>
                     </div>
                   </div>
@@ -252,7 +252,7 @@ export default function SystemsDeepDive() {
                       <ShieldCheck className="h-4 w-4" />
                     </div>
                     <div>
-                      <h4 className="text-sm font-semibold text-zinc-200">100% Stakeholder Visibility</h4>
+                      <h4 className="text-sm font-semibold text-zinc-200">Role-Scoped Stakeholder Visibility</h4>
                       <p className="text-xs text-zinc-400">Delivers unalterable, real-time compliance audit trails that eliminate fragmented field spreadsheets and accelerate sign-off cycles.</p>
                     </div>
                   </div>
@@ -277,8 +277,8 @@ export default function SystemsDeepDive() {
                       <MessageSquare className="h-4 w-4" />
                     </div>
                     <div>
-                      <h4 className="text-sm font-semibold text-zinc-200">98% On-Site Adoption via Chat-Ops</h4>
-                      <p className="text-xs text-zinc-400">Field teams submit updates and site photos directly via WhatsApp and Telegram webhooks—parsed into PostgreSQL in under 30 seconds.</p>
+                      <h4 className="text-sm font-semibold text-zinc-200">Low-Friction Field Chat-Ops</h4>
+                      <p className="text-xs text-zinc-400">Field teams submit updates and site photos directly via WhatsApp and Telegram webhooks—validated and parsed into PostgreSQL automatically.</p>
                     </div>
                   </div>
 
@@ -287,7 +287,7 @@ export default function SystemsDeepDive() {
                       <FileText className="h-4 w-4" />
                     </div>
                     <div>
-                      <h4 className="text-sm font-semibold text-zinc-200">100% Automated Milestone Reporting</h4>
+                      <h4 className="text-sm font-semibold text-zinc-200">Automated Milestone Reporting</h4>
                       <p className="text-xs text-zinc-400">Automatic generation and distribution of executive PDF progress and budget reports with zero manual data compilation.</p>
                     </div>
                   </div>
@@ -322,7 +322,7 @@ export default function SystemsDeepDive() {
                       <Database className="h-4 w-4" />
                     </div>
                     <div>
-                      <h4 className="text-sm font-semibold text-zinc-200">Zero-Loss Audit &amp; Traceability</h4>
+                      <h4 className="text-sm font-semibold text-zinc-200">Audit &amp; Traceability Engine</h4>
                       <p className="text-xs text-zinc-400">Engineered tamper-evident email audit logging and optimized PostgreSQL record handling for regulatory compliance.</p>
                     </div>
                   </div>
