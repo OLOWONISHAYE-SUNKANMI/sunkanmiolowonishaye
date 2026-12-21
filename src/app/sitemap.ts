@@ -1,97 +1,122 @@
 import { MetadataRoute } from "next";
 import { portfolioConfig } from "@/data/portfolioData";
 import { COMMERCIAL_SERVICES } from "@/data/servicesData";
+import { getPublishedInsights } from "@/data/insightsData";
+
+// Content-driven modification dates (avoid synthetic "today" dates on every request — ticket S04)
+const CONTENT_DATES = {
+  home: "2026-12-20",
+  services: "2026-12-20",
+  projects: "2026-12-20",
+  insights: "2026-12-21",
+  workflow: "2026-12-20",
+  partnership: "2026-12-20",
+  agency: "2026-12-16",
+  about: "2026-12-20",
+  contact: "2026-12-21",
+  privacy: "2026-12-21",
+} as const;
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = portfolioConfig.siteUrl;
-  const currentDate = new Date().toISOString().split("T")[0];
+  const publishedInsights = getPublishedInsights();
 
-  const routes = [
+  return [
     {
       url: `${baseUrl}`,
-      lastModified: currentDate,
-      changeFrequency: "weekly" as const,
+      lastModified: CONTENT_DATES.home,
+      changeFrequency: "weekly",
       priority: 1.0,
     },
     {
       url: `${baseUrl}/services`,
-      lastModified: currentDate,
-      changeFrequency: "weekly" as const,
+      lastModified: CONTENT_DATES.services,
+      changeFrequency: "weekly",
       priority: 0.95,
     },
     ...COMMERCIAL_SERVICES.map((service) => ({
       url: `${baseUrl}/services/${service.slug}`,
-      lastModified: currentDate,
+      lastModified: CONTENT_DATES.services,
       changeFrequency: "monthly" as const,
       priority: 0.85,
     })),
     {
-      url: `${baseUrl}/workflow`,
-      lastModified: currentDate,
-      changeFrequency: "weekly" as const,
-      priority: 0.95,
-    },
-    {
-      url: `${baseUrl}/workflow/construction-branding`,
-      lastModified: currentDate,
-      changeFrequency: "weekly" as const,
-      priority: 0.9,
-    },
-    {
-      url: `${baseUrl}/workflow/construction-systems`,
-      lastModified: currentDate,
-      changeFrequency: "weekly" as const,
-      priority: 0.95,
-    },
-    {
-      url: `${baseUrl}/workflow/project-management`,
-      lastModified: currentDate,
-      changeFrequency: "weekly" as const,
-      priority: 0.9,
-    },
-    {
       url: `${baseUrl}/projects`,
-      lastModified: currentDate,
-      changeFrequency: "weekly" as const,
-      priority: 0.85,
+      lastModified: CONTENT_DATES.projects,
+      changeFrequency: "weekly",
+      priority: 0.9,
     },
     ...portfolioConfig.projects.map((project) => ({
       url: `${baseUrl}/projects/${project.slug}`,
-      lastModified: currentDate,
+      lastModified: CONTENT_DATES.projects,
       changeFrequency: "monthly" as const,
       priority: 0.8,
     })),
     {
-      url: `${baseUrl}/partnership`,
-      lastModified: currentDate,
-      changeFrequency: "weekly" as const,
+      url: `${baseUrl}/insights`,
+      lastModified: CONTENT_DATES.insights,
+      changeFrequency: "weekly",
+      priority: 0.85,
+    },
+    ...publishedInsights.map((article) => ({
+      url: `${baseUrl}/insights/${article.slug}`,
+      lastModified: article.updatedAt,
+      changeFrequency: "monthly" as const,
+      priority: 0.8,
+    })),
+    {
+      url: `${baseUrl}/workflow`,
+      lastModified: CONTENT_DATES.workflow,
+      changeFrequency: "weekly",
       priority: 0.9,
     },
     {
-      url: `${baseUrl}/agency`,
-      lastModified: currentDate,
-      changeFrequency: "weekly" as const,
+      url: `${baseUrl}/workflow/construction-branding`,
+      lastModified: CONTENT_DATES.workflow,
+      changeFrequency: "monthly",
       priority: 0.85,
     },
     {
+      url: `${baseUrl}/workflow/construction-systems`,
+      lastModified: CONTENT_DATES.workflow,
+      changeFrequency: "monthly",
+      priority: 0.9,
+    },
+    {
+      url: `${baseUrl}/workflow/project-management`,
+      lastModified: CONTENT_DATES.workflow,
+      changeFrequency: "monthly",
+      priority: 0.85,
+    },
+    {
+      url: `${baseUrl}/partnership`,
+      lastModified: CONTENT_DATES.partnership,
+      changeFrequency: "monthly",
+      priority: 0.85,
+    },
+    {
+      url: `${baseUrl}/agency`,
+      lastModified: CONTENT_DATES.agency,
+      changeFrequency: "monthly",
+      priority: 0.8,
+    },
+    {
       url: `${baseUrl}/about`,
-      lastModified: currentDate,
-      changeFrequency: "monthly" as const,
+      lastModified: CONTENT_DATES.about,
+      changeFrequency: "monthly",
       priority: 0.8,
     },
     {
       url: `${baseUrl}/contact`,
-      lastModified: currentDate,
-      changeFrequency: "monthly" as const,
-      priority: 0.8,
+      lastModified: CONTENT_DATES.contact,
+      changeFrequency: "monthly",
+      priority: 0.85,
     },
     {
       url: `${baseUrl}/privacy`,
-      lastModified: currentDate,
-      changeFrequency: "yearly" as const,
+      lastModified: CONTENT_DATES.privacy,
+      changeFrequency: "yearly",
       priority: 0.4,
     },
   ];
-
-  return routes;
 }

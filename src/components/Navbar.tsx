@@ -87,6 +87,7 @@ export default function Navbar() {
   const standardNavLinks = [
     { href: "/services", label: "Services" },
     { href: "/projects", label: "Portfolio" },
+    { href: "/insights", label: "Insights" },
     { href: "/about", label: "About & CV" },
   ];
 

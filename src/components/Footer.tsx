@@ -57,6 +57,9 @@ export default function Footer() {
             <Link href="/projects" className="hover:text-zinc-200 transition-colors">
               Portfolio
             </Link>
+            <Link href="/insights" className="hover:text-zinc-200 transition-colors">
+              Insights
+            </Link>
             <Link href="/partnership" className="hover:text-zinc-200 transition-colors">
               Partnership
             </Link>

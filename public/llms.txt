@@ -23,6 +23,7 @@ Sitemap: https://www.sunkanmiolowonishaye.dev/sitemap.xml
 - [Construction Branding Workflow](https://www.sunkanmiolowonishaye.dev/workflow/construction-branding): Site hoardings, fleet livery, safety wayfinding, and tender decks via SK PROJECTS.
 - [Project Management Workflow](https://www.sunkanmiolowonishaye.dev/workflow/project-management): Technical PM methodologies, LASU B.Tech. credentials, Agile & CPM delivery.
 - [Portfolio & Case Studies](https://www.sunkanmiolowonishaye.dev/projects): Construction & enterprise SaaS architectures, engineering impact, and industrial branding deliverables.
+- [Engineering Insights](https://www.sunkanmiolowonishaye.dev/insights): Technical guides on SaaS MVP scoping, construction field-reporting chat-ops, codebase rescue, and production AI workflow guardrails.
 - [Partnership: Upwork & SK PROJECTS](https://www.sunkanmiolowonishaye.dev/partnership): Independent Fractional CTO / engineering contracts via Upwork vs. full creative & tech studio delivery via SK PROJECTS.
 - [About & Curriculum Vitae](https://www.sunkanmiolowonishaye.dev/about): Career timeline, education, and engineering credentials.
 - [SK PROJECTS Agency](https://www.sunkanmiolowonishaye.dev/agency): Creative and digital technology studio overview.
