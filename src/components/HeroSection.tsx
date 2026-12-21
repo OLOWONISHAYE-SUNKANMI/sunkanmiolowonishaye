@@ -2,13 +2,13 @@
 
 import Image from "next/image";
 import { portfolioConfig } from "@/data/portfolioData";
-import { ArrowRight, ArrowUpRight, Sparkles, Clock } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Clock } from "lucide-react";
 import Link from "next/link";
 import WhatsAppIcon from "@/components/WhatsAppIcon";
 import { trackLeadEvent } from "@/lib/analytics";
 
 export default function HeroSection() {
-  const { personal, agency } = portfolioConfig;
+  const { personal } = portfolioConfig;
 
   return (
     <section className="relative overflow-hidden border-b border-zinc-800/80 bg-zinc-950 py-14 sm:py-20 lg:py-24 min-h-[82vh] flex items-center">
@@ -32,26 +32,6 @@ export default function HeroSection() {
       {/* Main Content Area — Streamlined for Immediate Above-the-Fold Conversion */}
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 relative z-10 w-full">
         <div className="max-w-2xl lg:max-w-3xl">
-          {/* Identity, Role & Live Availability */}
-          <div className="flex flex-wrap items-center gap-2.5 pb-4">
-            <div className="inline-flex items-center gap-2 rounded-full border border-emerald-500/30 bg-zinc-950/90 backdrop-blur-md px-3 py-1 text-xs font-medium text-emerald-300">
-              <span className="relative flex h-2 w-2">
-                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75"></span>
-                <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-500"></span>
-              </span>
-              <span>Available for new projects</span>
-            </div>
-
-            <Link
-              href="/partnership"
-              className="group inline-flex items-center gap-1.5 rounded-full border border-amber-500/40 bg-zinc-950/90 backdrop-blur-md px-3 py-1 text-xs font-medium text-amber-300 transition-colors hover:bg-amber-500/20"
-            >
-              <Sparkles className="h-3 w-3 text-amber-400" />
-              <span>Upwork &amp; {agency.name}</span>
-              <ArrowUpRight className="h-3 w-3 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-            </Link>
-          </div>
-
           {/* Name & Role Eyebrow */}
           <div className="mb-3">
             <div className="text-sm sm:text-base font-bold tracking-tight text-zinc-100 drop-shadow-md">
