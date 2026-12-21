@@ -4,8 +4,17 @@ import {
   buildAdminInquiryEmail,
   buildSenderConfirmationEmail,
 } from "@/lib/emailTemplates";
+import {
+  checkRateLimit,
+  getBudgetLabel,
+  getIdempotentResult,
+  getTimelineLabel,
+  storeIdempotentResult,
+  validateInquiryPayload,
+} from "@/lib/inquiryValidation";
 
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const MAX_BODY_BYTES = 16 * 1024; // 16 KiB
 
 function cleanEnvValue(val?: string): string {
   return (val || "").trim().replace(/^["']+|["']+$/g, "").trim();
@@ -17,51 +26,139 @@ function generateReferenceId(): string {
   return `SO-${datePart}-${randomPart}`;
 }
 
+function getClientKey(request: Request): string {
+  const forwarded = request.headers.get("x-forwarded-for");
+  const realIp = request.headers.get("x-real-ip");
+  const ua = request.headers.get("user-agent") || "unknown";
+  const ip = (forwarded?.split(",")[0] || realIp || "local").trim();
+  return `${ip}:${ua.slice(0, 48)}`;
+}
+
 export async function POST(request: Request) {
   try {
+    // 1. Body size limit guard (16 KiB)
+    const contentLengthHeader = request.headers.get("content-length");
+    if (contentLengthHeader && Number(contentLengthHeader) > MAX_BODY_BYTES) {
+      return NextResponse.json(
+        {
+          ok: false,
+          code: "INVALID",
+          error: "Request payload exceeds the 16 KiB limit.",
+        },
+        { status: 413 }
+      );
+    }
+
+    const rawText = await request.text();
+    if (new TextEncoder().encode(rawText).length > MAX_BODY_BYTES) {
+      return NextResponse.json(
+        {
+          ok: false,
+          code: "INVALID",
+          error: "Request payload exceeds the 16 KiB limit.",
+        },
+        { status: 413 }
+      );
+    }
+
+    let parsedBody: unknown;
+    try {
+      parsedBody = JSON.parse(rawText);
+    } catch {
+      return NextResponse.json(
+        {
+          ok: false,
+          code: "INVALID",
+          error: "Malformed JSON request body.",
+        },
+        { status: 400 }
+      );
+    }
+
+    if (!parsedBody || typeof parsedBody !== "object") {
+      return NextResponse.json(
+        { ok: false, code: "INVALID", error: "Invalid request payload." },
+        { status: 400 }
+      );
+    }
+
+    // 2. Validate & sanitize payload
+    const validation = validateInquiryPayload(parsedBody as Record<string, unknown>);
+    if (!validation.ok) {
+      return NextResponse.json(
+        {
+          ok: false,
+          code: "INVALID",
+          error: validation.error,
+          fieldErrors: validation.fieldErrors,
+        },
+        { status: 422 }
+      );
+    }
+
+    // Silently accept honeypot bot submissions without sending emails
+    if (validation.isHoneypot) {
+      return NextResponse.json(
+        { ok: true, success: true, referenceId: "SO-VERIFIED" },
+        { status: 200 }
+      );
+    }
+
+    const data = validation.data;
+
+    // 3. Idempotency check (prevents duplicate emails on double-click or retry)
+    const fingerprint = `${data.email}|${data.subject}|${data.message.length}`;
+    const idempotent = getIdempotentResult(data.requestId, fingerprint);
+    if (idempotent.hit) {
+      if (idempotent.conflict) {
+        return NextResponse.json(
+          {
+            ok: false,
+            code: "INVALID",
+            error: "Conflicting submission for this request ID. Please refresh and try again.",
+          },
+          { status: 409 }
+        );
+      }
+      return NextResponse.json(
+        {
+          ok: true,
+          success: true,
+          id: idempotent.entry?.emailId,
+          referenceId: idempotent.entry?.referenceId,
+          deduplicated: true,
+        },
+        { status: 200 }
+      );
+    }
+
+    // 4. Server-side rate limit
+    const rateCheck = checkRateLimit(getClientKey(request));
+    if (!rateCheck.allowed) {
+      return NextResponse.json(
+        {
+          ok: false,
+          code: "RATE_LIMIT",
+          error: `Too many inquiries submitted recently. Please wait ${rateCheck.retryAfterSec} seconds or email info@sunkanmiolowonishaye.dev directly.`,
+        },
+        {
+          status: 429,
+          headers: { "Retry-After": String(rateCheck.retryAfterSec) },
+        }
+      );
+    }
+
+    // 5. Verify Resend configuration
     const apiKey = process.env.RESEND_API_KEY;
     if (!apiKey) {
       console.error("[/api/contact] Missing RESEND_API_KEY environment variable.");
       return NextResponse.json(
-        { error: "Email service is not configured. Please try again later." },
-        { status: 500 }
-      );
-    }
-
-    const body = await request.json();
-    const name = typeof body.name === "string" ? body.name.trim() : "";
-    const email = typeof body.email === "string" ? body.email.trim() : "";
-    const subject =
-      typeof body.subject === "string" && body.subject.trim()
-        ? body.subject.trim()
-        : "General Project Inquiry";
-    const message = typeof body.message === "string" ? body.message.trim() : "";
-    const honeypot = typeof body.website === "string" ? body.website.trim() : "";
-
-    // Silently accept honeypot bot submissions without sending email
-    if (honeypot) {
-      return NextResponse.json({ success: true }, { status: 200 });
-    }
-
-    // Validate required fields
-    if (!name || name.length < 2 || name.length > 120) {
-      return NextResponse.json(
-        { error: "Please enter a valid name (2–120 characters)." },
-        { status: 400 }
-      );
-    }
-
-    if (!email || !EMAIL_REGEX.test(email) || email.length > 200) {
-      return NextResponse.json(
-        { error: "Please enter a valid email address." },
-        { status: 400 }
-      );
-    }
-
-    if (!message || message.length < 10 || message.length > 5000) {
-      return NextResponse.json(
-        { error: "Please enter a message between 10 and 5,000 characters." },
-        { status: 400 }
+        {
+          ok: false,
+          code: "TEMPORARY",
+          error: "Email service is temporarily unavailable. Please email info@sunkanmiolowonishaye.dev directly.",
+        },
+        { status: 503 }
       );
     }
 
@@ -79,44 +176,61 @@ export async function POST(request: Request) {
       ? rawTo
       : "info@sunkanmiolowonishaye.dev";
 
+    const referenceId = generateReferenceId();
     const payload = {
-      name,
-      email,
-      subject,
-      message,
+      name: data.name,
+      email: data.email,
+      company: data.company,
+      subject: data.subject,
+      budgetLabel: getBudgetLabel(data.budget),
+      timelineLabel: getTimelineLabel(data.timeline),
+      projectSlug: data.projectSlug,
+      source: data.source,
+      consentMarketing: data.consentMarketing,
+      message: data.message,
       submittedAt: new Date().toUTCString(),
-      referenceId: generateReferenceId(),
+      referenceId,
     };
 
     const adminTemplate = buildAdminInquiryEmail(payload);
     const senderTemplate = buildSenderConfirmationEmail(payload);
 
-    // 1. Send branded receiving notification to info@sunkanmiolowonishaye.dev
+    // 6. Send branded receiving notification to info@sunkanmiolowonishaye.dev
     const adminEmailResult = await resend.emails.send({
       from: fromAddress,
       to: [toAddress],
-      replyTo: email,
+      replyTo: data.email,
       subject: adminTemplate.subject,
       text: adminTemplate.text,
       html: adminTemplate.html,
     });
 
     if (adminEmailResult.error) {
-      console.error("[/api/contact] Resend admin email error:", adminEmailResult.error);
+      console.error("[/api/contact] Resend delivery error:", adminEmailResult.error.name);
       return NextResponse.json(
         {
+          ok: false,
+          code: "TEMPORARY",
           error:
             adminEmailResult.error.message ||
-            "Failed to deliver inquiry. Please try emailing info@sunkanmiolowonishaye.dev directly.",
+            "Failed to deliver inquiry. Please email info@sunkanmiolowonishaye.dev directly.",
         },
         { status: 502 }
       );
     }
 
-    // 2. Send branded auto-reply confirmation to the sender
+    // Store idempotency record immediately after durable admin notification
+    storeIdempotentResult(
+      data.requestId,
+      fingerprint,
+      referenceId,
+      adminEmailResult.data?.id
+    );
+
+    // 7. Send branded confirmation auto-reply to sender
     const confirmationResult = await resend.emails.send({
       from: fromAddress,
-      to: [email],
+      to: [data.email],
       replyTo: toAddress,
       subject: senderTemplate.subject,
       text: senderTemplate.text,
@@ -125,24 +239,29 @@ export async function POST(request: Request) {
 
     if (confirmationResult.error) {
       console.warn(
-        "[/api/contact] Admin notification sent, but sender confirmation failed:",
-        confirmationResult.error
+        `[/api/contact] Admin alert delivered (${referenceId}), but sender confirmation returned error:`,
+        confirmationResult.error.name
       );
     }
 
     return NextResponse.json(
       {
+        ok: true,
         success: true,
         id: adminEmailResult.data?.id,
-        referenceId: payload.referenceId,
+        referenceId,
         confirmationSent: !confirmationResult.error,
       },
       { status: 200 }
     );
   } catch (err) {
-    console.error("[/api/contact] Unexpected error:", err);
+    console.error("[/api/contact] Unexpected server error:", err instanceof Error ? err.name : "unknown");
     return NextResponse.json(
-      { error: "Unable to send your message right now. Please try again shortly." },
+      {
+        ok: false,
+        code: "TEMPORARY",
+        error: "Unable to send your message right now. Please try again shortly.",
+      },
       { status: 500 }
     );
   }

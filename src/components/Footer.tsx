@@ -66,6 +66,9 @@ export default function Footer() {
             <Link href="/contact" className="hover:text-zinc-200 transition-colors">
               Contact
             </Link>
+            <Link href="/privacy" className="hover:text-zinc-200 transition-colors">
+              Privacy
+            </Link>
             <button
               onClick={scrollToTop}
               className="inline-flex items-center gap-1 text-zinc-300 hover:text-amber-400 transition-colors"
