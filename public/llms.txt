@@ -17,6 +17,7 @@ Sitemap: https://www.sunkanmiolowonishaye.dev/sitemap.xml
 ## Primary Pages
 
 - [Home & Overview](https://www.sunkanmiolowonishaye.dev/): Executive summary, technical skills inventory, services, FAQ, and direct contact.
+- [Commercial Services Hub](https://www.sunkanmiolowonishaye.dev/services): 8 specialized engineering and advisory offers (Custom Software, SaaS & MVP, Mobile Apps, AI Automation, Construction Tech, Commercial Websites, Software Audit/Rescue, and Fractional CTO).
 - [Workflow Hub](https://www.sunkanmiolowonishaye.dev/workflow): Overview of the three specialized execution frameworks.
 - [Construction Systems Workflow](https://www.sunkanmiolowonishaye.dev/workflow/construction-systems): IoT telemetry pipelines (Trimble Connect, PUNDIT PL 200, GPR), field bots, and enterprise RBAC.
 - [Construction Branding Workflow](https://www.sunkanmiolowonishaye.dev/workflow/construction-branding): Site hoardings, fleet livery, safety wayfinding, and tender decks via SK PROJECTS.

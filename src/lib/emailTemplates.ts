@@ -1,7 +1,13 @@
 export interface InquiryEmailPayload {
   name: string;
   email: string;
+  company?: string;
   subject: string;
+  budgetLabel?: string;
+  timelineLabel?: string;
+  projectSlug?: string;
+  source?: string;
+  consentMarketing?: boolean;
   message: string;
   submittedAt: string;
   referenceId: string;
@@ -147,6 +153,25 @@ export function buildAdminInquiryEmail(payload: InquiryEmailPayload) {
   const safeDate = escapeHtml(payload.submittedAt);
   const safeRef = escapeHtml(payload.referenceId);
 
+  const optionalRows = [
+    payload.company
+      ? `<tr><td style="padding:6px 0;color:#71717a;font-weight:600;text-transform:uppercase;font-size:11px;letter-spacing:0.06em;">Company</td><td style="padding:6px 0;color:#e4e4e7;">${escapeHtml(payload.company)}</td></tr>`
+      : "",
+    payload.budgetLabel
+      ? `<tr><td style="padding:6px 0;color:#71717a;font-weight:600;text-transform:uppercase;font-size:11px;letter-spacing:0.06em;">Budget Band</td><td style="padding:6px 0;color:#34d399;font-weight:600;">${escapeHtml(payload.budgetLabel)}</td></tr>`
+      : "",
+    payload.timelineLabel
+      ? `<tr><td style="padding:6px 0;color:#71717a;font-weight:600;text-transform:uppercase;font-size:11px;letter-spacing:0.06em;">Timeline</td><td style="padding:6px 0;color:#e4e4e7;">${escapeHtml(payload.timelineLabel)}</td></tr>`
+      : "",
+    payload.projectSlug
+      ? `<tr><td style="padding:6px 0;color:#71717a;font-weight:600;text-transform:uppercase;font-size:11px;letter-spacing:0.06em;">Ref. Case</td><td style="padding:6px 0;color:#a1a1aa;font-family:ui-monospace,monospace;font-size:12px;">${escapeHtml(payload.projectSlug)}</td></tr>`
+      : "",
+    payload.source
+      ? `<tr><td style="padding:6px 0;color:#71717a;font-weight:600;text-transform:uppercase;font-size:11px;letter-spacing:0.06em;">Source</td><td style="padding:6px 0;color:#a1a1aa;font-family:ui-monospace,monospace;font-size:12px;">${escapeHtml(payload.source)}</td></tr>`
+      : "",
+    `<tr><td style="padding:6px 0;color:#71717a;font-weight:600;text-transform:uppercase;font-size:11px;letter-spacing:0.06em;">Updates Opt-In</td><td style="padding:6px 0;color:#a1a1aa;font-size:12px;">${payload.consentMarketing ? "Yes (explicitly opted in)" : "No (transactional reply only)"}</td></tr>`,
+  ].join("");
+
   const bodyHtml = `
     <!-- Inquiry Metadata Table -->
     <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="background-color:#09090b;border:1px solid #27272a;border-radius:12px;margin-bottom:22px;">
@@ -165,6 +190,7 @@ export function buildAdminInquiryEmail(payload: InquiryEmailPayload) {
               <td style="padding:6px 0;color:#71717a;font-weight:600;text-transform:uppercase;font-size:11px;letter-spacing:0.06em;">Project Scope</td>
               <td style="padding:6px 0;color:#38bdf8;font-weight:600;">${safeSubject}</td>
             </tr>
+            ${optionalRows}
             <tr>
               <td style="padding:6px 0;color:#71717a;font-weight:600;text-transform:uppercase;font-size:11px;letter-spacing:0.06em;">Reference ID</td>
               <td style="padding:6px 0;color:#a1a1aa;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;">${safeRef}</td>
