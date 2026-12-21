@@ -9,6 +9,7 @@ const CONTENT_DATES = {
   services: "2026-12-20",
   projects: "2026-12-20",
   insights: "2026-12-21",
+  resources: "2026-12-21",
   workflow: "2026-12-20",
   partnership: "2026-12-20",
   agency: "2026-12-16",
@@ -64,6 +65,18 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "monthly" as const,
       priority: 0.8,
     })),
+    {
+      url: `${baseUrl}/resources`,
+      lastModified: CONTENT_DATES.resources,
+      changeFrequency: "monthly",
+      priority: 0.8,
+    },
+    {
+      url: `${baseUrl}/resources/project-estimator`,
+      lastModified: CONTENT_DATES.resources,
+      changeFrequency: "monthly",
+      priority: 0.8,
+    },
     {
       url: `${baseUrl}/workflow`,
       lastModified: CONTENT_DATES.workflow,
