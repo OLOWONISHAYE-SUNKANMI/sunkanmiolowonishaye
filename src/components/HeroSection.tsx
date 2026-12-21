@@ -118,7 +118,7 @@ export default function HeroSection() {
         </div>
 
         {/* Compact Stats Strip */}
-        <div className="mt-10 grid grid-cols-2 gap-4 border-t border-zinc-800/80 pt-7 sm:grid-cols-4 lg:gap-8 backdrop-blur-[2px] max-w-4xl">
+        <div className="mt-10 grid grid-cols-3 gap-4 border-t border-zinc-800/80 pt-7 lg:gap-8 backdrop-blur-[2px] max-w-3xl">
           {personal.stats.map((stat, idx) => (
             <div key={idx} className="flex flex-col">
               <span className="text-xl font-bold tracking-tight text-zinc-100 lg:text-2xl drop-shadow">
