@@ -2,13 +2,13 @@
 
 import Image from "next/image";
 import { portfolioConfig } from "@/data/portfolioData";
-import { ArrowRight, ArrowUpRight, Sparkles, Clock } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Clock } from "lucide-react";
 import Link from "next/link";
 import WhatsAppIcon from "@/components/WhatsAppIcon";
 import { trackLeadEvent } from "@/lib/analytics";
 
 export default function HeroSection() {
-  const { personal, agency } = portfolioConfig;
+  const { personal } = portfolioConfig;
 
   return (
     <section className="relative overflow-hidden border-b border-zinc-800/80 bg-zinc-950 py-14 sm:py-20 lg:py-24 min-h-[82vh] flex items-center">
@@ -32,41 +32,25 @@ export default function HeroSection() {
       {/* Main Content Area — Streamlined for Immediate Above-the-Fold Conversion */}
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 relative z-10 w-full">
         <div className="max-w-2xl lg:max-w-3xl">
-          {/* Compact Availability & Partnership Pills */}
-          <div className="flex flex-wrap items-center gap-2 pb-4">
-            <div className="inline-flex items-center gap-2 rounded-full border border-emerald-500/30 bg-zinc-950/90 backdrop-blur-md px-3 py-1 text-xs text-zinc-200">
-              <span className="relative flex h-2 w-2">
-                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75"></span>
-                <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-500"></span>
-              </span>
-              <span>Available for CTO &amp; SaaS Builds</span>
-            </div>
-
-            <Link
-              href="/partnership"
-              className="group inline-flex items-center gap-1.5 rounded-full border border-amber-500/40 bg-zinc-950/90 backdrop-blur-md px-3 py-1 text-xs font-medium text-amber-300 transition-colors hover:bg-amber-500/20"
-            >
-              <Sparkles className="h-3 w-3 text-amber-400" />
-              <span>Upwork &amp; {agency.name}</span>
-              <ArrowUpRight className="h-3 w-3 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-            </Link>
-          </div>
-
           {/* Name & Role Eyebrow */}
-          <div className="mb-2">
-            <span className="text-xs sm:text-sm font-mono uppercase tracking-widest text-amber-400 font-semibold drop-shadow-md">
-              {personal.name} • Construction &amp; SaaS CTO
-            </span>
+          <div className="mb-3">
+            <div className="text-sm sm:text-base font-bold tracking-tight text-zinc-100 drop-shadow-md">
+              {personal.name}
+            </div>
+            <div className="mt-0.5 text-xs sm:text-sm font-mono tracking-wide text-amber-400 font-semibold drop-shadow-md">
+              Software Engineer &middot; Solutions Architect &middot; Fractional CTO
+            </div>
           </div>
 
           {/* Main Outcome-Driven Headline */}
           <h1 className="text-3xl font-extrabold tracking-tight text-zinc-100 sm:text-5xl lg:text-[3.4rem] leading-[1.1] drop-shadow-lg">
-            Engineering <span className="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-blue-500">Construction SaaS</span> &amp; High-Impact <span className="text-transparent bg-clip-text bg-gradient-to-r from-amber-400 to-orange-500">Enterprise Systems</span>.
+            I Build <span className="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-blue-500">Software</span> That Helps Businesses{" "}
+            <span className="text-transparent bg-clip-text bg-gradient-to-r from-amber-400 to-orange-500">Scale</span>.
           </h1>
 
-          {/* Concise 2-Line Value Proposition */}
+          {/* Subheadline */}
           <p className="mt-4 text-base sm:text-lg text-zinc-200 leading-relaxed max-w-xl font-normal drop-shadow">
-            5+ years helping construction leaders and B2B founders ship scalable cloud platforms, field automation bots, and industrial brand systems.
+            I help startups, construction companies and growing enterprises transform complex business challenges into scalable SaaS platforms, mobile applications and AI-powered solutions.
           </p>
 
           {/* Contact-First Primary CTA Group (Sits Cleanly Above the Fold) */}
@@ -118,7 +102,7 @@ export default function HeroSection() {
         </div>
 
         {/* Compact Stats Strip */}
-        <div className="mt-10 grid grid-cols-2 gap-4 border-t border-zinc-800/80 pt-7 sm:grid-cols-4 lg:gap-8 backdrop-blur-[2px] max-w-4xl">
+        <div className="mt-10 grid grid-cols-3 gap-4 border-t border-zinc-800/80 pt-7 lg:gap-8 backdrop-blur-[2px] max-w-3xl">
           {personal.stats.map((stat, idx) => (
             <div key={idx} className="flex flex-col">
               <span className="text-xl font-bold tracking-tight text-zinc-100 lg:text-2xl drop-shadow">

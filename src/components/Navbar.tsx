@@ -87,6 +87,7 @@ export default function Navbar() {
   const standardNavLinks = [
     { href: "/services", label: "Services" },
     { href: "/projects", label: "Portfolio" },
+    { href: "/insights", label: "Insights" },
     { href: "/about", label: "About & CV" },
   ];
 
@@ -107,14 +108,9 @@ export default function Navbar() {
           <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-zinc-100 text-zinc-950 font-bold text-sm tracking-wider transition-transform group-hover:scale-105 shadow-sm">
             SO
           </div>
-          <div className="flex flex-col">
-            <span className="font-semibold text-sm tracking-tight text-zinc-100 group-hover:text-amber-400 transition-colors">
-              {portfolioConfig.personal.name}
-            </span>
-            <span className="text-[11px] text-zinc-400">
-              CTO &amp; Architect • Upwork &amp; SK PROJECTS
-            </span>
-          </div>
+          <span className="font-semibold text-sm tracking-tight text-zinc-100 group-hover:text-amber-400 transition-colors">
+            {portfolioConfig.personal.name}
+          </span>
         </Link>
 
         {/* Desktop Navigation */}

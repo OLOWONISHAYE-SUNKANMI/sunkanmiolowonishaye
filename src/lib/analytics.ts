@@ -14,7 +14,8 @@ export type LeadEventName =
   | "email_click"
   | "upwork_click"
   | "agency_click"
-  | "contact_cta_click";
+  | "contact_cta_click"
+  | "calculator_completed";
 
 export function trackLeadEvent(
   eventName: LeadEventName,

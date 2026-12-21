@@ -90,7 +90,6 @@ export const portfolioConfig = {
       { label: "Years Experience", value: "5+" },
       { label: "Enterprise & Gov Systems", value: "3+" },
       { label: "Hardware & IoT APIs Connected", value: "10+" },
-      { label: "Field Messaging Integrations", value: "WhatsApp / Telegram" },
     ],
     socials: [
       { name: "WhatsApp (08158896523)", url: "https://wa.me/2348158896523?text=Hello%20Sunkanmi,%20I'm%20reaching%20out%20from%20your%20portfolio.", icon: "MessageCircle" },
