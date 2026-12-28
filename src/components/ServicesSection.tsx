@@ -4,6 +4,7 @@ import { useState } from "react";
 import Link from "next/link";
 import { portfolioConfig } from "@/data/portfolioData";
 import { PillButton, SectionEyebrow, FourPointStar } from "@/components/IgnitexUI";
+import { MaskedReveal } from "@/components/IgnitexMotion";
 import {
   HardHat,
   LayoutDashboard,
@@ -76,14 +77,16 @@ export default function ServicesSection() {
             <SectionEyebrow theme="dark">What I craft</SectionEyebrow>
           </div>
           <div className="lg:col-span-7">
-            <h2 className="text-4xl sm:text-6xl lg:text-[84px] font-medium leading-[1.06] tracking-[-0.04em] text-white">
-              Solutions that{" "}
-              <span className="font-script text-[1.08em] font-normal leading-[0.8] px-1">
-                Drive
-              </span>{" "}
-              <br className="hidden sm:block" />
-              results
-            </h2>
+            <MaskedReveal>
+              <h2 className="text-4xl sm:text-6xl lg:text-[84px] font-medium leading-[1.06] tracking-[-0.04em] text-white">
+                Solutions that{" "}
+                <span className="font-script text-[1.08em] font-normal leading-[0.8] px-1">
+                  Drive
+                </span>{" "}
+                <br className="hidden sm:block" />
+                results
+              </h2>
+            </MaskedReveal>
           </div>
         </div>
 
@@ -143,7 +146,10 @@ export default function ServicesSection() {
 
           {/* Right Active Detail Card */}
           <div className="lg:col-span-7">
-            <div className="rounded-[20px] border border-white/[0.08] bg-[#121417] p-6 sm:p-8">
+            <div
+              key={activeService.id}
+              className="rounded-[20px] border border-white/[0.08] bg-[#121417] p-6 sm:p-8 animate-ignitex-panel"
+            >
               <div className="grid grid-cols-1 gap-8 md:grid-cols-12 items-stretch">
                 {/* Card Left: Icon, Description, Deliverables, Cadence */}
                 <div className="md:col-span-7 flex flex-col justify-between">

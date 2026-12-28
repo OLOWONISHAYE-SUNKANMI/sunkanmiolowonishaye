@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { INSIGHT_ARTICLES } from "@/data/insightsData";
 import { FourPointStar, PillButton, SectionEyebrow } from "@/components/IgnitexUI";
+import { MaskedReveal, StaggerReveal } from "@/components/IgnitexMotion";
 import { ArrowUpRight } from "lucide-react";
 
 export default function InsightsPreviewSection() {
@@ -17,16 +18,18 @@ export default function InsightsPreviewSection() {
           {/* Left Sticky Header */}
           <div className="lg:col-span-5 lg:sticky lg:top-28">
             <SectionEyebrow theme="light">Insights &amp; Architecture</SectionEyebrow>
-            <h2
-              id="journal-heading"
-              className="mt-5 text-4xl sm:text-6xl lg:text-[76px] font-medium leading-[1.06] tracking-[-0.04em] text-[#05080c]"
-            >
-              Explore our <br />
-              <span className="font-script text-[1.12em] font-normal leading-[0.8] pr-1">
-                Latest
-              </span>{" "}
-              journal
-            </h2>
+            <MaskedReveal>
+              <h2
+                id="journal-heading"
+                className="mt-5 text-4xl sm:text-6xl lg:text-[76px] font-medium leading-[1.06] tracking-[-0.04em] text-[#05080c]"
+              >
+                Explore our <br />
+                <span className="font-script text-[1.12em] font-normal leading-[0.8] pr-1">
+                  Latest
+                </span>{" "}
+                journal
+              </h2>
+            </MaskedReveal>
             <p className="mt-5 max-w-sm text-base text-[#5b5b5b] leading-relaxed">
               Practical engineering playbooks on multi-tenant SaaS, construction field chat-ops, and stabilizing production codebases.
             </p>
@@ -40,11 +43,11 @@ export default function InsightsPreviewSection() {
           {/* Right 3 Stacked Horizontal Article Cards */}
           <div className="lg:col-span-7 space-y-4">
             {latestArticles.map((article, idx) => (
-              <Link
-                key={article.slug}
-                href={`/insights/${article.slug}`}
-                className="group flex flex-col sm:flex-row items-stretch gap-5 rounded-[14px] bg-[#f5f5f5] p-3.5 transition-colors hover:bg-[#ececec]"
-              >
+              <StaggerReveal key={article.slug} delayMs={idx * 90}>
+                <Link
+                  href={`/insights/${article.slug}`}
+                  className="group flex flex-col sm:flex-row items-stretch gap-5 rounded-[14px] bg-[#f5f5f5] p-3.5 transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#ececec]"
+                >
                 {/* Left Monochrome Editorial Thumbnail */}
                 <div className="flex sm:w-[210px] shrink-0 flex-col justify-between rounded-[10px] bg-[#05080c] p-4 text-white min-h-[120px]">
                   <div className="flex items-center justify-between text-[11px] text-[#aaa9ad]">
@@ -75,7 +78,8 @@ export default function InsightsPreviewSection() {
                     <ArrowUpRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                   </div>
                 </div>
-              </Link>
+                </Link>
+              </StaggerReveal>
             ))}
           </div>
         </div>

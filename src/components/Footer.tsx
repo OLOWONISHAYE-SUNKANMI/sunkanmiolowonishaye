@@ -4,6 +4,7 @@ import { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { portfolioConfig } from "@/data/portfolioData";
+import { MaskedReveal } from "@/components/IgnitexMotion";
 import { ArrowRight, ArrowUpRight, Briefcase, Globe, MessageCircle } from "lucide-react";
 import GithubIcon from "@/components/GithubIcon";
 
@@ -189,14 +190,16 @@ export default function Footer() {
             })}
           </div>
 
-          {/* Right Oversized Condensed Wordmark */}
+          {/* Right Oversized Condensed Wordmark with Ignitex Masked Rise */}
           <div
             aria-hidden="true"
             className="lg:col-span-8 flex items-end lg:justify-end select-none overflow-hidden"
           >
-            <span className="text-[15vw] sm:text-[12vw] lg:text-[9.5vw] font-black uppercase leading-[0.84] tracking-[-0.05em] text-white">
-              SUNKANMI<sup className="text-[0.28em] font-semibold align-super ml-1">™</sup>
-            </span>
+            <MaskedReveal delayMs={80}>
+              <span className="block text-[15vw] sm:text-[12vw] lg:text-[9.5vw] font-black uppercase leading-[0.84] tracking-[-0.05em] text-white">
+                SUNKANMI<sup className="text-[0.28em] font-semibold align-super ml-1">™</sup>
+              </span>
+            </MaskedReveal>
           </div>
         </div>
 
