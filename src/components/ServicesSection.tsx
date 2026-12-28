@@ -52,17 +52,23 @@ export default function ServicesSection() {
         </div>
 
         <div className="mt-14 grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-4">
-          {portfolioConfig.services.map((service) => {
+          {portfolioConfig.services.map((service, index) => {
             const Icon = iconMap[service.iconName] || Palette;
             const targetHref = SERVICE_HREF_MAP[service.id] || "/services";
+            const indexLabel = `0${index + 1}`;
             return (
               <div
                 key={service.id}
-                className="group flex flex-col justify-between rounded-2xl border border-zinc-800 bg-gradient-to-b from-zinc-900/60 to-zinc-950 p-6 transition-all hover:border-zinc-700"
+                className="group flex flex-col justify-between rounded-2xl border border-zinc-800 bg-gradient-to-b from-zinc-900/60 to-zinc-950 p-6 transition-all hover:border-amber-500/40"
               >
                 <div>
-                  <div className="flex h-11 w-11 items-center justify-center rounded-xl border border-zinc-800 bg-zinc-900 text-amber-400">
-                    <Icon className="h-5 w-5" />
+                  <div className="flex items-center justify-between">
+                    <div className="flex h-11 w-11 items-center justify-center rounded-xl border border-zinc-800 bg-zinc-900 text-amber-400">
+                      <Icon className="h-5 w-5" />
+                    </div>
+                    <span className="font-mono text-xs font-bold tracking-widest text-zinc-400 group-hover:text-amber-400 transition-colors">
+                      ({indexLabel})
+                    </span>
                   </div>
                   <h3 className="mt-5 text-lg font-bold text-zinc-100">
                     <Link

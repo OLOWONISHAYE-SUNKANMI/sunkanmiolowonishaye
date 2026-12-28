@@ -134,6 +134,16 @@ export default function Footer() {
             </a>
           </div>
         </div>
+
+        {/* Big Typographic Brand Signature */}
+        <div
+          aria-hidden="true"
+          className="mt-10 pt-6 border-t border-zinc-900/80 select-none overflow-hidden text-center"
+        >
+          <span className="block text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-zinc-800/70 uppercase">
+            {portfolioConfig.personal.name}
+          </span>
+        </div>
       </div>
     </footer>
   );
