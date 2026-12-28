@@ -8,78 +8,80 @@ export default function AboutSection({ isHomepage = false }: { isHomepage?: bool
     <section id="about" className="border-b border-zinc-800/80 bg-zinc-950 py-20 sm:py-28">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 gap-12 lg:grid-cols-12">
-          {/* Left Column: Personal Narrative & Education */}
-          <div className="lg:col-span-6">
-            <div className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-amber-400">
-              <span className="h-1.5 w-1.5 rounded-full bg-amber-400" />
-              <span>Professional Summary</span>
-            </div>
-            <h2 className="mt-3 text-3xl font-extrabold tracking-tight text-zinc-100 sm:text-4xl">
-              Software Engineer &amp; CTO Bridging Engineering with Technical Leadership.
-            </h2>
+          {/* Left Column: Sticky Editorial Narrative & Education */}
+          <div className="lg:col-span-5">
+            <div className="lg:sticky lg:top-28">
+              <div className="inline-flex items-center gap-2 font-mono text-xs font-bold uppercase tracking-widest text-amber-400">
+                <span className="h-1.5 w-1.5 rounded-full bg-amber-400" />
+                <span>Professional Summary</span>
+              </div>
+              <h2 className="mt-3 text-3xl font-extrabold tracking-[-0.02em] text-zinc-100 sm:text-4xl leading-tight">
+                Software Engineer &amp; CTO Bridging Engineering with Technical Leadership.
+              </h2>
 
-            <div className="mt-6 space-y-4 text-base text-zinc-300 leading-relaxed">
-              <p>
-                {personal.bio}
-              </p>
-              <p>
-                My background uniquely combines hands-on software engineering depth in Next.js, Node.js, FastAPI, PostgreSQL, and hardware IoT integrations (such as Trimble Connect, PUNDIT PL 200, and Ground-Penetrating Radar) with formal training in <strong className="text-zinc-100">Project Management Technology</strong> from Lagos State University.
-              </p>
-              <p>
-                Through my agency <a href={agency.websiteUrl} target="_blank" rel="noopener noreferrer" className="text-amber-400 font-semibold hover:underline">{agency.name}</a>, we build high-impact brand systems and digital platforms for construction leaders, engineering firms, and enterprise SaaS companies.
-              </p>
-            </div>
+              <div className="mt-6 space-y-4 text-sm sm:text-base text-zinc-300 leading-relaxed">
+                <p>
+                  {personal.bio}
+                </p>
+                <p>
+                  My background uniquely combines hands-on software engineering depth in Next.js, Node.js, FastAPI, PostgreSQL, and hardware IoT integrations (such as Trimble Connect, PUNDIT PL 200, and Ground-Penetrating Radar) with formal training in <strong className="text-zinc-100">Project Management Technology</strong> from Lagos State University.
+                </p>
+                <p>
+                  Through my agency <a href={agency.websiteUrl} target="_blank" rel="noopener noreferrer" className="text-amber-400 font-semibold hover:underline">{agency.name}</a>, we build high-impact brand systems and digital platforms for construction leaders, engineering firms, and enterprise SaaS companies.
+                </p>
+              </div>
 
-            {/* Education Box */}
-            <div className="mt-8 rounded-2xl border border-zinc-800 bg-zinc-900/60 p-6">
-              <div className="flex items-center gap-3">
-                <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-amber-500/10 text-amber-400">
-                  <GraduationCap className="h-5 w-5" />
+              {/* Education Box */}
+              <div className="mt-8 rounded-2xl border border-zinc-800 bg-zinc-900/60 p-5">
+                <div className="flex items-center gap-3">
+                  <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-amber-500/10 text-amber-400 shrink-0">
+                    <GraduationCap className="h-5 w-5" />
+                  </div>
+                  <div>
+                    <span className="text-[10px] font-bold uppercase tracking-wider text-amber-400">
+                      Academic Foundation
+                    </span>
+                    <h3 className="text-sm sm:text-base font-bold text-zinc-100">
+                      {personal.education.degree}
+                    </h3>
+                    <p className="text-xs text-zinc-400 mt-0.5">
+                      {personal.education.institution} • Graduated {personal.education.year}
+                    </p>
+                  </div>
                 </div>
-                <div>
-                  <span className="text-[10px] font-bold uppercase tracking-wider text-amber-400">
-                    Academic Foundation
+              </div>
+
+              {/* Agency Connection Card */}
+              <div className="mt-5 rounded-2xl border border-amber-500/20 bg-amber-500/5 p-5">
+                <div className="flex items-center justify-between">
+                  <span className="text-xs font-bold uppercase tracking-wider text-amber-400">
+                    Creative &amp; Tech Agency
                   </span>
-                  <h4 className="text-base font-bold text-zinc-100">
-                    {personal.education.degree}
-                  </h4>
-                  <p className="text-xs text-zinc-400 mt-0.5">
-                    {personal.education.institution} • Graduated {personal.education.year}
-                  </p>
+                  <span className="rounded bg-amber-500/10 px-2 py-0.5 text-[10px] font-mono text-amber-300">
+                    {agency.shortName}
+                  </span>
                 </div>
+                <h3 className="mt-2 text-base sm:text-lg font-bold text-zinc-100">
+                  Partner at {agency.name}
+                </h3>
+                <p className="mt-1 text-xs text-zinc-300 leading-relaxed">
+                  {agency.tagline}
+                </p>
+                <a
+                  href={agency.websiteUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="mt-4 inline-flex items-center gap-1.5 text-xs font-semibold text-amber-400 hover:text-amber-300"
+                >
+                  <span>Visit {agency.websiteUrl.replace("https://", "").replace("/", "")}</span>
+                  <ArrowUpRight className="h-3.5 w-3.5" />
+                </a>
               </div>
-            </div>
-
-            {/* Agency Connection Card */}
-            <div className="mt-6 rounded-2xl border border-amber-500/20 bg-amber-500/5 p-6">
-              <div className="flex items-center justify-between">
-                <span className="text-xs font-bold uppercase tracking-wider text-amber-400">
-                  Creative &amp; Tech Agency
-                </span>
-                <span className="rounded bg-amber-500/10 px-2 py-0.5 text-[10px] font-mono text-amber-300">
-                  {agency.shortName}
-                </span>
-              </div>
-              <h3 className="mt-2 text-lg font-bold text-zinc-100">
-                Partner at {agency.name}
-              </h3>
-              <p className="mt-1 text-xs text-zinc-300 leading-relaxed">
-                {agency.tagline}
-              </p>
-              <a
-                href={agency.websiteUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="mt-4 inline-flex items-center gap-1.5 text-xs font-semibold text-amber-400 hover:text-amber-300"
-              >
-                <span>Visit {agency.websiteUrl.replace("https://", "").replace("/", "")}</span>
-                <ArrowUpRight className="h-3.5 w-3.5" />
-              </a>
             </div>
           </div>
 
           {/* Right Column: Career Experience & Core Skills */}
-          <div className="lg:col-span-6">
+          <div className="lg:col-span-7">
             <h3 className="text-xl font-bold text-zinc-100 mb-6 flex items-center gap-2">
               <Briefcase className="h-5 w-5 text-amber-400" />
               <span>Professional Experience</span>

@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { portfolioConfig } from "@/data/portfolioData";
-import { ChevronDown, HelpCircle, ArrowRight } from "lucide-react";
+import { ChevronDown, ArrowRight } from "lucide-react";
 import Link from "next/link";
 
 export default function FaqSection() {
@@ -13,87 +13,88 @@ export default function FaqSection() {
     <section
       id="faq"
       aria-labelledby="faq-heading"
-      className="border-t border-zinc-800/80 bg-zinc-950 py-20 sm:py-24"
+      className="border-b border-zinc-800/80 bg-zinc-950 py-20 sm:py-28"
     >
-      <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
-        {/* Section Header */}
-        <div className="max-w-2xl">
-          <div className="inline-flex items-center gap-2 rounded-full border border-amber-500/30 bg-amber-500/10 px-3 py-1 text-xs font-semibold text-amber-300">
-            <HelpCircle className="h-3.5 w-3.5" />
-            <span>Quick Answers &amp; Engagement Guide</span>
-          </div>
-          <h2
-            id="faq-heading"
-            className="mt-4 text-2xl font-bold tracking-tight text-zinc-100 sm:text-3xl"
-          >
-            Frequently Asked Questions
-          </h2>
-          <p className="mt-3 text-sm text-zinc-400 leading-relaxed">
-            Direct answers on construction technology systems, hardware telemetry integrations,
-            project management workflows, and how to engage via Upwork or SK PROJECTS.
-          </p>
-        </div>
-
-        {/* Semantic FAQ List (AEO & Accessibility Optimized) */}
-        <dl className="mt-12 space-y-3">
-          {faqs.map((faq, idx) => {
-            const isOpen = openIndex === idx;
-            return (
-              <div
-                key={faq.question}
-                className="rounded-xl border border-zinc-800/90 bg-zinc-900/40 transition-colors hover:border-zinc-700"
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        {/* Ignitex-Style 2-Column Sticky FAQ Layout */}
+        <div className="grid grid-cols-1 gap-12 lg:grid-cols-12">
+          {/* Left Sticky Header */}
+          <div className="lg:col-span-4">
+            <div className="lg:sticky lg:top-28">
+              <span className="font-mono text-xs font-bold uppercase tracking-widest text-amber-400">
+                Common Questions
+              </span>
+              <h2
+                id="faq-heading"
+                className="mt-3 text-3xl font-extrabold tracking-[-0.02em] text-zinc-100 sm:text-4xl leading-tight"
               >
-                <dt>
-                  <button
-                    type="button"
-                    onClick={() => setOpenIndex(isOpen ? null : idx)}
-                    aria-expanded={isOpen}
-                    aria-controls={`faq-answer-${idx}`}
-                    className="flex w-full items-center justify-between gap-4 px-5 py-4 text-left sm:px-6 sm:py-5"
-                  >
-                    <div className="flex flex-col gap-1">
-                      <span className="text-[10px] font-mono uppercase tracking-wider text-amber-400/90">
-                        {faq.category}
-                      </span>
-                      <span className="text-sm font-semibold text-zinc-100 sm:text-base">
-                        {faq.question}
-                      </span>
-                    </div>
-                    <ChevronDown
-                      className={`h-4 w-4 shrink-0 text-zinc-400 transition-transform duration-200 ${
-                        isOpen ? "rotate-180 text-amber-400" : ""
-                      }`}
-                    />
-                  </button>
-                </dt>
-                {/* Keep answer in DOM for search & AI crawlers; animate visibility cleanly */}
-                <dd
-                  id={`faq-answer-${idx}`}
-                  className={`overflow-hidden transition-all duration-200 ${
-                    isOpen ? "max-h-96 opacity-100" : "max-h-0 opacity-0"
-                  }`}
-                >
-                  <div className="border-t border-zinc-800/60 px-5 pb-5 pt-3 text-xs leading-relaxed text-zinc-300 sm:px-6 sm:text-sm">
-                    {faq.answer}
-                  </div>
-                </dd>
-              </div>
-            );
-          })}
-        </dl>
+                Frequently Asked Questions
+              </h2>
+              <p className="mt-4 text-sm text-zinc-400 leading-relaxed">
+                Direct answers on construction technology systems, SaaS architecture, project management workflows, and engagement models.
+              </p>
 
-        {/* Footer CTA inside FAQ */}
-        <div className="mt-10 flex flex-wrap items-center justify-between gap-4 rounded-xl border border-zinc-800/80 bg-zinc-900/30 px-6 py-4">
-          <p className="text-xs text-zinc-400 sm:text-sm">
-            Have a specific architectural brief, IoT hardware integration, or branding scope?
-          </p>
-          <Link
-            href="/contact"
-            className="inline-flex items-center gap-1.5 text-xs font-semibold text-amber-400 hover:text-amber-300 transition-colors"
-          >
-            <span>Start a Direct Conversation</span>
-            <ArrowRight className="h-3.5 w-3.5" />
-          </Link>
+              <Link
+                href="/contact"
+                className="mt-6 inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-amber-400 hover:text-amber-300 transition-colors"
+              >
+                <span>Ask a Specific Question</span>
+                <ArrowRight className="h-3.5 w-3.5" />
+              </Link>
+            </div>
+          </div>
+
+          {/* Right Numbered Hairline Accordion */}
+          <div className="lg:col-span-8">
+            <dl className="divide-y divide-zinc-800/80 border-t border-b border-zinc-800/80">
+              {faqs.map((faq, idx) => {
+                const isOpen = openIndex === idx;
+                const num = `0${idx + 1}`;
+                return (
+                  <div key={faq.question} className="py-2">
+                    <dt>
+                      <button
+                        type="button"
+                        onClick={() => setOpenIndex(isOpen ? null : idx)}
+                        aria-expanded={isOpen}
+                        aria-controls={`faq-answer-${idx}`}
+                        className="flex w-full items-center justify-between gap-4 py-4 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400 rounded-lg"
+                      >
+                        <div className="flex items-baseline gap-4">
+                          <span className="font-mono text-xs font-bold text-amber-400/90 shrink-0">
+                            {num}
+                          </span>
+                          <div>
+                            <span className="block text-[10px] font-mono uppercase tracking-wider text-zinc-400">
+                              {faq.category}
+                            </span>
+                            <span className="mt-0.5 block text-sm font-bold text-zinc-100 sm:text-base">
+                              {faq.question}
+                            </span>
+                          </div>
+                        </div>
+                        <ChevronDown
+                          className={`h-4 w-4 shrink-0 text-zinc-400 transition-transform duration-200 ${
+                            isOpen ? "rotate-180 text-amber-400" : ""
+                          }`}
+                        />
+                      </button>
+                    </dt>
+                    <dd
+                      id={`faq-answer-${idx}`}
+                      className={`overflow-hidden transition-all duration-200 ${
+                        isOpen ? "max-h-96 opacity-100" : "max-h-0 opacity-0"
+                      }`}
+                    >
+                      <div className="pb-5 pl-8 pr-4 text-xs leading-relaxed text-zinc-300 sm:text-sm">
+                        {faq.answer}
+                      </div>
+                    </dd>
+                  </div>
+                );
+              })}
+            </dl>
+          </div>
         </div>
       </div>
     </section>

@@ -1,19 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { portfolioConfig } from "@/data/portfolioData";
-import {
-  Cpu,
-  Radio,
-  Terminal,
-  Database,
-  Sparkles,
-  Layers,
-  Code2,
-  Workflow,
-  ShieldCheck,
-  Zap,
-} from "lucide-react";
+import { Radio, Terminal } from "lucide-react";
 
 export default function TechnicalSkillsSection() {
   const sectionRef = useRef<HTMLElement>(null);
@@ -106,25 +94,22 @@ export default function TechnicalSkillsSection() {
       {/* Background radial gradient glow */}
       <div className="pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 h-[500px] w-[800px] rounded-full bg-gradient-to-r from-cyan-500/5 via-amber-500/5 to-purple-500/5 blur-3xl" />
 
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 relative z-10 text-center">
-        {/* Header */}
-        <div className="inline-flex items-center gap-2 rounded-full border border-cyan-500/30 bg-cyan-500/10 px-3.5 py-1 text-xs font-semibold uppercase tracking-wider text-cyan-300">
-          <Terminal className="h-3.5 w-3.5" />
-          <span>Core Capabilities &amp; Stack</span>
-        </div>
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 relative z-10">
+        {/* Ignitex-Style Asymmetric Editorial Header */}
+        <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
+          <div className="max-w-xl">
+            <div className="inline-flex items-center gap-2 font-mono text-xs font-bold uppercase tracking-widest text-cyan-400">
+              <Terminal className="h-3.5 w-3.5" />
+              <span>Core Capabilities &amp; Stack</span>
+            </div>
+            <h2 className="mt-3 text-3xl font-extrabold tracking-[-0.02em] text-zinc-100 sm:text-4xl">
+              Technical Skills Inventory
+            </h2>
+          </div>
 
-        <h2 className="mt-4 text-3xl font-extrabold tracking-tight text-zinc-100 sm:text-4xl lg:text-5xl">
-          Technical Skills Inventory
-        </h2>
-
-        <p className="mt-4 text-base sm:text-lg text-zinc-400 max-w-2xl mx-auto leading-relaxed">
-          From full-stack enterprise web platforms and cloud microservices to non-destructive testing hardware telemetry and automated chat-ops bots.
-        </p>
-
-        {/* Scroll status pill indicator */}
-        <div className="mt-6 inline-flex items-center gap-2 rounded-full border border-zinc-800 bg-zinc-900/60 px-3.5 py-1 text-[11px] text-zinc-400">
-          <span className="h-1.5 w-1.5 rounded-full bg-cyan-400 animate-ping" />
-          <span>Interactive Horizontal Stream • Responds dynamically to page scroll</span>
+          <p className="text-sm sm:text-base text-zinc-400 max-w-md leading-relaxed">
+            From full-stack enterprise web platforms and cloud microservices to non-destructive testing hardware telemetry and automated chat-ops bots.
+          </p>
         </div>
       </div>
 

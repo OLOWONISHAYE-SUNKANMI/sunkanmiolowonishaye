@@ -105,101 +105,124 @@ export default function ProjectsSection({ isHomepage = false }: { isHomepage?: b
           </div>
         </div>
 
-        {/* Project Cards Grid */}
-        <div className="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3">
-          {filteredProjects.map((project) => (
-            <article
-              key={project.id}
-              className="group relative flex flex-col justify-between rounded-2xl border border-zinc-800 bg-gradient-to-b from-zinc-900/70 to-zinc-950 p-6 sm:p-7 transition-all duration-300 hover:-translate-y-1 hover:border-zinc-700 hover:shadow-xl"
-            >
-              <div>
-                {/* Category & Year Header */}
-                <div className="flex items-center justify-between gap-2 pb-5">
-                  <span
-                    className={`rounded-full px-3 py-1 text-[11px] font-semibold uppercase tracking-wider ${
-                      project.category === "construction-branding"
-                        ? "border border-amber-500/30 bg-amber-500/10 text-amber-300"
-                        : project.category === "management-system"
-                        ? "border border-cyan-500/30 bg-cyan-500/10 text-cyan-300"
-                        : "border border-purple-500/30 bg-purple-500/10 text-purple-300"
+        {/* Ignitex-Style Asymmetrical Editorial Showcase Grid */}
+        <div className="grid grid-cols-1 gap-8 md:grid-cols-2">
+          {filteredProjects.map((project, index) => {
+            const isFlagship = index === 0 && activeCategory === "all";
+            return (
+              <article
+                key={project.id}
+                className={`group relative flex flex-col justify-between rounded-3xl border border-zinc-800 bg-gradient-to-b from-zinc-900/70 to-zinc-950 p-6 sm:p-8 transition-all duration-300 hover:-translate-y-1 hover:border-amber-500/40 hover:shadow-2xl ${
+                  isFlagship ? "md:col-span-2 lg:grid lg:grid-cols-12 lg:gap-8 lg:items-center" : ""
+                }`}
+              >
+                <div className={isFlagship ? "lg:col-span-7" : ""}>
+                  {/* Category, Index & Year Header */}
+                  <div className="flex items-center justify-between gap-2 pb-5">
+                    <div className="flex items-center gap-2.5">
+                      <span className="font-mono text-xs font-bold text-amber-400/90">
+                        (0{index + 1})
+                      </span>
+                      <span
+                        className={`rounded-full px-3 py-1 text-[11px] font-semibold uppercase tracking-wider ${
+                          project.category === "construction-branding"
+                            ? "border border-amber-500/30 bg-amber-500/10 text-amber-300"
+                            : project.category === "management-system"
+                            ? "border border-cyan-500/30 bg-cyan-500/10 text-cyan-300"
+                            : "border border-purple-500/30 bg-purple-500/10 text-purple-300"
+                        }`}
+                      >
+                        {project.categoryLabel}
+                      </span>
+                    </div>
+                    <span className="text-xs text-zinc-400 font-mono">{project.year}</span>
+                  </div>
+
+                  {/* Title & Subtitle — Real Shareable Case Study Link */}
+                  <h3
+                    className={`font-extrabold tracking-tight text-zinc-100 group-hover:text-amber-400 transition-colors ${
+                      isFlagship ? "text-2xl sm:text-3xl" : "text-xl sm:text-2xl"
                     }`}
                   >
-                    {project.categoryLabel}
-                  </span>
-                  <span className="text-xs text-zinc-400 font-mono">{project.year}</span>
-                </div>
-
-                {/* Title & Subtitle — Real Shareable Case Study Link */}
-                <h3 className="text-xl font-bold text-zinc-100 group-hover:text-amber-400 transition-colors">
-                  <Link
-                    href={`/projects/${project.slug}`}
-                    className="hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400 rounded"
-                  >
-                    {project.title}
-                  </Link>
-                </h3>
-                <p className="mt-1 text-xs font-medium text-zinc-400">
-                  {project.subtitle}
-                </p>
-                <div className="mt-2 text-[11px] font-mono text-emerald-400/90">
-                  {project.statusLabel}
-                </div>
-
-                {/* Summary */}
-                <p className="mt-4 text-sm text-zinc-300 line-clamp-3 leading-relaxed">
-                  {project.summary}
-                </p>
-
-                {/* Metrics Highlight if any */}
-                {project.metrics && project.metrics.length > 0 && (
-                  <div className="mt-5 grid grid-cols-2 gap-3 rounded-xl border border-zinc-800/80 bg-zinc-950/60 p-3">
-                    {project.metrics.slice(0, 2).map((m, idx) => (
-                      <div key={idx}>
-                        <div className="text-sm font-bold text-zinc-100">{m.value}</div>
-                        <div className="text-[10px] text-zinc-400 truncate">{m.label}</div>
-                      </div>
-                    ))}
-                  </div>
-                )}
-              </div>
-
-              {/* Bottom Tags & Action */}
-              <div className="mt-6 border-t border-zinc-800/80 pt-4">
-                <div className="flex flex-wrap gap-1.5 mb-4">
-                  {project.tags.slice(0, 3).map((tag, tIdx) => (
-                    <span
-                      key={tIdx}
-                      className="rounded bg-zinc-800/80 px-2 py-0.5 text-[10px] font-medium text-zinc-300"
+                    <Link
+                      href={`/projects/${project.slug}`}
+                      className="hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400 rounded"
                     >
-                      {tag}
-                    </span>
-                  ))}
-                  {project.tags.length > 3 && (
-                    <span className="rounded bg-zinc-800/80 px-1.5 py-0.5 text-[10px] font-medium text-zinc-400">
-                      +{project.tags.length - 3}
-                    </span>
-                  )}
+                      {project.title}
+                    </Link>
+                  </h3>
+                  <p className="mt-1.5 text-xs sm:text-sm font-medium text-zinc-400">
+                    {project.subtitle}
+                  </p>
+                  <div className="mt-2.5 text-[11px] font-mono text-emerald-400/90">
+                    {project.statusLabel}
+                  </div>
+
+                  {/* Summary */}
+                  <p className="mt-4 text-sm text-zinc-300 line-clamp-3 leading-relaxed">
+                    {project.summary}
+                  </p>
                 </div>
 
-                <div className="flex items-center justify-between gap-3">
-                  <Link
-                    href={`/projects/${project.slug}`}
-                    className="inline-flex items-center gap-1.5 text-xs font-semibold text-amber-400 hover:text-amber-300 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400 rounded py-1"
-                  >
-                    <span>Read Case Study</span>
-                    <ChevronRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
-                  </Link>
-                  <button
-                    type="button"
-                    onClick={(e) => openProjectModal(project, e.currentTarget)}
-                    className="rounded-lg border border-zinc-800 bg-zinc-900/80 px-2.5 py-1 text-[11px] font-medium text-zinc-300 hover:border-zinc-700 hover:text-zinc-100 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400"
-                  >
-                    Quick Preview
-                  </button>
+                {/* Right / Bottom Panel: Metrics, Tags & Actions */}
+                <div
+                  className={
+                    isFlagship
+                      ? "mt-6 lg:mt-0 lg:col-span-5 lg:border-l lg:border-zinc-800/80 lg:pl-8 flex flex-col justify-between h-full"
+                      : "mt-6"
+                  }
+                >
+                  {/* Metrics Highlight if any */}
+                  {project.metrics && project.metrics.length > 0 && (
+                    <div className="grid grid-cols-2 gap-3 rounded-2xl border border-zinc-800/80 bg-zinc-950/70 p-4">
+                      {project.metrics.slice(0, 2).map((m, idx) => (
+                        <div key={idx}>
+                          <div className="text-sm font-bold text-zinc-100">{m.value}</div>
+                          <div className="text-[11px] text-zinc-400 truncate">{m.label}</div>
+                        </div>
+                      ))}
+                    </div>
+                  )}
+
+                  {/* Bottom Tags & Action */}
+                  <div className="mt-6 border-t border-zinc-800/80 pt-4">
+                    <div className="flex flex-wrap gap-1.5 mb-4">
+                      {project.tags.slice(0, 4).map((tag, tIdx) => (
+                        <span
+                          key={tIdx}
+                          className="rounded-full border border-zinc-800 bg-zinc-900/80 px-2.5 py-0.5 text-[10px] font-medium text-zinc-300"
+                        >
+                          {tag}
+                        </span>
+                      ))}
+                      {project.tags.length > 4 && (
+                        <span className="rounded-full border border-zinc-800 bg-zinc-900/80 px-2 py-0.5 text-[10px] font-medium text-zinc-400">
+                          +{project.tags.length - 4}
+                        </span>
+                      )}
+                    </div>
+
+                    <div className="flex items-center justify-between gap-3">
+                      <Link
+                        href={`/projects/${project.slug}`}
+                        className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-amber-400 hover:text-amber-300 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400 rounded py-1"
+                      >
+                        <span>Read Case Study</span>
+                        <ChevronRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
+                      </Link>
+                      <button
+                        type="button"
+                        onClick={(e) => openProjectModal(project, e.currentTarget)}
+                        className="rounded-full border border-zinc-800 bg-zinc-900/80 px-3 py-1 text-[11px] font-medium text-zinc-300 hover:border-zinc-700 hover:text-zinc-100 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400"
+                      >
+                        Quick Preview
+                      </button>
+                    </div>
+                  </div>
                 </div>
-              </div>
-            </article>
-          ))}
+              </article>
+            );
+          })}
         </div>
 
         {isHomepage && (
