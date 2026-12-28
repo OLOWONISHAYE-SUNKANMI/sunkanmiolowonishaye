@@ -8,7 +8,7 @@ import ScrollToTop from "@/components/ScrollToTop";
 import FloatingContactWidget from "@/components/FloatingContactWidget";
 
 export const viewport: Viewport = {
-  themeColor: "#09090b",
+  themeColor: "#05080c",
   colorScheme: "dark",
   width: "device-width",
   initialScale: 1,
@@ -87,6 +87,16 @@ export default function RootLayout({
   return (
     <html lang="en" className="scroll-smooth dark">
       <head>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link
+          rel="preconnect"
+          href="https://fonts.gstatic.com"
+          crossOrigin="anonymous"
+        />
+        <link
+          href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;900&family=Great+Vibes&display=swap"
+          rel="stylesheet"
+        />
         <link
           rel="alternate"
           type="text/plain"
@@ -95,7 +105,7 @@ export default function RootLayout({
         />
         <JsonLd />
       </head>
-      <body className="min-h-screen bg-zinc-950 text-zinc-100 antialiased selection:bg-amber-500 selection:text-black">
+      <body className="min-h-screen bg-[#05080c] font-sans text-white antialiased selection:bg-white selection:text-[#05080c]">
         {/* Google Tag Manager (noscript fallback) */}
         <noscript>
           <iframe
@@ -129,7 +139,7 @@ export default function RootLayout({
           {`
             (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
             new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
-            j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+            j=d.getElementsByTagName(s)[0],dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
             'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
             })(window,document,'script','dataLayer','${gtmId}');
           `}

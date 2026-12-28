@@ -1,11 +1,20 @@
 "use client";
 
 import { Suspense, useCallback, useEffect, useRef, useState } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { portfolioConfig } from "@/data/portfolioData";
-import { Mail, PhoneCall, MapPin, Send, CheckCircle2, ArrowUpRight, Sparkles, Loader2, AlertCircle, BookmarkCheck, Calendar } from "lucide-react";
-import WhatsAppIcon from "@/components/WhatsAppIcon";
+import { FourPointStar, PillButton, SectionEyebrow } from "@/components/IgnitexUI";
+import {
+  CheckCircle2,
+  Loader2,
+  AlertCircle,
+  BookmarkCheck,
+  Copy,
+  Check,
+  ArrowUpRight,
+} from "lucide-react";
 import { trackLeadEvent } from "@/lib/analytics";
 import { INQUIRY_SERVICE_OPTIONS, resolveInquiryPrefill } from "@/lib/routes";
 import { BUDGET_OPTIONS, TIMELINE_OPTIONS } from "@/lib/inquiryValidation";
@@ -50,12 +59,12 @@ function ContactPrefillReader({
 
 export default function ContactSection() {
   const { personal, agency } = portfolioConfig;
-  const bookingUrl = process.env.NEXT_PUBLIC_BOOKING_URL || "";
   const nameInputRef = useRef<HTMLInputElement>(null);
   const requestIdRef = useRef<string>("");
   const [referencedProject, setReferencedProject] = useState<string | null>(null);
   const [submittedReference, setSubmittedReference] = useState<string | null>(null);
   const [fieldErrors, setFieldErrors] = useState<Record<string, string>>({});
+  const [copied, setCopied] = useState(false);
   const [formData, setFormData] = useState({
     name: "",
     email: "",
@@ -67,7 +76,7 @@ export default function ContactSection() {
     source: "",
     message: "",
     consentMarketing: false,
-    website: "", // honeypot field
+    website: "",
   });
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
@@ -104,6 +113,16 @@ export default function ContactSection() {
     },
     []
   );
+
+  const handleCopyEmail = async () => {
+    try {
+      await navigator.clipboard.writeText(personal.contactEmail);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
+    } catch {
+      window.location.href = personal.emailUrl;
+    }
+  };
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -159,238 +178,65 @@ export default function ContactSection() {
   };
 
   return (
-    <section id="contact" className="border-b border-zinc-800/80 bg-zinc-950 py-20 sm:py-28 relative">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 gap-12 lg:grid-cols-12">
-          {/* Left Column: Direct Contact Info from CV */}
-          <div className="lg:col-span-5">
-            <div className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-amber-400">
-              <span className="h-1.5 w-1.5 rounded-full bg-amber-400" />
-              <span>Direct Inquiries</span>
-            </div>
-            <h2 className="mt-3 text-3xl font-extrabold tracking-tight text-zinc-100 sm:text-4xl">
-              Let&apos;s Build Resilient Platforms &amp; Brands.
-            </h2>
-            <p className="mt-4 text-base text-zinc-400 leading-relaxed">
-              Available for CTO roles, technical advisory, custom enterprise software builds, construction branding, and creative studio engagements through {agency.name}.
-            </p>
+    <section
+      id="contact"
+      className="relative overflow-hidden bg-[#05080c] text-white py-20 sm:py-28 lg:py-36"
+    >
+      {/* Atmospheric Monochrome Backdrop */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_50%_0%,rgba(255,255,255,0.12)_0%,rgba(5,8,12,0.92)_62%,#05080c_100%)]"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 bg-ignitex-noise opacity-80"
+      />
 
-            {/* Direct Quick Action Buttons */}
-            <div className="mt-8 grid grid-cols-1 sm:grid-cols-3 gap-2.5">
-              <a
-                href={personal.emailUrl}
-                onClick={() => trackLeadEvent("email_click", { location: "contact_quick_bar" })}
-                className="flex items-center justify-center gap-2 rounded-xl bg-amber-500 px-3.5 py-3 text-xs font-bold uppercase tracking-wider text-zinc-950 transition-all hover:bg-amber-400 active:scale-95 shadow-md shadow-amber-500/10 text-center"
-              >
-                <Mail className="h-4 w-4" />
-                <span>Email Me</span>
-              </a>
+      <div className="relative z-10 mx-auto max-w-[1440px] px-5 sm:px-10">
+        {/* Centered Header */}
+        <div className="mx-auto max-w-3xl text-center pb-14 sm:pb-16">
+          <SectionEyebrow theme="dark">Start the conversation today</SectionEyebrow>
+          <h2 className="mt-5 text-4xl sm:text-6xl lg:text-[80px] font-medium leading-[1.06] tracking-[-0.04em] text-white">
+            Start your <br />
+            <span className="font-script text-[1.12em] font-normal leading-[0.8] pr-1">
+              Project
+            </span>{" "}
+            today
+          </h2>
+        </div>
 
-              <a
-                href={personal.whatsappUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                onClick={() => trackLeadEvent("whatsapp_click", { location: "contact_quick_bar" })}
-                className="flex items-center justify-center gap-2 rounded-xl bg-emerald-500 px-3.5 py-3 text-xs font-bold uppercase tracking-wider text-zinc-950 transition-all hover:bg-emerald-400 active:scale-95 shadow-md shadow-emerald-500/10 text-center"
-              >
-                <WhatsAppIcon className="h-4 w-4" />
-                <span>WhatsApp</span>
-              </a>
-
-              <a
-                href={personal.phoneCallUrl}
-                onClick={() => trackLeadEvent("phone_call_click", { location: "contact_quick_bar" })}
-                className="flex items-center justify-center gap-2 rounded-xl bg-cyan-500 px-3.5 py-3 text-xs font-bold uppercase tracking-wider text-zinc-950 transition-all hover:bg-cyan-400 active:scale-95 shadow-md shadow-cyan-500/10 text-center"
-              >
-                <PhoneCall className="h-4 w-4" />
-                <span>Call Me</span>
-              </a>
-            </div>
-
-            {/* Detailed Contact Cards */}
-            <div className="mt-6 space-y-4">
-              {/* Card 1: Email */}
-              <div className="rounded-xl border border-zinc-800 bg-zinc-900/60 p-4 transition-all hover:border-zinc-700">
-                <div className="flex items-center justify-between gap-3">
-                  <div className="flex items-center gap-3">
-                    <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-amber-500/10 text-amber-400 shrink-0">
-                      <Mail className="h-5 w-5" />
-                    </div>
-                    <div>
-                      <span className="text-xs text-zinc-400">Direct Email</span>
-                      <div className="text-sm font-semibold text-zinc-200">{personal.contactEmail}</div>
-                    </div>
-                  </div>
-                  <a
-                    href={personal.emailUrl}
-                    className="inline-flex shrink-0 items-center gap-1.5 rounded-lg border border-amber-500/30 bg-amber-500/10 px-3 py-1.5 text-xs font-semibold text-amber-300 hover:bg-amber-500/20 transition-colors"
-                  >
-                    <span>Send Email</span>
-                    <ArrowUpRight className="h-3 w-3" />
-                  </a>
-                </div>
-              </div>
-
-              {/* Card 2: WhatsApp (WhatsApp Only: 08158896523) */}
-              <div className="rounded-xl border border-emerald-500/30 bg-emerald-500/5 p-4 transition-all hover:border-emerald-500/50">
-                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                  <div className="flex items-center gap-3">
-                    <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-emerald-500/20 text-emerald-400 shrink-0">
-                      <WhatsAppIcon className="h-5 w-5" />
-                    </div>
-                    <div>
-                      <div className="flex items-center gap-2">
-                        <span className="text-xs text-emerald-400 font-semibold">WhatsApp</span>
-                        <span className="rounded bg-emerald-500/20 px-2 py-0.5 text-[10px] font-mono font-medium text-emerald-300">
-                          WhatsApp Only
-                        </span>
-                      </div>
-                      <div className="text-sm font-semibold text-zinc-100 font-mono mt-0.5">{personal.whatsapp}</div>
-                    </div>
-                  </div>
-                  <a
-                    href={personal.whatsappUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center justify-center gap-1.5 rounded-lg bg-emerald-500 px-3.5 py-1.5 text-xs font-bold text-zinc-950 hover:bg-emerald-400 transition-colors shrink-0 shadow-sm"
-                  >
-                    <span>Open WhatsApp</span>
-                    <ArrowUpRight className="h-3 w-3" />
-                  </a>
-                </div>
-              </div>
-
-              {/* Card 3: Phone Call (08031680058) */}
-              <div className="rounded-xl border border-cyan-500/30 bg-cyan-500/5 p-4 transition-all hover:border-cyan-500/50">
-                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                  <div className="flex items-center gap-3">
-                    <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-cyan-500/20 text-cyan-400 shrink-0">
-                      <PhoneCall className="h-5 w-5" />
-                    </div>
-                    <div>
-                      <div className="flex items-center gap-2">
-                        <span className="text-xs text-cyan-400 font-semibold">Voice Phone Line</span>
-                        <span className="rounded bg-cyan-500/20 px-2 py-0.5 text-[10px] font-mono font-medium text-cyan-300">
-                          Calls Only
-                        </span>
-                      </div>
-                      <div className="text-sm font-semibold text-zinc-100 font-mono mt-0.5">{personal.phone}</div>
-                    </div>
-                  </div>
-                  <a
-                    href={personal.phoneCallUrl}
-                    className="inline-flex items-center justify-center gap-1.5 rounded-lg bg-cyan-500 px-3.5 py-1.5 text-xs font-bold text-zinc-950 hover:bg-cyan-400 transition-colors shrink-0 shadow-sm"
-                  >
-                    <span>Call Now</span>
-                    <PhoneCall className="h-3 w-3" />
-                  </a>
-                </div>
-              </div>
-
-              {/* Card 4: Location */}
-              <div className="flex items-center gap-3.5 rounded-xl border border-zinc-800 bg-zinc-900/60 p-4">
-                <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-zinc-800 text-zinc-400 shrink-0">
-                  <MapPin className="h-5 w-5" />
-                </div>
-                <div>
-                  <span className="text-xs text-zinc-400">Base of Operations</span>
-                  <div className="text-sm font-semibold text-zinc-200">{personal.location}</div>
-                </div>
-              </div>
-
-              {/* Optional Feature-Flagged Booking Link (Active only when NEXT_PUBLIC_BOOKING_URL is configured) */}
-              {bookingUrl && (
-                <a
-                  href={bookingUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  onClick={() => trackLeadEvent("contact_cta_click", { location: "booking_card" })}
-                  className="flex items-center justify-between rounded-xl border border-amber-500/40 bg-amber-500/10 p-4 transition-colors hover:border-amber-400 hover:bg-amber-500/15"
-                >
-                  <div className="flex items-center gap-3.5">
-                    <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-amber-500/20 text-amber-400 shrink-0">
-                      <Calendar className="h-5 w-5" />
-                    </div>
-                    <div>
-                      <span className="text-xs text-amber-400 font-semibold">30-Min Discovery Session</span>
-                      <div className="text-sm font-semibold text-zinc-100">Book a Discovery Call</div>
-                      <div className="text-[11px] text-zinc-300">Africa/Lagos (WAT) • Converted to your timezone</div>
-                    </div>
-                  </div>
-                  <ArrowUpRight className="h-4 w-4 text-amber-400 shrink-0" />
-                </a>
-              )}
-
-              {/* Card 5: Upwork Profile Direct Link */}
-              <a
-                href={personal.upwork}
-                target="_blank"
-                rel="noopener noreferrer"
-                onClick={() => trackLeadEvent("upwork_click", { location: "contact_section" })}
-                className="flex items-center justify-between rounded-xl border border-zinc-800 bg-zinc-900/60 p-4 transition-colors hover:border-cyan-400 hover:bg-zinc-900"
-              >
-                <div className="flex items-center gap-3.5">
-                  <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-cyan-500/20 text-cyan-400 shrink-0">
-                    <ArrowUpRight className="h-5 w-5" />
-                  </div>
-                  <div>
-                    <span className="text-xs text-cyan-400 font-semibold">Direct Freelance &amp; Consulting</span>
-                    <div className="text-sm font-semibold text-zinc-100">Hire on Upwork</div>
-                    <div className="text-[11px] text-zinc-400 font-mono">upwork.com/freelancers/~016e0112602d07ca42</div>
-                  </div>
-                </div>
-                <span className="hidden sm:inline-flex text-xs font-semibold text-cyan-400">View Profile &rarr;</span>
-              </a>
-
-              {/* Card 6: SK PROJECTS Agency Direct Link */}
-              <div className="rounded-xl border border-amber-500/30 bg-gradient-to-br from-amber-500/10 to-zinc-900 p-5">
-                <div className="flex items-center gap-2 text-xs font-semibold text-amber-400">
-                  <Sparkles className="h-4 w-4" />
-                  <span>Looking for Full Agency Engagements?</span>
-                </div>
-                <p className="mt-2 text-xs text-zinc-300">
-                  For brand identity systems, high-visibility hoardings, or larger software product engineering, visit {agency.name}.
-                </p>
-                <a
-                  href={agency.websiteUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  onClick={() => trackLeadEvent("agency_click", { location: "contact_section" })}
-                  className="mt-4 inline-flex items-center gap-1.5 rounded-lg bg-amber-500 px-4 py-2 text-xs font-bold uppercase tracking-wider text-zinc-950 hover:bg-amber-400 transition-colors"
-                >
-                  <span>Visit {agency.websiteUrl.replace("https://", "").replace("/", "")}</span>
-                  <ArrowUpRight className="h-3.5 w-3.5" />
-                </a>
-              </div>
-            </div>
-          </div>
-
-          {/* Right Column: Contact Inquiry Form */}
-          <div id="contact-form" className="lg:col-span-7 scroll-mt-24">
+        {/* Centered 2-Column Split: White Form Card Left + Transparent Direct Connect Right */}
+        <div className="mx-auto max-w-6xl grid grid-cols-1 gap-10 lg:grid-cols-12 items-stretch">
+          {/* Left: Pure White Form Card */}
+          <div
+            id="contact-form"
+            className="lg:col-span-7 scroll-mt-24 rounded-[20px] bg-white text-[#05080c] p-6 sm:p-9 shadow-2xl"
+          >
             <Suspense fallback={null}>
               <ContactPrefillReader onPrefill={handlePrefill} />
             </Suspense>
-            <div className="rounded-2xl border border-zinc-800 bg-zinc-900/60 p-6 sm:p-8">
-              {isSubmitted ? (
-                <div role="status" aria-live="polite" className="py-12 text-center">
-                  <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-emerald-500/10 text-emerald-400">
-                    <CheckCircle2 className="h-8 w-8" />
+
+            {isSubmitted ? (
+              <div role="status" aria-live="polite" className="py-12 text-center">
+                <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-[#05080c] text-white">
+                  <CheckCircle2 className="h-7 w-7" />
+                </div>
+                <h3 className="mt-5 text-2xl font-medium tracking-[-0.02em] text-[#05080c]">
+                  Message Sent Successfully
+                </h3>
+                {submittedReference && (
+                  <div className="mt-2 inline-block rounded-full border border-[#e5e5e5] bg-[#f5f5f5] px-3.5 py-1 font-mono text-xs text-[#05080c]">
+                    Reference: {submittedReference}
                   </div>
-                  <h3 className="mt-4 text-2xl font-bold text-zinc-100">
-                    Message Sent Successfully
-                  </h3>
-                  {submittedReference && (
-                    <div className="mt-2 inline-block rounded-full border border-zinc-700 bg-zinc-950 px-3 py-1 font-mono text-xs text-amber-400">
-                      Reference: {submittedReference}
-                    </div>
-                  )}
-                  <p className="mt-3 text-sm text-zinc-300 max-w-md mx-auto">
-                    Thank you for reaching out. A confirmation email has been sent to{" "}
-                    <span className="text-zinc-100 font-medium">{formData.email}</span>, and Sunkanmi Olowonishaye will respond from{" "}
-                    <span className="text-amber-400 font-mono text-xs">{personal.contactEmail}</span> within 24 hours.
-                  </p>
-                  <button
-                    type="button"
+                )}
+                <p className="mt-3 text-sm text-[#5b5b5b] max-w-md mx-auto">
+                  Thank you for reaching out. A confirmation email has been sent to{" "}
+                  <span className="text-[#05080c] font-medium">{formData.email}</span>, and {personal.name} will respond from{" "}
+                  <span className="font-mono text-xs text-[#05080c]">{personal.contactEmail}</span> within 24 hours.
+                </p>
+                <div className="mt-7">
+                  <PillButton
+                    variant="black"
                     onClick={() => {
                       setIsSubmitted(false);
                       setErrorMessage(null);
@@ -411,230 +257,394 @@ export default function ContactSection() {
                         website: "",
                       });
                     }}
-                    className="mt-6 rounded-lg border border-zinc-700 px-4 py-2 text-xs font-semibold text-zinc-200 hover:bg-zinc-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400"
                   >
-                    Send Another Inquiry
-                  </button>
+                    Send another inquiry
+                  </PillButton>
                 </div>
-              ) : (
-                <form onSubmit={handleSubmit} className="space-y-5" noValidate={false}>
-                  <div className="flex flex-wrap items-center justify-between gap-2">
-                    <h3 className="text-lg font-bold text-zinc-100">
-                      Send a Project or Advisory Inquiry
-                    </h3>
-                    {referencedProject && (
-                      <span className="inline-flex items-center gap-1.5 rounded-full border border-cyan-500/30 bg-cyan-500/10 px-3 py-1 text-[11px] font-medium text-cyan-300">
-                        <BookmarkCheck className="h-3.5 w-3.5" />
-                        <span>Ref: {referencedProject}</span>
-                      </span>
-                    )}
-                  </div>
-
-                  {/* Hidden honeypot field for spam protection */}
-                  <input
-                    type="text"
-                    name="website"
-                    tabIndex={-1}
-                    autoComplete="off"
-                    value={formData.website}
-                    onChange={(e) => setFormData({ ...formData, website: e.target.value })}
-                    className="sr-only"
-                    aria-hidden="true"
-                  />
-
-                  {errorMessage && (
-                    <div
-                      role="alert"
-                      aria-live="assertive"
-                      className="flex items-start gap-2.5 rounded-xl border border-red-500/30 bg-red-500/10 p-3.5 text-xs text-red-200"
-                    >
-                      <AlertCircle className="h-4 w-4 shrink-0 mt-0.5 text-red-400" />
-                      <span>{errorMessage}</span>
-                    </div>
+              </div>
+            ) : (
+              <form onSubmit={handleSubmit} className="space-y-4" noValidate={false}>
+                <div className="flex flex-wrap items-center justify-between gap-2 pb-2">
+                  <h3 className="text-2xl font-medium tracking-[-0.02em] text-[#05080c]">
+                    Let&apos;s work together
+                  </h3>
+                  {referencedProject && (
+                    <span className="inline-flex items-center gap-1.5 rounded-full border border-[#e5e5e5] bg-[#f5f5f5] px-3 py-1 text-[11px] font-medium text-[#05080c]">
+                      <BookmarkCheck className="h-3.5 w-3.5" />
+                      <span>Ref: {referencedProject}</span>
+                    </span>
                   )}
+                </div>
 
-                  <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-                    <div>
-                      <label htmlFor="contact-name" className="block text-xs font-medium text-zinc-200 mb-1.5">
-                        Your Name
-                      </label>
-                      <input
-                        ref={nameInputRef}
-                        id="contact-name"
-                        name="name"
-                        type="text"
-                        autoComplete="name"
-                        required
-                        minLength={2}
-                        maxLength={120}
-                        value={formData.name}
-                        onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                        placeholder="e.g. John Doe"
-                        className="w-full rounded-xl border border-zinc-700 bg-zinc-950 px-4 py-2.5 text-sm text-zinc-100 placeholder-zinc-500 focus:border-amber-400 focus:outline-none focus:ring-2 focus:ring-amber-400/20"
-                      />
-                    </div>
-                    <div>
-                      <label htmlFor="contact-email" className="block text-xs font-medium text-zinc-200 mb-1.5">
-                        Your Email
-                      </label>
-                      <input
-                        id="contact-email"
-                        name="email"
-                        type="email"
-                        autoComplete="email"
-                        required
-                        maxLength={200}
-                        value={formData.email}
-                        onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                        placeholder="john@company.com"
-                        className="w-full rounded-xl border border-zinc-700 bg-zinc-950 px-4 py-2.5 text-sm text-zinc-100 placeholder-zinc-500 focus:border-amber-400 focus:outline-none focus:ring-2 focus:ring-amber-400/20"
-                      />
-                    </div>
+                {/* Honeypot */}
+                <input
+                  type="text"
+                  name="website"
+                  tabIndex={-1}
+                  autoComplete="off"
+                  value={formData.website}
+                  onChange={(e) => setFormData({ ...formData, website: e.target.value })}
+                  className="sr-only"
+                  aria-hidden="true"
+                />
+
+                {errorMessage && (
+                  <div
+                    role="alert"
+                    aria-live="assertive"
+                    className="flex items-start gap-2.5 rounded-[10px] border border-red-300 bg-red-50 p-3.5 text-xs text-red-800"
+                  >
+                    <AlertCircle className="h-4 w-4 shrink-0 mt-0.5 text-red-600" />
+                    <span>{errorMessage}</span>
                   </div>
+                )}
 
+                <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                   <div>
-                    <label htmlFor="contact-subject" className="block text-xs font-medium text-zinc-200 mb-1.5">
-                      Subject / Project Scope
+                    <label
+                      htmlFor="contact-name"
+                      className="block text-xs font-medium text-[#05080c] mb-1.5"
+                    >
+                      Full name*
+                    </label>
+                    <input
+                      ref={nameInputRef}
+                      id="contact-name"
+                      name="name"
+                      type="text"
+                      autoComplete="name"
+                      required
+                      minLength={2}
+                      maxLength={120}
+                      value={formData.name}
+                      onChange={(e) => setFormData({ ...formData, name: e.target.value })}
+                      placeholder="John Doe"
+                      className="w-full rounded-[10px] border border-[#e5e5e5] bg-white px-4 py-2.5 text-sm text-[#05080c] placeholder-[#999] focus:border-[#05080c] focus:outline-none"
+                    />
+                  </div>
+                  <div>
+                    <label
+                      htmlFor="contact-email"
+                      className="block text-xs font-medium text-[#05080c] mb-1.5"
+                    >
+                      Email address*
+                    </label>
+                    <input
+                      id="contact-email"
+                      name="email"
+                      type="email"
+                      autoComplete="email"
+                      required
+                      maxLength={200}
+                      value={formData.email}
+                      onChange={(e) => setFormData({ ...formData, email: e.target.value })}
+                      placeholder="john@company.com"
+                      className="w-full rounded-[10px] border border-[#e5e5e5] bg-white px-4 py-2.5 text-sm text-[#05080c] placeholder-[#999] focus:border-[#05080c] focus:outline-none"
+                    />
+                  </div>
+                </div>
+
+                <div>
+                  <label
+                    htmlFor="contact-subject"
+                    className="block text-xs font-medium text-[#05080c] mb-1.5"
+                  >
+                    Project scope*
+                  </label>
+                  <select
+                    id="contact-subject"
+                    name="subject"
+                    required
+                    aria-invalid={Boolean(fieldErrors.subject)}
+                    value={formData.subject}
+                    onChange={(e) => setFormData({ ...formData, subject: e.target.value })}
+                    className="w-full rounded-[10px] border border-[#e5e5e5] bg-white px-4 py-2.5 text-sm text-[#05080c] focus:border-[#05080c] focus:outline-none"
+                  >
+                    <option value="" disabled>
+                      Select a project scope...
+                    </option>
+                    {INQUIRY_SERVICE_OPTIONS.map((opt) => (
+                      <option key={opt.slug} value={opt.value}>
+                        {opt.label}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+
+                <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
+                  <div>
+                    <label
+                      htmlFor="contact-company"
+                      className="block text-xs font-medium text-[#5b5b5b] mb-1.5"
+                    >
+                      Company (Optional)
+                    </label>
+                    <input
+                      id="contact-company"
+                      name="company"
+                      type="text"
+                      autoComplete="organization"
+                      maxLength={150}
+                      value={formData.company}
+                      onChange={(e) => setFormData({ ...formData, company: e.target.value })}
+                      placeholder="Company or studio"
+                      className="w-full rounded-[10px] border border-[#e5e5e5] bg-white px-3.5 py-2.5 text-xs sm:text-sm text-[#05080c] placeholder-[#999] focus:border-[#05080c] focus:outline-none"
+                    />
+                  </div>
+                  <div>
+                    <label
+                      htmlFor="contact-budget"
+                      className="block text-xs font-medium text-[#5b5b5b] mb-1.5"
+                    >
+                      Budget (Optional)
                     </label>
                     <select
-                      id="contact-subject"
-                      name="subject"
-                      required
-                      aria-invalid={Boolean(fieldErrors.subject)}
-                      value={formData.subject}
-                      onChange={(e) => setFormData({ ...formData, subject: e.target.value })}
-                      className="w-full rounded-xl border border-zinc-700 bg-zinc-950 px-4 py-2.5 text-sm text-zinc-100 focus:border-amber-400 focus:outline-none focus:ring-2 focus:ring-amber-400/20"
+                      id="contact-budget"
+                      name="budget"
+                      value={formData.budget}
+                      onChange={(e) => setFormData({ ...formData, budget: e.target.value })}
+                      className="w-full rounded-[10px] border border-[#e5e5e5] bg-white px-3.5 py-2.5 text-xs sm:text-sm text-[#05080c] focus:border-[#05080c] focus:outline-none"
                     >
-                      <option value="" disabled>
-                        Select a project scope...
-                      </option>
-                      {INQUIRY_SERVICE_OPTIONS.map((opt) => (
-                        <option key={opt.slug} value={opt.value}>
+                      {BUDGET_OPTIONS.map((opt) => (
+                        <option key={opt.value} value={opt.value}>
                           {opt.label}
                         </option>
                       ))}
                     </select>
                   </div>
-
-                  {/* Optional Qualification Fields */}
-                  <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
-                    <div>
-                      <label htmlFor="contact-company" className="block text-xs font-medium text-zinc-300 mb-1.5">
-                        Company <span className="text-zinc-500">(Optional)</span>
-                      </label>
-                      <input
-                        id="contact-company"
-                        name="company"
-                        type="text"
-                        autoComplete="organization"
-                        maxLength={150}
-                        value={formData.company}
-                        onChange={(e) => setFormData({ ...formData, company: e.target.value })}
-                        placeholder="Company or studio"
-                        className="w-full rounded-xl border border-zinc-800 bg-zinc-950 px-3.5 py-2.5 text-xs sm:text-sm text-zinc-100 placeholder-zinc-500 focus:border-amber-400 focus:outline-none focus:ring-2 focus:ring-amber-400/20"
-                      />
-                    </div>
-                    <div>
-                      <label htmlFor="contact-budget" className="block text-xs font-medium text-zinc-300 mb-1.5">
-                        Budget Band <span className="text-zinc-500">(Optional)</span>
-                      </label>
-                      <select
-                        id="contact-budget"
-                        name="budget"
-                        value={formData.budget}
-                        onChange={(e) => setFormData({ ...formData, budget: e.target.value })}
-                        className="w-full rounded-xl border border-zinc-800 bg-zinc-950 px-3.5 py-2.5 text-xs sm:text-sm text-zinc-100 focus:border-amber-400 focus:outline-none focus:ring-2 focus:ring-amber-400/20"
-                      >
-                        {BUDGET_OPTIONS.map((opt) => (
-                          <option key={opt.value} value={opt.value}>
-                            {opt.label}
-                          </option>
-                        ))}
-                      </select>
-                    </div>
-                    <div>
-                      <label htmlFor="contact-timeline" className="block text-xs font-medium text-zinc-300 mb-1.5">
-                        Target Start <span className="text-zinc-500">(Optional)</span>
-                      </label>
-                      <select
-                        id="contact-timeline"
-                        name="timeline"
-                        value={formData.timeline}
-                        onChange={(e) => setFormData({ ...formData, timeline: e.target.value })}
-                        className="w-full rounded-xl border border-zinc-800 bg-zinc-950 px-3.5 py-2.5 text-xs sm:text-sm text-zinc-100 focus:border-amber-400 focus:outline-none focus:ring-2 focus:ring-amber-400/20"
-                      >
-                        {TIMELINE_OPTIONS.map((opt) => (
-                          <option key={opt.value} value={opt.value}>
-                            {opt.label}
-                          </option>
-                        ))}
-                      </select>
-                    </div>
-                  </div>
-
                   <div>
-                    <label htmlFor="contact-message" className="block text-xs font-medium text-zinc-200 mb-1.5">
-                      Message / Project Details
+                    <label
+                      htmlFor="contact-timeline"
+                      className="block text-xs font-medium text-[#5b5b5b] mb-1.5"
+                    >
+                      Timeline (Optional)
                     </label>
-                    <textarea
-                      id="contact-message"
-                      name="message"
-                      required
-                      minLength={10}
-                      maxLength={3000}
-                      rows={4}
-                      aria-invalid={Boolean(fieldErrors.message)}
-                      value={formData.message}
-                      onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-                      placeholder="Share your goals, current architecture challenges, or scope of work..."
-                      className="w-full rounded-xl border border-zinc-700 bg-zinc-950 px-4 py-2.5 text-sm text-zinc-100 placeholder-zinc-500 focus:border-amber-400 focus:outline-none focus:ring-2 focus:ring-amber-400/20 resize-none"
-                    />
+                    <select
+                      id="contact-timeline"
+                      name="timeline"
+                      value={formData.timeline}
+                      onChange={(e) => setFormData({ ...formData, timeline: e.target.value })}
+                      className="w-full rounded-[10px] border border-[#e5e5e5] bg-white px-3.5 py-2.5 text-xs sm:text-sm text-[#05080c] focus:border-[#05080c] focus:outline-none"
+                    >
+                      {TIMELINE_OPTIONS.map((opt) => (
+                        <option key={opt.value} value={opt.value}>
+                          {opt.label}
+                        </option>
+                      ))}
+                    </select>
                   </div>
+                </div>
 
-                  {/* Separate Unchecked Optional Updates Consent (Never Bundled) */}
-                  <div className="flex items-start gap-2.5">
-                    <input
-                      id="contact-consent-marketing"
-                      name="consentMarketing"
-                      type="checkbox"
-                      checked={formData.consentMarketing}
-                      onChange={(e) =>
-                        setFormData({ ...formData, consentMarketing: e.target.checked })
-                      }
-                      className="mt-0.5 h-4 w-4 rounded border-zinc-700 bg-zinc-950 text-amber-500 focus:ring-amber-400"
-                    />
-                    <label htmlFor="contact-consent-marketing" className="text-xs text-zinc-300 leading-relaxed">
-                      <span className="text-zinc-400">(Optional)</span> Send me occasional technical insights or availability updates. You can opt out anytime.
-                    </label>
-                  </div>
+                <div>
+                  <label
+                    htmlFor="contact-message"
+                    className="block text-xs font-medium text-[#05080c] mb-1.5"
+                  >
+                    Message*
+                  </label>
+                  <textarea
+                    id="contact-message"
+                    name="message"
+                    required
+                    minLength={10}
+                    maxLength={3000}
+                    rows={4}
+                    aria-invalid={Boolean(fieldErrors.message)}
+                    value={formData.message}
+                    onChange={(e) => setFormData({ ...formData, message: e.target.value })}
+                    placeholder="Share your goals, architecture requirements, or scope of work..."
+                    className="w-full rounded-[10px] border border-[#e5e5e5] bg-white px-4 py-2.5 text-sm text-[#05080c] placeholder-[#999] focus:border-[#05080c] focus:outline-none resize-none"
+                  />
+                </div>
 
+                <div className="flex items-start gap-2.5 pt-1">
+                  <input
+                    id="contact-consent-marketing"
+                    name="consentMarketing"
+                    type="checkbox"
+                    checked={formData.consentMarketing}
+                    onChange={(e) =>
+                      setFormData({ ...formData, consentMarketing: e.target.checked })
+                    }
+                    className="mt-0.5 h-4 w-4 rounded border-[#d4d4d4] accent-[#05080c]"
+                  />
+                  <label
+                    htmlFor="contact-consent-marketing"
+                    className="text-xs text-[#5b5b5b] leading-relaxed"
+                  >
+                    (Optional) Send me occasional technical insights or availability updates.
+                  </label>
+                </div>
+
+                <div className="pt-2 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
                   <button
                     type="submit"
                     disabled={isSubmitting}
-                    className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-amber-500 py-3 text-xs font-bold uppercase tracking-wider text-zinc-950 transition-all hover:bg-amber-400 active:scale-[0.99] shadow-lg shadow-amber-500/10 disabled:opacity-60 disabled:cursor-not-allowed focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-300"
+                    className="inline-flex h-[44px] items-center justify-center gap-2 rounded-full bg-[#05080c] px-8 text-sm font-medium text-white transition-all hover:bg-[#1c2026] active:scale-[0.98] disabled:opacity-60"
                   >
                     {isSubmitting ? (
                       <>
                         <Loader2 className="h-4 w-4 animate-spin" />
-                        <span>Sending Inquiry...</span>
+                        <span>Sending...</span>
                       </>
                     ) : (
-                      <>
-                        <Send className="h-4 w-4" />
-                        <span>Send Inquiry to Sunkanmi</span>
-                      </>
+                      <span>Submit inquiry</span>
                     )}
                   </button>
 
-                  <p className="text-xs text-zinc-400 text-center leading-relaxed">
-                    Your details are used solely to review and respond to your inquiry. Read our{" "}
-                    <Link href="/privacy" className="text-amber-400 hover:underline font-medium">
-                      Privacy &amp; Inquiry Data Notice
-                    </Link>
+                  <div className="text-xs text-[#5b5b5b]">
+                    <span>Do you prefer email? </span>
+                    <button
+                      type="button"
+                      onClick={handleCopyEmail}
+                      className="inline-flex items-center gap-1 font-medium text-[#05080c] hover:underline"
+                    >
+                      <span>{personal.contactEmail}</span>
+                      {copied ? (
+                        <Check className="h-3 w-3" />
+                      ) : (
+                        <Copy className="h-3 w-3" />
+                      )}
+                    </button>
+                  </div>
+                </div>
+
+                <p className="text-[11px] text-[#5b5b5b] pt-2">
+                  Used solely to review and respond to your inquiry.{" "}
+                  <Link href="/privacy" className="text-[#05080c] underline">
+                    Privacy &amp; Inquiry Data Notice
+                  </Link>
+                  .
+                </p>
+              </form>
+            )}
+          </div>
+
+          {/* Right: Transparent Atmospheric Direct Connect Column */}
+          <div className="lg:col-span-5 flex flex-col justify-between py-2 lg:pl-6">
+            <div>
+              <h3 className="text-2xl sm:text-3xl font-medium tracking-[-0.02em] text-white">
+                How do we connect?
+              </h3>
+              <ul className="mt-6 space-y-4 text-sm sm:text-base text-white/90">
+                <li className="flex items-start gap-3">
+                  <FourPointStar className="h-3.5 w-3.5 mt-1.5 text-white" />
+                  <span>
+                    Direct technical response from {personal.name} within 24 hours.
+                  </span>
+                </li>
+                <li className="flex items-start gap-3">
+                  <FourPointStar className="h-3.5 w-3.5 mt-1.5 text-white" />
+                  <span>
+                    WhatsApp:{" "}
+                    <a
+                      href={personal.whatsappUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      onClick={() =>
+                        trackLeadEvent("whatsapp_click", { location: "contact_right" })
+                      }
+                      className="underline decoration-white/30 underline-offset-4 hover:decoration-white"
+                    >
+                      {personal.whatsapp}
+                    </a>{" "}
+                    &bull; Voice:{" "}
+                    <a
+                      href={personal.phoneCallUrl}
+                      onClick={() =>
+                        trackLeadEvent("phone_call_click", { location: "contact_right" })
+                      }
+                      className="underline decoration-white/30 underline-offset-4 hover:decoration-white"
+                    >
+                      {personal.phone}
+                    </a>
+                  </span>
+                </li>
+                <li className="flex items-start gap-3">
+                  <FourPointStar className="h-3.5 w-3.5 mt-1.5 text-white" />
+                  <span>
+                    Available via direct contract,{" "}
+                    <a
+                      href={personal.upwork}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="underline decoration-white/30 underline-offset-4 hover:decoration-white"
+                    >
+                      Upwork
+                    </a>
+                    , or{" "}
+                    <a
+                      href={agency.websiteUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="underline decoration-white/30 underline-offset-4 hover:decoration-white"
+                    >
+                      {agency.name}
+                    </a>
                     .
-                  </p>
-                </form>
-              )}
+                  </span>
+                </li>
+              </ul>
+
+              {/* Direct External Links */}
+              <div className="mt-8 space-y-2.5 border-t border-white/10 pt-6 text-sm">
+                <a
+                  href={personal.upwork}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={() => trackLeadEvent("upwork_click", { location: "contact_section" })}
+                  className="flex items-center justify-between text-[#aaa9ad] hover:text-white transition-colors"
+                >
+                  <span>Hire directly on Upwork</span>
+                  <ArrowUpRight className="h-4 w-4" />
+                </a>
+                <a
+                  href={agency.websiteUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={() => trackLeadEvent("agency_click", { location: "contact_section" })}
+                  className="flex items-center justify-between text-[#aaa9ad] hover:text-white transition-colors"
+                >
+                  <span>Explore SK PROJECTS Studio</span>
+                  <ArrowUpRight className="h-4 w-4" />
+                </a>
+              </div>
+            </div>
+
+            {/* Bottom Leader Card + White Pill CTA */}
+            <div className="mt-10 border-t border-white/10 pt-8">
+              <div className="flex items-center gap-3.5">
+                <div className="relative h-12 w-12 overflow-hidden rounded-full border border-white/20 shrink-0">
+                  <Image
+                    src="/images/sunkanmi-hero.jpg"
+                    alt={personal.name}
+                    fill
+                    sizes="48px"
+                    className="object-cover object-top grayscale"
+                  />
+                </div>
+                <div>
+                  <div className="text-base font-medium text-white">
+                    {personal.name}
+                  </div>
+                  <div className="text-xs text-[#aaa9ad]">
+                    Software Engineer &amp; CTO &bull; {personal.location}
+                  </div>
+                </div>
+              </div>
+
+              <div className="mt-6">
+                <PillButton
+                  href={personal.whatsappUrl}
+                  external={true}
+                  variant="white"
+                  onClick={() =>
+                    trackLeadEvent("whatsapp_click", { location: "contact_cta_pill" })
+                  }
+                >
+                  Chat on WhatsApp
+                </PillButton>
+              </div>
             </div>
           </div>
         </div>

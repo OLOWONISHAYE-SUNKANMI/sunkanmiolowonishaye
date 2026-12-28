@@ -4,7 +4,8 @@ import BreadcrumbJsonLd from "@/components/BreadcrumbJsonLd";
 import Footer from "@/components/Footer";
 import ProjectsSection from "@/components/ProjectsSection";
 import { portfolioConfig } from "@/data/portfolioData";
-import { Briefcase, ShieldCheck, ArrowUpRight } from "lucide-react";
+import { FourPointStar, PillButton, SectionEyebrow } from "@/components/IgnitexUI";
+import { ShieldCheck, ArrowUpRight } from "lucide-react";
 
 export const metadata: Metadata = {
   title: "Work & Project Portfolio | Construction Tech & Enterprise SaaS",
@@ -25,54 +26,97 @@ export const metadata: Metadata = {
 };
 
 export default function ProjectsPage() {
+  const projectCount = String(portfolioConfig.projects.length).padStart(2, "0");
+
   return (
-    <div className="flex min-h-screen flex-col bg-zinc-950 text-zinc-100">
+    <div className="flex min-h-screen flex-col bg-[#05080c] text-white">
       <BreadcrumbJsonLd items={[{ name: "Portfolio", path: "/projects" }]} />
       <Navbar />
 
       <main id="main-content" className="flex-1">
-        {/* Page Header */}
-        <section className="border-b border-zinc-800/80 bg-zinc-950 py-16 sm:py-24 bg-grid-pattern">
-          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-            <div className="max-w-3xl">
-              <div className="inline-flex items-center gap-2 rounded-full border border-zinc-800 bg-zinc-900/90 px-3.5 py-1 text-xs font-semibold uppercase tracking-wider text-amber-400">
-                <Briefcase className="h-3.5 w-3.5" />
-                <span>5+ Years • Construction &amp; SaaS Engineering Impact</span>
+        {/* Ignitex Dark Editorial Hero */}
+        <section className="relative overflow-hidden bg-ignitex-noise text-white pt-14 pb-16 sm:pt-20 sm:pb-24 border-b border-white/10">
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_75%_25%,rgba(255,255,255,0.08)_0%,transparent_65%)]"
+          />
+
+          <div className="relative z-10 mx-auto max-w-[1440px] px-5 sm:px-10">
+            {/* Top Metadata Bar */}
+            <div className="grid grid-cols-1 sm:grid-cols-3 items-center gap-3 text-sm tracking-[-0.02em] pb-10 sm:pb-14 border-b border-white/10">
+              <div>
+                <SectionEyebrow theme="dark">
+                  5+ Years &bull; Construction &amp; SaaS Impact
+                </SectionEyebrow>
               </div>
-              <h1 className="mt-4 text-4xl font-extrabold tracking-tight text-zinc-100 sm:text-5xl lg:text-6xl">
-                Project Portfolio &amp; Architecture Impact
-              </h1>
-              <p className="mt-6 text-lg text-zinc-300 leading-relaxed">
-                A curated overview of construction intelligence platforms, conversational field-reporting SaaS, enterprise RBAC systems, and industrial brand architectures delivered across 5+ years of engineering leadership.
-              </p>
+              <div className="sm:text-center text-[#aaa9ad]">
+                ({projectCount} Featured Builds)
+              </div>
+              <div className="sm:text-right text-[#aaa9ad]">
+                NDA-Safe Architecture Portfolio
+              </div>
             </div>
 
-            {/* NDA Compliance Notice & Verified Channels */}
-            <div className="mt-8 flex flex-wrap items-center gap-3">
-              <div className="inline-flex items-center gap-2 rounded-lg border border-zinc-800 bg-zinc-900/80 px-3.5 py-2 text-xs text-zinc-300">
-                <ShieldCheck className="h-4 w-4 text-emerald-400 shrink-0" />
-                <span>Client identities &amp; proprietary URLs are withheld to honor NDA agreements</span>
+            {/* Oversized Mixed-Font Lockup */}
+            <div className="pt-10 sm:pt-14">
+              <h1 className="select-none">
+                <span className="block text-[clamp(3.25rem,11vw,9.5rem)] font-semibold leading-[0.94] tracking-[-0.04em] text-[#f0f0f0]">
+                  Selected
+                </span>
+                <span className="flex flex-wrap items-baseline gap-x-4 sm:gap-x-6 -mt-2 sm:-mt-5">
+                  <span className="font-script text-[clamp(4.5rem,14vw,13rem)] leading-[0.78] tracking-[-0.04em] text-[#aaa9ad]">
+                    &amp;
+                  </span>
+                  <span className="text-[clamp(3.25rem,11vw,9.5rem)] font-semibold leading-[0.94] tracking-[-0.04em] text-white">
+                    Shipped
+                  </span>
+                </span>
+              </h1>
+            </div>
+
+            {/* Bottom Split */}
+            <div className="mt-12 sm:mt-16 flex flex-col gap-10 lg:flex-row lg:items-end lg:justify-between">
+              <div className="max-w-2xl">
+                <div className="flex items-start gap-3">
+                  <FourPointStar className="h-3.5 w-3.5 text-white mt-1.5" />
+                  <p className="text-base sm:text-[19px] font-medium leading-[1.35] tracking-[-0.02em] text-white/90">
+                    A curated overview of construction intelligence platforms, conversational field-reporting SaaS, enterprise RBAC systems, and industrial brand architectures delivered across 5+ years of engineering leadership.
+                  </p>
+                </div>
+
+                {/* NDA Compliance Notice */}
+                <div className="mt-6 inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-4 py-1.5 text-xs text-[#aaa9ad]">
+                  <ShieldCheck className="h-3.5 w-3.5 text-white shrink-0" />
+                  <span>Client identities &amp; proprietary URLs are withheld to honor NDA agreements</span>
+                </div>
               </div>
 
-              <a
-                href={portfolioConfig.agency.websiteUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 rounded-lg border border-amber-500/30 bg-amber-500/10 px-3.5 py-2 text-xs font-semibold text-amber-300 hover:bg-amber-500/20"
-              >
-                <span>SK PROJECTS (skprojects.tech)</span>
-                <ArrowUpRight className="h-3.5 w-3.5" />
-              </a>
-
-              <a
-                href={portfolioConfig.personal.upwork}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 rounded-lg border border-cyan-500/30 bg-cyan-500/10 px-3.5 py-2 text-xs font-semibold text-cyan-300 hover:bg-cyan-500/20"
-              >
-                <span>Verified Upwork Profile</span>
-                <ArrowUpRight className="h-3.5 w-3.5" />
-              </a>
+              {/* Right Verified Channels & CTA */}
+              <div className="flex flex-col items-start lg:items-end gap-4 shrink-0">
+                <PillButton href="/contact" variant="white">
+                  Start a project
+                </PillButton>
+                <div className="flex flex-wrap items-center gap-5 text-xs text-[#aaa9ad]">
+                  <a
+                    href={portfolioConfig.agency.websiteUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1 hover:text-white transition-colors"
+                  >
+                    <span>SK PROJECTS (skprojects.tech)</span>
+                    <ArrowUpRight className="h-3.5 w-3.5" />
+                  </a>
+                  <a
+                    href={portfolioConfig.personal.upwork}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1 hover:text-white transition-colors"
+                  >
+                    <span>Verified Upwork Profile</span>
+                    <ArrowUpRight className="h-3.5 w-3.5" />
+                  </a>
+                </div>
+              </div>
             </div>
           </div>
         </section>
@@ -81,27 +125,24 @@ export default function ProjectsPage() {
         <ProjectsSection />
 
         {/* NDA-Safe Verification & Private Reference Note */}
-        <section className="border-b border-zinc-800/80 bg-zinc-950 py-14">
-          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-            <div className="rounded-2xl border border-zinc-800 bg-zinc-900/40 p-6 sm:p-8 flex flex-col md:flex-row md:items-center md:justify-between gap-6">
+        <section className="bg-ignitex-noise text-white border-t border-white/10 py-16">
+          <div className="mx-auto max-w-[1440px] px-5 sm:px-10">
+            <div className="rounded-[20px] border border-white/10 bg-[#121417] p-6 sm:p-9 flex flex-col md:flex-row md:items-center md:justify-between gap-6">
               <div className="max-w-2xl">
-                <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-emerald-400">
-                  <ShieldCheck className="h-4 w-4" />
-                  <span>Verified Delivery &amp; Private References</span>
-                </div>
-                <p className="mt-2 text-sm text-zinc-300 leading-relaxed">
+                <SectionEyebrow theme="dark">
+                  Verified Delivery &amp; Private References
+                </SectionEyebrow>
+                <p className="mt-3 text-sm text-[#aaa9ad] leading-relaxed">
                   To protect client confidentiality and NDA commitments, proprietary screenshots, client logos, and private URLs are not published publicly. Architecture walkthroughs, code samples, and verified Upwork history are available during discovery calls.
                 </p>
               </div>
-              <a
+              <PillButton
                 href={portfolioConfig.personal.upwork}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex shrink-0 items-center gap-2 rounded-xl border border-cyan-500/40 bg-cyan-500/10 px-5 py-3 text-xs font-bold uppercase tracking-wider text-cyan-300 hover:bg-cyan-500/20 transition-colors"
+                external={true}
+                variant="white"
               >
-                <span>View Verified Upwork History</span>
-                <ArrowUpRight className="h-4 w-4" />
-              </a>
+                View Upwork history
+              </PillButton>
             </div>
           </div>
         </section>

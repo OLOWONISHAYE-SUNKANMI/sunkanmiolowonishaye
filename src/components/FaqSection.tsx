@@ -2,8 +2,8 @@
 
 import { useState } from "react";
 import { portfolioConfig } from "@/data/portfolioData";
-import { ChevronDown, HelpCircle, ArrowRight } from "lucide-react";
-import Link from "next/link";
+import { PillButton, SectionEyebrow } from "@/components/IgnitexUI";
+import { ChevronDown } from "lucide-react";
 
 export default function FaqSection() {
   const [openIndex, setOpenIndex] = useState<number | null>(0);
@@ -13,87 +13,84 @@ export default function FaqSection() {
     <section
       id="faq"
       aria-labelledby="faq-heading"
-      className="border-t border-zinc-800/80 bg-zinc-950 py-20 sm:py-24"
+      className="bg-[#f5f5f5] text-[#05080c] border-t border-[#e5e5e5] py-20 sm:py-28 lg:py-32"
     >
-      <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
-        {/* Section Header */}
-        <div className="max-w-2xl">
-          <div className="inline-flex items-center gap-2 rounded-full border border-amber-500/30 bg-amber-500/10 px-3 py-1 text-xs font-semibold text-amber-300">
-            <HelpCircle className="h-3.5 w-3.5" />
-            <span>Quick Answers &amp; Engagement Guide</span>
+      <div className="mx-auto max-w-[1440px] px-5 sm:px-10">
+        <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 items-start">
+          {/* Left Sticky Header */}
+          <div className="lg:col-span-4 lg:sticky lg:top-28">
+            <SectionEyebrow theme="light">Common questions</SectionEyebrow>
+            <h2
+              id="faq-heading"
+              className="mt-5 text-4xl sm:text-5xl lg:text-[62px] font-medium leading-[1.08] tracking-[-0.04em] text-[#05080c]"
+            >
+              Answers that{" "}
+              <span className="font-script text-[1.12em] font-normal leading-[0.8] px-1">
+                Clarify
+              </span>{" "}
+              scope
+            </h2>
+            <p className="mt-4 text-sm sm:text-base text-[#5b5b5b] leading-relaxed">
+              Direct answers on construction technology systems, SaaS architecture, project management workflows, and engagement models.
+            </p>
+            <div className="mt-7">
+              <PillButton href="#contact" variant="black">
+                Ask a specific question
+              </PillButton>
+            </div>
           </div>
-          <h2
-            id="faq-heading"
-            className="mt-4 text-2xl font-bold tracking-tight text-zinc-100 sm:text-3xl"
-          >
-            Frequently Asked Questions
-          </h2>
-          <p className="mt-3 text-sm text-zinc-400 leading-relaxed">
-            Direct answers on construction technology systems, hardware telemetry integrations,
-            project management workflows, and how to engage via Upwork or SK PROJECTS.
-          </p>
-        </div>
 
-        {/* Semantic FAQ List (AEO & Accessibility Optimized) */}
-        <dl className="mt-12 space-y-3">
-          {faqs.map((faq, idx) => {
-            const isOpen = openIndex === idx;
-            return (
-              <div
-                key={faq.question}
-                className="rounded-xl border border-zinc-800/90 bg-zinc-900/40 transition-colors hover:border-zinc-700"
-              >
-                <dt>
-                  <button
-                    type="button"
-                    onClick={() => setOpenIndex(isOpen ? null : idx)}
-                    aria-expanded={isOpen}
-                    aria-controls={`faq-answer-${idx}`}
-                    className="flex w-full items-center justify-between gap-4 px-5 py-4 text-left sm:px-6 sm:py-5"
-                  >
-                    <div className="flex flex-col gap-1">
-                      <span className="text-[10px] font-mono uppercase tracking-wider text-amber-400/90">
-                        {faq.category}
-                      </span>
-                      <span className="text-sm font-semibold text-zinc-100 sm:text-base">
-                        {faq.question}
-                      </span>
-                    </div>
-                    <ChevronDown
-                      className={`h-4 w-4 shrink-0 text-zinc-400 transition-transform duration-200 ${
-                        isOpen ? "rotate-180 text-amber-400" : ""
+          {/* Right Numbered Hairline Accordion */}
+          <div className="lg:col-span-8">
+            <dl className="divide-y divide-[#dcdcdc] border-t border-b border-[#dcdcdc]">
+              {faqs.map((faq, idx) => {
+                const isOpen = openIndex === idx;
+                const num = `(0${idx + 1})`;
+                return (
+                  <div key={faq.question} className="py-2">
+                    <dt>
+                      <button
+                        type="button"
+                        onClick={() => setOpenIndex(isOpen ? null : idx)}
+                        aria-expanded={isOpen}
+                        aria-controls={`faq-answer-${idx}`}
+                        className="flex w-full items-center justify-between gap-4 py-5 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#05080c] rounded-lg"
+                      >
+                        <div className="flex items-baseline gap-4">
+                          <span className="font-script text-2xl text-[#5b5b5b] shrink-0">
+                            {num}
+                          </span>
+                          <div>
+                            <span className="block text-[11px] font-medium uppercase tracking-wider text-[#5b5b5b]">
+                              {faq.category}
+                            </span>
+                            <span className="mt-0.5 block text-base sm:text-lg font-medium tracking-[-0.02em] text-[#05080c]">
+                              {faq.question}
+                            </span>
+                          </div>
+                        </div>
+                        <ChevronDown
+                          className={`h-5 w-5 shrink-0 text-[#5b5b5b] transition-transform duration-200 ${
+                            isOpen ? "rotate-180 text-[#05080c]" : ""
+                          }`}
+                        />
+                      </button>
+                    </dt>
+                    <dd
+                      id={`faq-answer-${idx}`}
+                      className={`overflow-hidden transition-all duration-200 ${
+                        isOpen ? "max-h-96 opacity-100" : "max-h-0 opacity-0"
                       }`}
-                    />
-                  </button>
-                </dt>
-                {/* Keep answer in DOM for search & AI crawlers; animate visibility cleanly */}
-                <dd
-                  id={`faq-answer-${idx}`}
-                  className={`overflow-hidden transition-all duration-200 ${
-                    isOpen ? "max-h-96 opacity-100" : "max-h-0 opacity-0"
-                  }`}
-                >
-                  <div className="border-t border-zinc-800/60 px-5 pb-5 pt-3 text-xs leading-relaxed text-zinc-300 sm:px-6 sm:text-sm">
-                    {faq.answer}
+                    >
+                      <div className="pb-6 pl-12 pr-4 text-sm sm:text-[15px] leading-relaxed text-[#5b5b5b]">
+                        {faq.answer}
+                      </div>
+                    </dd>
                   </div>
-                </dd>
-              </div>
-            );
-          })}
-        </dl>
-
-        {/* Footer CTA inside FAQ */}
-        <div className="mt-10 flex flex-wrap items-center justify-between gap-4 rounded-xl border border-zinc-800/80 bg-zinc-900/30 px-6 py-4">
-          <p className="text-xs text-zinc-400 sm:text-sm">
-            Have a specific architectural brief, IoT hardware integration, or branding scope?
-          </p>
-          <Link
-            href="/contact"
-            className="inline-flex items-center gap-1.5 text-xs font-semibold text-amber-400 hover:text-amber-300 transition-colors"
-          >
-            <span>Start a Direct Conversation</span>
-            <ArrowRight className="h-3.5 w-3.5" />
-          </Link>
+                );
+              })}
+            </dl>
+          </div>
         </div>
       </div>
     </section>
