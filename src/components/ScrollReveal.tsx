@@ -13,11 +13,12 @@ export default function ScrollReveal({
   children,
   className = "",
   delayMs = 0,
-  threshold = 0.08,
+  threshold = 0.06,
 }: ScrollRevealProps) {
-  // Always visible by default so SSR, no-JS, and reduced-motion never hide essential content.
-  // Subtle fade/slide enhancement runs strictly via IntersectionObserver callbacks.
-  const [hidden, setHidden] = useState(false);
+  // Always visible on SSR; bi-directional IntersectionObserver animates smoothly
+  // both when scrolling down and when scrolling back up to the top.
+  const [visible, setVisible] = useState(true);
+  const [fromTop, setFromTop] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -36,18 +37,19 @@ export default function ScrollReveal({
       ([entry]) => {
         if (entry.isIntersecting) {
           if (delayMs > 0) {
-            timerId = setTimeout(() => setHidden(false), delayMs);
+            timerId = setTimeout(() => setVisible(true), delayMs);
           } else {
-            setHidden(false);
+            setVisible(true);
           }
-          observer.unobserve(element);
-        } else if (entry.boundingClientRect.top > window.innerHeight) {
-          setHidden(true);
+        } else {
+          if (timerId) clearTimeout(timerId);
+          setFromTop(entry.boundingClientRect.top < 0);
+          setVisible(false);
         }
       },
       {
         threshold,
-        rootMargin: "0px 0px -24px 0px",
+        rootMargin: "0px 0px -16px 0px",
       }
     );
 
@@ -62,8 +64,12 @@ export default function ScrollReveal({
   return (
     <div
       ref={ref}
-      className={`transition-all duration-500 ease-out ${
-        hidden ? "opacity-0 translate-y-5" : "opacity-100 translate-y-0"
+      className={`transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] will-change-transform ${
+        visible
+          ? "opacity-100 translate-y-0"
+          : fromTop
+          ? "opacity-0 -translate-y-6"
+          : "opacity-0 translate-y-6"
       } ${className}`}
     >
       {children}

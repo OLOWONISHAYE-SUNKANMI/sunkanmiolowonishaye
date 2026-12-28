@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { portfolioConfig } from "@/data/portfolioData";
 import { FourPointStar, PillButton, SectionEyebrow } from "@/components/IgnitexUI";
+import { MaskedReveal, StaggerReveal } from "@/components/IgnitexMotion";
 import { getInquiryHref } from "@/lib/routes";
 import { Building2, Compass, Shield, Truck } from "lucide-react";
 
@@ -16,14 +17,16 @@ export default function BrandingShowcase() {
         {/* Centered Ignitex Header */}
         <div className="mx-auto max-w-3xl text-center">
           <SectionEyebrow theme="light">Why teams partner with us</SectionEyebrow>
-          <h2 className="mt-5 text-4xl sm:text-6xl lg:text-[78px] font-medium leading-[1.06] tracking-[-0.04em] text-[#05080c]">
-            Your brand{" "}
-            <span className="font-script text-[1.12em] font-normal leading-[0.8] px-1">
-              Deserves
-            </span>{" "}
-            <br className="hidden sm:block" />
-            precision
-          </h2>
+          <MaskedReveal>
+            <h2 className="mt-5 text-4xl sm:text-6xl lg:text-[78px] font-medium leading-[1.06] tracking-[-0.04em] text-[#05080c]">
+              Your brand{" "}
+              <span className="font-script text-[1.12em] font-normal leading-[0.8] px-1">
+                Deserves
+              </span>{" "}
+              <br className="hidden sm:block" />
+              precision
+            </h2>
+          </MaskedReveal>
           <p className="mt-5 text-base text-[#5b5b5b] leading-relaxed">
             Industrial construction branding, spatial site identity, and turnkey digital product engineering delivered through{" "}
             <strong className="font-semibold text-[#05080c]">{agency.name}</strong>.
@@ -70,11 +73,12 @@ export default function BrandingShowcase() {
                 {/* Subtle concentric circles motif */}
                 <div
                   aria-hidden="true"
-                  className="pointer-events-none absolute -right-14 -bottom-14 h-56 w-56 rounded-full border border-black/[0.06]"
+                  className="pointer-events-none absolute -right-14 -bottom-14 h-56 w-56 rounded-full border border-black/[0.08] animate-ignitex-radar"
                 />
                 <div
                   aria-hidden="true"
-                  className="pointer-events-none absolute -right-6 -bottom-6 h-40 w-40 rounded-full border border-black/[0.06]"
+                  style={{ animationDelay: "1.2s" }}
+                  className="pointer-events-none absolute -right-6 -bottom-6 h-40 w-40 rounded-full border border-black/[0.08] animate-ignitex-radar"
                 />
 
                 <div>
@@ -152,7 +156,8 @@ export default function BrandingShowcase() {
           </div>
 
           {/* Col 3: Full-Height Dark Strategic Card */}
-          <div className="flex flex-col justify-between rounded-[16px] bg-ignitex-noise text-white p-7 sm:p-8 border border-white/10">
+          <StaggerReveal delayMs={140} className="h-full">
+            <div className="h-full flex flex-col justify-between rounded-[16px] bg-ignitex-noise text-white p-7 sm:p-8 border border-white/10 transition-colors hover:border-white/25">
             <div>
               <div className="text-xs font-medium uppercase tracking-widest text-[#aaa9ad]">
                 {agency.badge}
@@ -199,7 +204,8 @@ export default function BrandingShowcase() {
               </Link>
               <span>&copy; 2026 {personal.name.split(" ")[0]}</span>
             </div>
-          </div>
+            </div>
+          </StaggerReveal>
         </div>
       </div>
     </section>

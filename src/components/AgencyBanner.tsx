@@ -1,5 +1,6 @@
 import { portfolioConfig } from "@/data/portfolioData";
 import { PillButton, SectionEyebrow } from "@/components/IgnitexUI";
+import { AnimatedCounter, MaskedReveal, StaggerReveal } from "@/components/IgnitexMotion";
 
 export default function AgencyBanner() {
   const { personal } = portfolioConfig;
@@ -47,17 +48,19 @@ export default function AgencyBanner() {
           {/* Left 50%: Eyebrow + Mixed-Font H2 + Black Pill CTA */}
           <div className="lg:col-span-5 lg:sticky lg:top-28">
             <SectionEyebrow theme="light">Our track record</SectionEyebrow>
-            <h2
-              id="track-record-heading"
-              className="mt-5 text-4xl sm:text-6xl lg:text-[78px] font-medium leading-[1.06] tracking-[-0.04em] text-[#05080c]"
-            >
-              Metrics that{" "}
-              <span className="font-script text-[1.12em] font-normal leading-[0.8] px-1">
-                Prove
-              </span>{" "}
-              <br />
-              value
-            </h2>
+            <MaskedReveal>
+              <h2
+                id="track-record-heading"
+                className="mt-5 text-4xl sm:text-6xl lg:text-[78px] font-medium leading-[1.06] tracking-[-0.04em] text-[#05080c]"
+              >
+                Metrics that{" "}
+                <span className="font-script text-[1.12em] font-normal leading-[0.8] px-1">
+                  Prove
+                </span>{" "}
+                <br />
+                value
+              </h2>
+            </MaskedReveal>
             <p className="mt-5 max-w-md text-base text-[#5b5b5b] leading-relaxed">
               Grounded in a {personal.education.degree} ({personal.education.year}) and hands-on engineering execution across Africa and Europe.
             </p>
@@ -70,23 +73,22 @@ export default function AgencyBanner() {
 
           {/* Right 50%: 4 Stacked Metric Rows Separated by Hairlines */}
           <div className="lg:col-span-7 divide-y divide-[#e5e5e5] border-t border-b border-[#e5e5e5]">
-            {metrics.map((m) => (
-              <div
-                key={m.description}
-                className="grid grid-cols-1 sm:grid-cols-12 items-baseline gap-4 py-7 sm:py-9"
-              >
-                <div className="sm:col-span-5 flex items-baseline leading-none text-[#05080c]">
-                  <span className="text-6xl sm:text-[76px] font-medium tracking-[-0.04em]">
-                    {m.num}
-                  </span>
-                  <span className="font-script text-6xl sm:text-[76px] text-[#5b5b5b]">
-                    {m.suffix}
-                  </span>
+            {metrics.map((m, idx) => (
+              <StaggerReveal key={m.description} delayMs={idx * 80}>
+                <div className="grid grid-cols-1 sm:grid-cols-12 items-baseline gap-4 py-7 sm:py-9">
+                  <div className="sm:col-span-5 flex items-baseline leading-none text-[#05080c]">
+                    <span className="text-6xl sm:text-[76px] font-medium tracking-[-0.04em]">
+                      <AnimatedCounter target={Number(m.num)} />
+                    </span>
+                    <span className="font-script text-6xl sm:text-[76px] text-[#5b5b5b]">
+                      {m.suffix}
+                    </span>
+                  </div>
+                  <p className="sm:col-span-7 text-sm sm:text-base text-[#5b5b5b] leading-relaxed">
+                    {m.description}
+                  </p>
                 </div>
-                <p className="sm:col-span-7 text-sm sm:text-base text-[#5b5b5b] leading-relaxed">
-                  {m.description}
-                </p>
-              </div>
+              </StaggerReveal>
             ))}
           </div>
         </div>

@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { portfolioConfig } from "@/data/portfolioData";
 import { FourPointStar, PillButton, SectionEyebrow } from "@/components/IgnitexUI";
+import { ScrollWordReveal, StaggerReveal } from "@/components/IgnitexMotion";
 import { ArrowUpRight, GraduationCap } from "lucide-react";
 
 export default function AboutSection({ isHomepage = false }: { isHomepage?: boolean }) {
@@ -26,14 +27,17 @@ export default function AboutSection({ isHomepage = false }: { isHomepage?: bool
           </div>
         </div>
 
-        {/* Giant Centered Mixed-Font Statement */}
-        <h2 className="mx-auto max-w-5xl text-center text-3xl sm:text-5xl lg:text-[58px] font-medium leading-[1.12] tracking-[-0.03em] text-[#05080c]">
-          Driven by{" "}
-          <span className="font-script text-[1.18em] font-normal leading-[0.8] px-1">
-            Engineering,
-          </span>{" "}
-          fueled by architecture. Building scalable construction intelligence platforms &amp; high-impact brand systems that stand out and scale
-        </h2>
+        {/* Giant Centered Mixed-Font Statement with Ignitex Scroll-Driven Word Opacity Reveal */}
+        <ScrollWordReveal
+          segments={[
+            { text: "Driven by" },
+            { text: "Engineering,", script: true },
+            {
+              text: "fueled by architecture. Building scalable construction intelligence platforms & high-impact brand systems that stand out and scale",
+            },
+          ]}
+          className="mx-auto max-w-5xl text-center text-3xl sm:text-5xl lg:text-[58px] font-medium leading-[1.12] tracking-[-0.03em] text-[#05080c]"
+        />
 
         {/* Centered 2-Item Credentials Strip (Separated by Hairline) */}
         <div className="mt-12 sm:mt-14 flex flex-col sm:flex-row items-center justify-center gap-6 sm:gap-12">
@@ -72,15 +76,15 @@ export default function AboutSection({ isHomepage = false }: { isHomepage?: bool
         </div>
 
         {/* Framed Editorial Portrait Card with Floating White Pill */}
-        <div className="mt-14 sm:mt-16 mx-auto max-w-[600px]">
+        <StaggerReveal delayMs={80} className="mt-14 sm:mt-16 mx-auto max-w-[600px]">
           <div className="relative rounded-[20px] border border-white bg-white/75 p-3 shadow-[0_24px_60px_rgba(5,8,12,0.08)]">
-            <div className="relative aspect-square w-full overflow-hidden rounded-[14px] bg-[#121417]">
+            <div className="relative aspect-square w-full overflow-hidden rounded-[14px] bg-[#121417] group">
               <Image
                 src="/images/sunkanmi-hero.jpg"
                 alt={`${personal.name} — Construction Software Engineer & CTO`}
                 fill
                 sizes="(max-width: 768px) 100vw, 600px"
-                className="object-cover object-top grayscale contrast-110"
+                className="object-cover object-top grayscale contrast-110 transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.03]"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-[#05080c]/40 via-transparent to-transparent" />
             </div>
@@ -88,7 +92,7 @@ export default function AboutSection({ isHomepage = false }: { isHomepage?: bool
             {/* Floating Bottom Center Pill */}
             <Link
               href="#contact"
-              className="group absolute bottom-7 left-1/2 -translate-x-1/2 flex items-center gap-3 rounded-full bg-white pl-2 pr-5 py-2 shadow-xl border border-black/5 whitespace-nowrap transition-transform hover:scale-[1.02]"
+              className="group absolute bottom-7 left-1/2 -translate-x-1/2 flex items-center gap-3 rounded-full bg-white pl-2 pr-5 py-2 shadow-xl border border-black/5 whitespace-nowrap transition-all duration-300 hover:scale-[1.03] hover:-translate-y-0.5"
             >
               <div className="relative h-9 w-9 overflow-hidden rounded-full bg-[#05080c] shrink-0">
                 <Image
@@ -109,7 +113,7 @@ export default function AboutSection({ isHomepage = false }: { isHomepage?: bool
               </div>
             </Link>
           </div>
-        </div>
+        </StaggerReveal>
 
         {/* Closing Narrative + Black Pill CTA */}
         <div className="mt-14 mx-auto max-w-2xl text-center">

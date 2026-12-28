@@ -4,6 +4,7 @@ import { useState } from "react";
 import Image from "next/image";
 import { portfolioConfig } from "@/data/portfolioData";
 import { FourPointStar, PillButton, SectionEyebrow } from "@/components/IgnitexUI";
+import { MaskedReveal } from "@/components/IgnitexMotion";
 import { Check, Copy, Send } from "lucide-react";
 import { trackLeadEvent } from "@/lib/analytics";
 
@@ -54,13 +55,15 @@ export default function MidPageCtaStrip() {
         {/* Header */}
         <div className="max-w-3xl pb-12 sm:pb-16">
           <SectionEyebrow theme="dark">No hidden friction</SectionEyebrow>
-          <h2 className="mt-5 text-4xl sm:text-6xl lg:text-[78px] font-medium leading-[1.06] tracking-[-0.04em] text-white">
-            Clear{" "}
-            <span className="font-script text-[1.12em] font-normal leading-[0.8] px-1">
-              Channels,
-            </span>{" "}
-            clear results
-          </h2>
+          <MaskedReveal>
+            <h2 className="mt-5 text-4xl sm:text-6xl lg:text-[78px] font-medium leading-[1.06] tracking-[-0.04em] text-white">
+              Clear{" "}
+              <span className="font-script text-[1.12em] font-normal leading-[0.8] px-1">
+                Channels,
+              </span>{" "}
+              clear results
+            </h2>
+          </MaskedReveal>
         </div>
 
         {/* Ignitex 2-Column Dark Bento (~65% / ~35%) */}
@@ -113,7 +116,7 @@ export default function MidPageCtaStrip() {
                 </div>
               </div>
 
-              <div className="mt-6">
+              <div key={channel} className="mt-6 animate-ignitex-panel">
                 <div className="text-xs font-medium uppercase tracking-widest text-[#aaa9ad]">
                   What&apos;s included
                 </div>

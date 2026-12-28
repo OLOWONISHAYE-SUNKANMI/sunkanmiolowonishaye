@@ -191,12 +191,87 @@ body {
   transform: translateY(0%);
 }
 
+/* Ignitex hero line rise entrance */
+@keyframes ignitexHeroRise {
+  0% {
+    opacity: 0;
+    transform: translateY(105%);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0%);
+  }
+}
+
+.animate-ignitex-hero-1 {
+  animation: ignitexHeroRise 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.05s both;
+}
+
+.animate-ignitex-hero-2 {
+  animation: ignitexHeroRise 0.95s cubic-bezier(0.22, 1, 0.36, 1) 0.18s both;
+}
+
+.animate-ignitex-hero-fade {
+  animation: fadeInUp 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.32s both;
+}
+
+/* Ignitex subtle panel crossfade + rise for tabs & sliders */
+@keyframes ignitexPanelIn {
+  0% {
+    opacity: 0;
+    transform: translateY(14px) scale(0.99);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-ignitex-panel {
+  animation: ignitexPanelIn 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Ignitex gentle radar ring pulse & subtle star spin */
+@keyframes ignitexRadarPulse {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 0.6;
+  }
+  50% {
+    transform: scale(1.06);
+    opacity: 1;
+  }
+}
+
+.animate-ignitex-radar {
+  animation: ignitexRadarPulse 5.5s ease-in-out infinite;
+}
+
+@keyframes ignitexStarSpin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-ignitex-star-slow {
+  animation: ignitexStarSpin 18s linear infinite;
+}
+
 @media (prefers-reduced-motion: reduce) {
 
   .animate-marquee-left,
   .animate-marquee-right,
   .animate-photo-reveal,
-  .animate-fade-in-up {
+  .animate-fade-in-up,
+  .animate-ignitex-hero-1,
+  .animate-ignitex-hero-2,
+  .animate-ignitex-hero-fade,
+  .animate-ignitex-panel,
+  .animate-ignitex-radar,
+  .animate-ignitex-star-slow {
     animation: none !important;
     transform: none !important;
     filter: none !important;

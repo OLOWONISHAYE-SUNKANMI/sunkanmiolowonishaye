@@ -6,6 +6,7 @@ import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { portfolioConfig } from "@/data/portfolioData";
 import { FourPointStar, PillButton, SectionEyebrow } from "@/components/IgnitexUI";
+import CustomSelect from "@/components/CustomSelect";
 import {
   CheckCircle2,
   Loader2,
@@ -14,6 +15,7 @@ import {
   Copy,
   Check,
   ArrowUpRight,
+  ArrowRight,
 } from "lucide-react";
 import { trackLeadEvent } from "@/lib/analytics";
 import { INQUIRY_SERVICE_OPTIONS, resolveInquiryPrefill } from "@/lib/routes";
@@ -56,6 +58,9 @@ function ContactPrefillReader({
 
   return null;
 }
+
+const INPUT_CLASS =
+  "h-[46px] w-full rounded-[12px] border border-[#e2e2e5] bg-[#fafafa] px-4 text-sm text-[#05080c] placeholder-[#8e8e93] transition-all hover:border-[#b8b8be] hover:bg-white focus:border-[#05080c] focus:bg-white focus:outline-none focus:ring-4 focus:ring-[#05080c]/[0.06]";
 
 export default function ContactSection() {
   const { personal, agency } = portfolioConfig;
@@ -177,6 +182,11 @@ export default function ContactSection() {
     }
   };
 
+  const scopeOptions = INQUIRY_SERVICE_OPTIONS.map((opt) => ({
+    value: opt.value,
+    label: opt.label,
+  }));
+
   return (
     <section
       id="contact"
@@ -210,7 +220,7 @@ export default function ContactSection() {
           {/* Left: Pure White Form Card */}
           <div
             id="contact-form"
-            className="lg:col-span-7 scroll-mt-24 rounded-[20px] bg-white text-[#05080c] p-6 sm:p-9 shadow-2xl"
+            className="lg:col-span-7 scroll-mt-24 rounded-[24px] bg-white text-[#05080c] p-6 sm:p-10 shadow-[0_32px_90px_rgba(0,0,0,0.45)]"
           >
             <Suspense fallback={null}>
               <ContactPrefillReader onPrefill={handlePrefill} />
@@ -263,11 +273,16 @@ export default function ContactSection() {
                 </div>
               </div>
             ) : (
-              <form onSubmit={handleSubmit} className="space-y-4" noValidate={false}>
-                <div className="flex flex-wrap items-center justify-between gap-2 pb-2">
-                  <h3 className="text-2xl font-medium tracking-[-0.02em] text-[#05080c]">
-                    Let&apos;s work together
-                  </h3>
+              <form onSubmit={handleSubmit} className="space-y-5" noValidate={false}>
+                <div className="flex flex-wrap items-center justify-between gap-2 pb-1 border-b border-[#efefef]">
+                  <div>
+                    <h3 className="text-2xl sm:text-[28px] font-medium tracking-[-0.03em] text-[#05080c]">
+                      Let&apos;s work together
+                    </h3>
+                    <p className="mt-1 pb-3 text-xs sm:text-sm text-[#6b6b70]">
+                      Share your project goals and get a direct response within 24 hours.
+                    </p>
+                  </div>
                   {referencedProject && (
                     <span className="inline-flex items-center gap-1.5 rounded-full border border-[#e5e5e5] bg-[#f5f5f5] px-3 py-1 text-[11px] font-medium text-[#05080c]">
                       <BookmarkCheck className="h-3.5 w-3.5" />
@@ -292,13 +307,14 @@ export default function ContactSection() {
                   <div
                     role="alert"
                     aria-live="assertive"
-                    className="flex items-start gap-2.5 rounded-[10px] border border-red-300 bg-red-50 p-3.5 text-xs text-red-800"
+                    className="flex items-start gap-2.5 rounded-[12px] border border-red-200 bg-red-50 p-3.5 text-xs text-red-800"
                   >
                     <AlertCircle className="h-4 w-4 shrink-0 mt-0.5 text-red-600" />
                     <span>{errorMessage}</span>
                   </div>
                 )}
 
+                {/* Row 1: Full Name + Email */}
                 <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                   <div>
                     <label
@@ -319,7 +335,7 @@ export default function ContactSection() {
                       value={formData.name}
                       onChange={(e) => setFormData({ ...formData, name: e.target.value })}
                       placeholder="John Doe"
-                      className="w-full rounded-[10px] border border-[#e5e5e5] bg-white px-4 py-2.5 text-sm text-[#05080c] placeholder-[#999] focus:border-[#05080c] focus:outline-none"
+                      className={INPUT_CLASS}
                     />
                   </div>
                   <div>
@@ -339,45 +355,37 @@ export default function ContactSection() {
                       value={formData.email}
                       onChange={(e) => setFormData({ ...formData, email: e.target.value })}
                       placeholder="john@company.com"
-                      className="w-full rounded-[10px] border border-[#e5e5e5] bg-white px-4 py-2.5 text-sm text-[#05080c] placeholder-[#999] focus:border-[#05080c] focus:outline-none"
+                      className={INPUT_CLASS}
                     />
                   </div>
                 </div>
 
-                <div>
-                  <label
-                    htmlFor="contact-subject"
-                    className="block text-xs font-medium text-[#05080c] mb-1.5"
-                  >
-                    Project scope*
-                  </label>
-                  <select
+                {/* Row 2: Project Scope (CustomSelect) + Company */}
+                <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                  <CustomSelect
                     id="contact-subject"
                     name="subject"
+                    label="Project scope"
                     required
-                    aria-invalid={Boolean(fieldErrors.subject)}
+                    invalid={Boolean(fieldErrors.subject)}
                     value={formData.subject}
-                    onChange={(e) => setFormData({ ...formData, subject: e.target.value })}
-                    className="w-full rounded-[10px] border border-[#e5e5e5] bg-white px-4 py-2.5 text-sm text-[#05080c] focus:border-[#05080c] focus:outline-none"
-                  >
-                    <option value="" disabled>
-                      Select a project scope...
-                    </option>
-                    {INQUIRY_SERVICE_OPTIONS.map((opt) => (
-                      <option key={opt.slug} value={opt.value}>
-                        {opt.label}
-                      </option>
-                    ))}
-                  </select>
-                </div>
+                    options={scopeOptions}
+                    placeholder="Select a project scope..."
+                    onChange={(val) => {
+                      setFormData({ ...formData, subject: val });
+                      if (fieldErrors.subject) {
+                        setFieldErrors((prev) => ({ ...prev, subject: "" }));
+                      }
+                    }}
+                  />
 
-                <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
                   <div>
                     <label
                       htmlFor="contact-company"
-                      className="block text-xs font-medium text-[#5b5b5b] mb-1.5"
+                      className="block text-xs font-medium text-[#05080c] mb-1.5"
                     >
-                      Company (Optional)
+                      Company{" "}
+                      <span className="text-[#8a8a8a] font-normal">(Optional)</span>
                     </label>
                     <input
                       id="contact-company"
@@ -388,53 +396,35 @@ export default function ContactSection() {
                       value={formData.company}
                       onChange={(e) => setFormData({ ...formData, company: e.target.value })}
                       placeholder="Company or studio"
-                      className="w-full rounded-[10px] border border-[#e5e5e5] bg-white px-3.5 py-2.5 text-xs sm:text-sm text-[#05080c] placeholder-[#999] focus:border-[#05080c] focus:outline-none"
+                      className={INPUT_CLASS}
                     />
-                  </div>
-                  <div>
-                    <label
-                      htmlFor="contact-budget"
-                      className="block text-xs font-medium text-[#5b5b5b] mb-1.5"
-                    >
-                      Budget (Optional)
-                    </label>
-                    <select
-                      id="contact-budget"
-                      name="budget"
-                      value={formData.budget}
-                      onChange={(e) => setFormData({ ...formData, budget: e.target.value })}
-                      className="w-full rounded-[10px] border border-[#e5e5e5] bg-white px-3.5 py-2.5 text-xs sm:text-sm text-[#05080c] focus:border-[#05080c] focus:outline-none"
-                    >
-                      {BUDGET_OPTIONS.map((opt) => (
-                        <option key={opt.value} value={opt.value}>
-                          {opt.label}
-                        </option>
-                      ))}
-                    </select>
-                  </div>
-                  <div>
-                    <label
-                      htmlFor="contact-timeline"
-                      className="block text-xs font-medium text-[#5b5b5b] mb-1.5"
-                    >
-                      Timeline (Optional)
-                    </label>
-                    <select
-                      id="contact-timeline"
-                      name="timeline"
-                      value={formData.timeline}
-                      onChange={(e) => setFormData({ ...formData, timeline: e.target.value })}
-                      className="w-full rounded-[10px] border border-[#e5e5e5] bg-white px-3.5 py-2.5 text-xs sm:text-sm text-[#05080c] focus:border-[#05080c] focus:outline-none"
-                    >
-                      {TIMELINE_OPTIONS.map((opt) => (
-                        <option key={opt.value} value={opt.value}>
-                          {opt.label}
-                        </option>
-                      ))}
-                    </select>
                   </div>
                 </div>
 
+                {/* Row 3: Budget + Timeline (2-col balanced CustomSelects — zero truncation) */}
+                <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                  <CustomSelect
+                    id="contact-budget"
+                    name="budget"
+                    label="Budget"
+                    optionalTag
+                    value={formData.budget}
+                    options={BUDGET_OPTIONS}
+                    onChange={(val) => setFormData({ ...formData, budget: val })}
+                  />
+
+                  <CustomSelect
+                    id="contact-timeline"
+                    name="timeline"
+                    label="Timeline"
+                    optionalTag
+                    value={formData.timeline}
+                    options={TIMELINE_OPTIONS}
+                    onChange={(val) => setFormData({ ...formData, timeline: val })}
+                  />
+                </div>
+
+                {/* Row 4: Message */}
                 <div>
                   <label
                     htmlFor="contact-message"
@@ -453,65 +443,87 @@ export default function ContactSection() {
                     value={formData.message}
                     onChange={(e) => setFormData({ ...formData, message: e.target.value })}
                     placeholder="Share your goals, architecture requirements, or scope of work..."
-                    className="w-full rounded-[10px] border border-[#e5e5e5] bg-white px-4 py-2.5 text-sm text-[#05080c] placeholder-[#999] focus:border-[#05080c] focus:outline-none resize-none"
+                    className="w-full rounded-[12px] border border-[#e2e2e5] bg-[#fafafa] p-4 text-sm text-[#05080c] placeholder-[#8e8e93] transition-all hover:border-[#b8b8be] hover:bg-white focus:border-[#05080c] focus:bg-white focus:outline-none focus:ring-4 focus:ring-[#05080c]/[0.06] resize-none"
                   />
                 </div>
 
-                <div className="flex items-start gap-2.5 pt-1">
-                  <input
-                    id="contact-consent-marketing"
-                    name="consentMarketing"
-                    type="checkbox"
-                    checked={formData.consentMarketing}
-                    onChange={(e) =>
-                      setFormData({ ...formData, consentMarketing: e.target.checked })
-                    }
-                    className="mt-0.5 h-4 w-4 rounded border-[#d4d4d4] accent-[#05080c]"
-                  />
-                  <label
-                    htmlFor="contact-consent-marketing"
-                    className="text-xs text-[#5b5b5b] leading-relaxed"
-                  >
+                {/* Custom Light Monochrome Checkbox */}
+                <label
+                  htmlFor="contact-consent-marketing"
+                  className="group flex cursor-pointer items-start gap-3 pt-1 select-none"
+                >
+                  <span className="relative mt-0.5 flex h-[18px] w-[18px] shrink-0 items-center justify-center">
+                    <input
+                      id="contact-consent-marketing"
+                      name="consentMarketing"
+                      type="checkbox"
+                      checked={formData.consentMarketing}
+                      onChange={(e) =>
+                        setFormData({ ...formData, consentMarketing: e.target.checked })
+                      }
+                      className="peer sr-only"
+                    />
+                    <span className="flex h-[18px] w-[18px] items-center justify-center rounded-[5px] border border-[#cfcfd4] bg-white transition-all peer-checked:border-[#05080c] peer-checked:bg-[#05080c] peer-focus-visible:ring-2 peer-focus-visible:ring-[#05080c] peer-focus-visible:ring-offset-1 group-hover:border-[#05080c]">
+                      {formData.consentMarketing && (
+                        <Check className="h-3 w-3 text-white stroke-[3]" />
+                      )}
+                    </span>
+                  </span>
+                  <span className="text-xs text-[#5b5b5b] leading-relaxed">
                     (Optional) Send me occasional technical insights or availability updates.
-                  </label>
-                </div>
+                  </span>
+                </label>
 
-                <div className="pt-2 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+                {/* Submit Row: Ignitex Black Pill Button + Email Copy */}
+                <div className="pt-3 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 border-t border-[#efefef]">
                   <button
                     type="submit"
                     disabled={isSubmitting}
-                    className="inline-flex h-[44px] items-center justify-center gap-2 rounded-full bg-[#05080c] px-8 text-sm font-medium text-white transition-all hover:bg-[#1c2026] active:scale-[0.98] disabled:opacity-60"
+                    className="group inline-flex h-[46px] items-center justify-between gap-4 rounded-full bg-[#05080c] pl-6 pr-[2px] py-[2px] text-[15px] font-medium tracking-[-0.02em] text-white transition-all hover:bg-[#1a1e24] active:scale-[0.98] disabled:opacity-60 disabled:cursor-not-allowed"
                   >
                     {isSubmitting ? (
                       <>
-                        <Loader2 className="h-4 w-4 animate-spin" />
-                        <span>Sending...</span>
+                        <span className="inline-flex items-center gap-2">
+                          <Loader2 className="h-4 w-4 animate-spin" />
+                          <span>Sending...</span>
+                        </span>
+                        <span className="flex h-[42px] w-[42px] items-center justify-center rounded-full bg-white text-[#05080c]">
+                          <Loader2 className="h-4 w-4 animate-spin" />
+                        </span>
                       </>
                     ) : (
-                      <span>Submit inquiry</span>
+                      <>
+                        <span className="ignitex-pill-label">
+                          <span>Submit inquiry</span>
+                          <span aria-hidden="true">Submit inquiry</span>
+                        </span>
+                        <span className="flex h-[42px] w-[42px] shrink-0 items-center justify-center rounded-full bg-white text-[#05080c] transition-transform duration-300 group-hover:scale-95">
+                          <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5" />
+                        </span>
+                      </>
                     )}
                   </button>
 
                   <div className="text-xs text-[#5b5b5b]">
-                    <span>Do you prefer email? </span>
+                    <span className="block sm:inline">Do you prefer email? </span>
                     <button
                       type="button"
                       onClick={handleCopyEmail}
-                      className="inline-flex items-center gap-1 font-medium text-[#05080c] hover:underline"
+                      className="inline-flex items-center gap-1.5 font-medium text-[#05080c] hover:underline mt-0.5 sm:mt-0"
                     >
                       <span>{personal.contactEmail}</span>
                       {copied ? (
-                        <Check className="h-3 w-3" />
+                        <Check className="h-3.5 w-3.5 text-[#05080c]" />
                       ) : (
-                        <Copy className="h-3 w-3" />
+                        <Copy className="h-3.5 w-3.5 text-[#5b5b5b]" />
                       )}
                     </button>
                   </div>
                 </div>
 
-                <p className="text-[11px] text-[#5b5b5b] pt-2">
+                <p className="text-[11px] text-[#7a7a80]">
                   Used solely to review and respond to your inquiry.{" "}
-                  <Link href="/privacy" className="text-[#05080c] underline">
+                  <Link href="/privacy" className="text-[#05080c] underline underline-offset-2">
                     Privacy &amp; Inquiry Data Notice
                   </Link>
                   .

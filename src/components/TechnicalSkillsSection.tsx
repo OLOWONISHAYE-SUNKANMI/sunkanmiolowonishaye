@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { portfolioConfig } from "@/data/portfolioData";
 import { SectionEyebrow } from "@/components/IgnitexUI";
+import { AnimatedCounter, StaggerReveal } from "@/components/IgnitexMotion";
 import { ArrowRight } from "lucide-react";
 
 export default function TechnicalSkillsSection() {
@@ -49,54 +50,53 @@ export default function TechnicalSkillsSection() {
           {gridCells.map((cell, idx) => {
             if (cell.type === "stat") {
               return (
-                <div
-                  key={`stat-${idx}`}
-                  className="flex h-[132px] flex-col items-center justify-center rounded-[14px] p-4 text-center"
-                >
-                  <div className="flex items-baseline leading-none text-white">
-                    <span className="text-5xl font-semibold tracking-[-0.04em]">
-                      {cell.value}
-                    </span>
-                    <span className="font-script text-5xl text-[#aaa9ad]">
-                      {cell.suffix}
+                <StaggerReveal key={`stat-${idx}`} delayMs={idx * 40}>
+                  <div className="flex h-[132px] flex-col items-center justify-center rounded-[14px] p-4 text-center">
+                    <div className="flex items-baseline leading-none text-white">
+                      <span className="text-5xl font-semibold tracking-[-0.04em]">
+                        <AnimatedCounter target={Number(cell.value)} />
+                      </span>
+                      <span className="font-script text-5xl text-[#aaa9ad]">
+                        {cell.suffix}
+                      </span>
+                    </div>
+                    <span className="mt-2 text-xs text-[#aaa9ad]">
+                      {cell.label}
                     </span>
                   </div>
-                  <span className="mt-2 text-xs text-[#aaa9ad]">
-                    {cell.label}
-                  </span>
-                </div>
+                </StaggerReveal>
               );
             }
 
             if (cell.type === "cta") {
               return (
-                <Link
-                  key={`cta-${idx}`}
-                  href={cell.href}
-                  className="group flex h-[132px] flex-col items-center justify-center gap-3 rounded-[14px] border border-white/15 bg-[#121417] p-4 text-center transition-all hover:border-white hover:bg-[#181b20]"
-                >
-                  <span className="text-sm font-medium text-white">
-                    {cell.label}
-                  </span>
-                  <span className="flex h-9 w-9 items-center justify-center rounded-full bg-white text-[#05080c] transition-transform group-hover:scale-95">
-                    <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
-                  </span>
-                </Link>
+                <StaggerReveal key={`cta-${idx}`} delayMs={idx * 40}>
+                  <Link
+                    href={cell.href}
+                    className="group flex h-[132px] flex-col items-center justify-center gap-3 rounded-[14px] border border-white/15 bg-[#121417] p-4 text-center transition-all duration-300 hover:-translate-y-1 hover:border-white hover:bg-[#181b20]"
+                  >
+                    <span className="text-sm font-medium text-white">
+                      {cell.label}
+                    </span>
+                    <span className="flex h-9 w-9 items-center justify-center rounded-full bg-white text-[#05080c] transition-transform group-hover:scale-95">
+                      <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
+                    </span>
+                  </Link>
+                </StaggerReveal>
               );
             }
 
             return (
-              <div
-                key={cell.name}
-                className="flex h-[132px] flex-col items-center justify-center rounded-[14px] border border-white/[0.08] bg-[#121417] p-4 text-center transition-colors hover:border-white/25"
-              >
-                <span className="text-sm sm:text-[15px] font-semibold tracking-[-0.02em] text-white">
-                  {cell.name}
-                </span>
-                <span className="mt-1.5 text-[11px] text-[#aaa9ad]">
-                  {cell.sub}
-                </span>
-              </div>
+              <StaggerReveal key={cell.name} delayMs={idx * 40}>
+                <div className="flex h-[132px] flex-col items-center justify-center rounded-[14px] border border-white/[0.08] bg-[#121417] p-4 text-center transition-all duration-300 hover:-translate-y-1 hover:border-white/25 hover:bg-[#171a1f]">
+                  <span className="text-sm sm:text-[15px] font-semibold tracking-[-0.02em] text-white">
+                    {cell.name}
+                  </span>
+                  <span className="mt-1.5 text-[11px] text-[#aaa9ad]">
+                    {cell.sub}
+                  </span>
+                </div>
+              </StaggerReveal>
             );
           })}
         </div>

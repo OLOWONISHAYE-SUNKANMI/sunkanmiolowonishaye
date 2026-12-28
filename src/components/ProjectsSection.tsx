@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { portfolioConfig, Project } from "@/data/portfolioData";
 import { FourPointStar, PillButton, SectionEyebrow } from "@/components/IgnitexUI";
+import { KineticIdeasLockup } from "@/components/IgnitexMotion";
 import { ArrowLeft, ArrowRight, CheckCircle, X } from "lucide-react";
 import { getInquiryHref } from "@/lib/routes";
 import { trackLeadEvent } from "@/lib/analytics";
@@ -94,23 +95,8 @@ export default function ProjectsSection({ isHomepage = false }: { isHomepage?: b
             <SectionEyebrow theme="light">Selected builds &amp; case studies</SectionEyebrow>
           </div>
 
-          {/* Giant Staggered Typographic Lockup: Ideas & Execution */}
-          <div className="relative select-none py-4 sm:py-8">
-            <div className="text-[clamp(3.5rem,12vw,10.5rem)] font-semibold leading-[0.92] tracking-[-0.04em] text-[#05080c]">
-              Ideas
-            </div>
-            <div className="flex flex-wrap items-center justify-between gap-4 -my-3 sm:-my-8">
-              <span
-                aria-hidden="true"
-                className="font-script text-[clamp(5.5rem,17vw,15rem)] leading-[0.75] text-[#c4c4c8] mx-auto"
-              >
-                &amp;
-              </span>
-            </div>
-            <div className="text-right text-[clamp(3.5rem,12vw,10.5rem)] font-semibold leading-[0.92] tracking-[-0.04em] text-[#05080c]">
-              Execution
-            </div>
-          </div>
+          {/* Giant Staggered Typographic Lockup: Ideas & Execution with Kinetic Scroll Parallax */}
+          <KineticIdeasLockup />
 
           {/* Bottom Row: (@2K26) Left + Editorial Description Right */}
           <div className="mt-10 sm:mt-16 flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between border-t border-[#e5e5e5] pt-8">
@@ -145,7 +131,10 @@ export default function ProjectsSection({ isHomepage = false }: { isHomepage?: b
 
           <div className="relative z-10 mx-auto flex w-full max-w-[1440px] flex-1 flex-col justify-between px-5 sm:px-10 gap-10">
             {/* Top-Left 2-Line Mixed Font Project Title + Status */}
-            <div className="flex flex-col lg:flex-row lg:items-start lg:justify-between gap-8">
+            <div
+              key={currentProject.id}
+              className="flex flex-col lg:flex-row lg:items-start lg:justify-between gap-8 animate-ignitex-panel"
+            >
               <div className="max-w-3xl">
                 <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-3.5 py-1 text-xs text-[#aaa9ad]">
                   <FourPointStar className="h-3 w-3 text-white" />
