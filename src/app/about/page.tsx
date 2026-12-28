@@ -1,12 +1,13 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Navbar from "@/components/Navbar";
 import BreadcrumbJsonLd from "@/components/BreadcrumbJsonLd";
 import Footer from "@/components/Footer";
 import AboutSection from "@/components/AboutSection";
 import { portfolioConfig } from "@/data/portfolioData";
-import { User, Download, Mail, Phone, MapPin, GraduationCap, ArrowUpRight } from "lucide-react";
+import { FourPointStar, PillButton, SectionEyebrow } from "@/components/IgnitexUI";
+import { ArrowUpRight, Mail, MapPin, Phone } from "lucide-react";
 import GithubIcon from "@/components/GithubIcon";
-import Link from "next/link";
 
 export const metadata: Metadata = {
   title: "About & Curriculum Vitae",
@@ -29,81 +30,124 @@ export default function AboutPage() {
   const { personal, agency } = portfolioConfig;
 
   return (
-    <div className="flex min-h-screen flex-col bg-zinc-950 text-zinc-100">
+    <div className="flex min-h-screen flex-col bg-[#05080c] text-white">
       <BreadcrumbJsonLd items={[{ name: "About & CV", path: "/about" }]} />
       <Navbar />
 
       <main id="main-content" className="flex-1">
-        {/* Header */}
-        <section className="border-b border-zinc-800/80 bg-zinc-950 py-16 sm:py-24 bg-grid-pattern relative">
-          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-            <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-center">
-              <div className="lg:col-span-8">
-                <div className="inline-flex items-center gap-2 rounded-full border border-amber-500/30 bg-amber-500/10 px-3.5 py-1 text-xs font-semibold uppercase tracking-wider text-amber-300">
-                  <User className="h-3.5 w-3.5" />
-                  <span>Curriculum Vitae &amp; Background</span>
-                </div>
-                <h1 className="mt-4 text-4xl font-extrabold tracking-tight text-zinc-100 sm:text-5xl lg:text-6xl">
-                  {personal.name}
-                </h1>
-                <p className="mt-2 text-lg font-medium text-amber-400">
-                  {personal.role}
-                </p>
-                <p className="mt-4 text-base text-zinc-300 leading-relaxed max-w-2xl">
-                  {personal.bio}
-                </p>
+        {/* Ignitex Dark Editorial Hero */}
+        <section className="relative overflow-hidden bg-[#05080c] text-white pt-14 pb-16 sm:pt-20 sm:pb-24 border-b border-white/10">
+          {/* Subtle Monochrome Portrait Backdrop */}
+          <div className="absolute inset-0 z-0 overflow-hidden">
+            <Image
+              src="/images/sunkanmi-hero.jpg"
+              alt={personal.name}
+              fill
+              priority
+              sizes="100vw"
+              className="object-cover object-[center_8%] sm:object-[80%_4%] grayscale contrast-125 brightness-[0.38]"
+            />
+            <div className="absolute inset-0 bg-gradient-to-r from-[#05080c] via-[#05080c]/85 to-[#05080c]/45" />
+            <div className="absolute inset-0 bg-gradient-to-t from-[#05080c] via-transparent to-[#05080c]/75" />
+          </div>
 
-                {/* Quick Info Badges */}
-                <div className="mt-6 flex flex-wrap gap-4 text-xs text-zinc-300">
-                  <div className="flex items-center gap-2 rounded-lg border border-zinc-800 bg-zinc-900/60 px-3 py-1.5">
-                    <MapPin className="h-3.5 w-3.5 text-cyan-400" />
+          <div className="relative z-10 mx-auto max-w-[1440px] px-5 sm:px-10">
+            {/* Top 3-Column Metadata Bar */}
+            <div className="grid grid-cols-1 sm:grid-cols-3 items-center gap-3 text-sm tracking-[-0.02em] pb-10 sm:pb-14 border-b border-white/10">
+              <div>
+                <SectionEyebrow theme="dark">Curriculum Vitae &amp; Background</SectionEyebrow>
+              </div>
+              <div className="sm:text-center text-[#aaa9ad]">
+                (&copy;21&ndash;26)
+              </div>
+              <div className="sm:text-right text-[#aaa9ad]">
+                {personal.location}
+              </div>
+            </div>
+
+            {/* Oversized Mixed-Font Lockup */}
+            <div className="pt-10 sm:pt-14">
+              <h1 className="select-none">
+                <span className="block text-[clamp(3rem,10vw,8.75rem)] font-semibold leading-[0.94] tracking-[-0.04em] text-[#f0f0f0]">
+                  Sunkanmi
+                </span>
+                <span className="flex flex-wrap items-baseline gap-x-4 sm:gap-x-6 -mt-1 sm:-mt-4">
+                  <span className="font-script text-[clamp(3.75rem,12vw,11rem)] leading-[0.82] tracking-[-0.03em] text-[#aaa9ad]">
+                    Olowonishaye
+                  </span>
+                </span>
+              </h1>
+              <p className="mt-5 text-sm sm:text-base font-medium tracking-[-0.01em] text-[#aaa9ad]">
+                {personal.role}
+              </p>
+            </div>
+
+            {/* Bottom Split */}
+            <div className="mt-12 sm:mt-16 flex flex-col gap-10 lg:flex-row lg:items-end lg:justify-between">
+              <div className="max-w-2xl">
+                <div className="flex items-start gap-3">
+                  <FourPointStar className="h-3.5 w-3.5 text-white mt-1.5" />
+                  <p className="text-base sm:text-[19px] font-medium leading-[1.35] tracking-[-0.02em] text-white/90">
+                    {personal.bio}
+                  </p>
+                </div>
+
+                {/* Monochrome Quick Info Pills */}
+                <div className="mt-7 flex flex-wrap gap-2.5 text-xs text-white/90">
+                  <span className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-3.5 py-1.5">
+                    <MapPin className="h-3.5 w-3.5 text-[#aaa9ad]" />
                     <span>{personal.location}</span>
-                  </div>
-                  <div className="flex items-center gap-2 rounded-lg border border-zinc-800 bg-zinc-900/60 px-3 py-1.5">
-                    <Phone className="h-3.5 w-3.5 text-cyan-400" />
+                  </span>
+                  <a
+                    href={personal.phoneCallUrl}
+                    className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-3.5 py-1.5 hover:border-white/40 transition-colors"
+                  >
+                    <Phone className="h-3.5 w-3.5 text-[#aaa9ad]" />
                     <span>Call: {personal.phone}</span>
-                  </div>
+                  </a>
                   <a
                     href={personal.whatsappUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex items-center gap-2 rounded-lg border border-emerald-500/30 bg-emerald-500/10 px-3 py-1.5 text-emerald-300 hover:bg-emerald-500/20 transition-colors"
+                    className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-3.5 py-1.5 hover:border-white/40 transition-colors"
                   >
                     <span>WhatsApp: {personal.whatsapp}</span>
                   </a>
-                  <div className="flex items-center gap-2 rounded-lg border border-zinc-800 bg-zinc-900/60 px-3 py-1.5">
-                    <Mail className="h-3.5 w-3.5 text-amber-400" />
+                  <a
+                    href={personal.emailUrl}
+                    className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-3.5 py-1.5 hover:border-white/40 transition-colors"
+                  >
+                    <Mail className="h-3.5 w-3.5 text-[#aaa9ad]" />
                     <span>{personal.contactEmail}</span>
-                  </div>
+                  </a>
                 </div>
               </div>
 
-              {/* Action Column */}
-              <div className="lg:col-span-4 flex flex-col gap-3">
-                <a
-                  href={`mailto:${personal.contactEmail}`}
-                  className="rounded-xl bg-amber-500 px-5 py-3 text-center text-xs font-bold uppercase tracking-wider text-zinc-950 hover:bg-amber-400 transition-colors shadow-lg shadow-amber-500/10"
-                >
+              {/* Right Actions */}
+              <div className="flex flex-col items-start lg:items-end gap-4 shrink-0">
+                <PillButton href={personal.emailUrl} variant="white">
                   Contact for CTO / Advisory
-                </a>
-                <a
-                  href={personal.github}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="rounded-xl border border-zinc-800 bg-zinc-900 px-5 py-3 text-center text-xs font-semibold text-zinc-200 hover:bg-zinc-800 transition-colors flex items-center justify-center gap-2"
-                >
-                  <GithubIcon className="h-4 w-4" />
-                  <span>GitHub: OLOWONISHAYE-SUNKANMI</span>
-                </a>
-                <a
-                  href={agency.websiteUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="rounded-xl border border-amber-500/30 bg-amber-500/10 px-5 py-3 text-center text-xs font-semibold text-amber-300 hover:bg-amber-500/20 transition-colors flex items-center justify-center gap-1.5"
-                >
-                  <span>Visit {agency.name} (skprojects.tech)</span>
-                  <ArrowUpRight className="h-3.5 w-3.5" />
-                </a>
+                </PillButton>
+                <div className="flex flex-wrap items-center gap-5 text-xs text-[#aaa9ad]">
+                  <a
+                    href={personal.github}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 hover:text-white transition-colors"
+                  >
+                    <GithubIcon className="h-3.5 w-3.5" />
+                    <span>GitHub</span>
+                  </a>
+                  <a
+                    href={agency.websiteUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1 hover:text-white transition-colors"
+                  >
+                    <span>{agency.name} (skprojects.tech)</span>
+                    <ArrowUpRight className="h-3.5 w-3.5" />
+                  </a>
+                </div>
               </div>
             </div>
           </div>

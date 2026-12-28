@@ -2,136 +2,97 @@
 
 import Image from "next/image";
 import { portfolioConfig } from "@/data/portfolioData";
-import { ArrowRight, ArrowUpRight, Clock } from "lucide-react";
-import Link from "next/link";
-import WhatsAppIcon from "@/components/WhatsAppIcon";
+import { FourPointStar, PillButton } from "@/components/IgnitexUI";
 import { trackLeadEvent } from "@/lib/analytics";
 
 export default function HeroSection() {
-  const { personal } = portfolioConfig;
+  const { personal, agency } = portfolioConfig;
+
+  const capabilities = [
+    { num: "(01)", label: "Construction intelligence" },
+    { num: "(02)", label: "Enterprise SaaS & RBAC" },
+    { num: "(03)", label: "IoT & hardware telemetry" },
+    { num: "(04)", label: "Construction branding" },
+  ];
 
   return (
-    <section className="relative overflow-hidden border-b border-zinc-800/80 bg-zinc-950 min-h-[88vh] flex flex-col justify-between pt-16 pb-10 sm:pt-24 sm:pb-14 lg:pt-28 lg:pb-16">
-      {/* Full Background Image Container */}
-      <div className="absolute inset-0 w-full h-full z-0 overflow-hidden">
+    <section className="relative min-h-screen w-full overflow-hidden bg-[#05080c] text-white flex flex-col justify-between pt-28 pb-10 sm:pt-36 sm:pb-12">
+      {/* Full-Bleed Moody Monochrome Editorial Portrait Background */}
+      <div className="absolute inset-0 z-0 overflow-hidden">
         <Image
           src="/images/sunkanmi-hero.jpg"
-          alt="Sunkanmi Olowonishaye - CTO & Construction SaaS Software Engineer"
+          alt="Sunkanmi Olowonishaye — Software Engineer, CTO & Systems Architect"
           fill
           priority
           sizes="100vw"
-          className="object-cover object-[center_2%] sm:object-[75%_0%] md:object-[80%_0%] lg:object-[82%_0%] animate-photo-reveal"
+          className="object-cover object-[center_8%] sm:object-[76%_4%] grayscale contrast-125 brightness-[0.52] animate-photo-reveal"
         />
-
-        {/* Gradient Overlays: dark on left for crisp text legibility, clear on right for portrait */}
-        <div className="absolute inset-0 bg-gradient-to-r from-zinc-950 via-zinc-950/92 to-zinc-950/25 sm:via-zinc-950/82 sm:to-transparent" />
-        <div className="absolute inset-0 bg-gradient-to-t from-zinc-950 via-transparent to-zinc-950/60" />
-        <div className="absolute right-0 top-1/4 h-[500px] w-[500px] rounded-full bg-amber-500/10 blur-3xl pointer-events-none" />
+        {/* Ignitex dramatic monochrome dark vignette overlays */}
+        <div className="absolute inset-0 bg-gradient-to-r from-[#05080c] via-[#05080c]/75 to-[#05080c]/30" />
+        <div className="absolute inset-0 bg-gradient-to-t from-[#05080c] via-transparent to-[#05080c]/70" />
+        <div className="absolute inset-0 bg-[radial-gradient(circle_at_75%_35%,transparent_0%,rgba(5,8,12,0.75)_72%)]" />
       </div>
 
-      {/* Main Editorial Hero Content */}
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 relative z-10 w-full flex-1 flex flex-col justify-center">
-        <div className="max-w-3xl">
-          {/* Name & Role Eyebrow */}
-          <div className="mb-5 flex flex-wrap items-center gap-x-3 gap-y-1">
-            <span className="text-sm sm:text-base font-bold tracking-tight text-zinc-100 drop-shadow-md">
-              {personal.name}
+      {/* Top/Mid Display Lockup */}
+      <div className="relative z-10 mx-auto w-full max-w-[1440px] px-5 sm:px-10 pt-4 sm:pt-8">
+        <h1 className="select-none">
+          <span className="block text-[clamp(3.75rem,13vw,12rem)] font-semibold leading-[0.94] tracking-[-0.04em] text-[#f0f0f0]">
+            Systems
+          </span>
+          <span className="flex flex-wrap items-baseline gap-x-3 sm:gap-x-6 -mt-2 sm:-mt-6 lg:-mt-10">
+            <span className="font-script text-[clamp(5.25rem,18vw,17.5rem)] leading-[0.78] tracking-[-0.04em] text-[#aaa9ad]">
+              &amp;
             </span>
-            <span className="text-zinc-600 hidden sm:inline" aria-hidden="true">
-              /
+            <span className="text-[clamp(3.75rem,13vw,12rem)] font-semibold leading-[0.94] tracking-[-0.04em] text-white">
+              Strategy
             </span>
-            <span className="text-xs sm:text-sm font-mono tracking-wide text-amber-400 font-semibold drop-shadow-md">
-              Software Engineer &middot; Solutions Architect &middot; Fractional CTO
-            </span>
+          </span>
+        </h1>
+      </div>
+
+      {/* Bottom Split: Left Star + Lead Statement / Right Numbered Capabilities + Pill CTA */}
+      <div className="relative z-10 mx-auto w-full max-w-[1440px] px-5 sm:px-10 mt-14 sm:mt-16">
+        <div className="flex flex-col gap-10 lg:flex-row lg:items-end lg:justify-between">
+          {/* Bottom-Left */}
+          <div className="max-w-[420px]">
+            <div className="flex items-start gap-3">
+              <FourPointStar className="h-3.5 w-3.5 text-white mt-1.5" />
+              <p className="text-base sm:text-[20px] font-medium leading-[1.3] tracking-[-0.02em] text-white/90">
+                I help startups, construction companies and growing enterprises transform complex business challenges into scalable SaaS platforms, mobile applications and AI-powered solutions.
+              </p>
+            </div>
+            <p className="mt-6 text-xs sm:text-sm text-[#aaa9ad] tracking-[-0.01em]">
+              &copy; 2026 {personal.name} &bull; {agency.name}
+            </p>
           </div>
 
-          {/* Oversized Ignitex-Style Display Headline */}
-          <h1 className="text-4xl font-extrabold tracking-[-0.03em] text-zinc-100 sm:text-6xl lg:text-[4.25rem] leading-[1.04] drop-shadow-lg">
-            I Build{" "}
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-blue-500">
-              Software
-            </span>{" "}
-            That Helps Businesses{" "}
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-amber-400 to-orange-500">
-              Scale
-            </span>
-            .
-          </h1>
+          {/* Bottom-Right */}
+          <div className="flex flex-col items-start lg:items-end gap-7">
+            <ul className="space-y-2 text-left lg:text-right">
+              {capabilities.map((cap) => (
+                <li
+                  key={cap.num}
+                  className="flex items-baseline gap-2.5 lg:justify-end"
+                >
+                  <span className="font-script text-2xl leading-none text-[#aaa9ad]">
+                    {cap.num}
+                  </span>
+                  <span className="text-base sm:text-lg font-medium tracking-[-0.02em] text-white">
+                    {cap.label}
+                  </span>
+                </li>
+              ))}
+            </ul>
 
-          {/* Concise Editorial Subheadline */}
-          <p className="mt-6 text-base sm:text-lg lg:text-xl text-zinc-200 leading-relaxed max-w-xl font-normal drop-shadow">
-            I help startups, construction companies and growing enterprises transform complex business challenges into scalable SaaS platforms, mobile applications and AI-powered solutions.
-          </p>
-
-          {/* Primary Action Bar */}
-          <div className="mt-9 flex flex-wrap items-center gap-3.5">
-            <a
+            <PillButton
               href="#contact"
+              variant="white"
               onClick={() =>
                 trackLeadEvent("contact_cta_click", { location: "hero_primary" })
               }
-              className="group inline-flex items-center gap-2.5 rounded-full bg-amber-500 px-7 py-3.5 text-sm font-bold text-zinc-950 transition-all hover:bg-amber-400 active:scale-95 shadow-lg shadow-amber-500/25"
             >
-              <span>Start a Project</span>
-              <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
-            </a>
-
-            <a
-              href={personal.whatsappUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              onClick={() =>
-                trackLeadEvent("whatsapp_click", { location: "hero_secondary" })
-              }
-              className="inline-flex items-center gap-2 rounded-full border border-emerald-500/40 bg-emerald-500/15 backdrop-blur-md px-6 py-3.5 text-sm font-semibold text-emerald-300 transition-all hover:bg-emerald-500/25 active:scale-95"
-            >
-              <WhatsAppIcon className="h-4 w-4 text-emerald-400" />
-              <span>Chat on WhatsApp</span>
-            </a>
-
-            <Link
-              href="/projects"
-              className="group inline-flex items-center gap-1.5 text-sm font-semibold text-zinc-200 hover:text-amber-400 px-3 py-2 transition-colors drop-shadow"
-            >
-              <span>Explore Work</span>
-              <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-            </Link>
-          </div>
-        </div>
-      </div>
-
-      {/* Bottom Full-Width Editorial Rail: Trust SLA + Numbered Proof Stats */}
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 relative z-10 w-full mt-12">
-        <div className="border-t border-zinc-800/80 pt-6 flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between backdrop-blur-[2px]">
-          <div className="grid grid-cols-3 gap-6 sm:gap-10 max-w-2xl">
-            {personal.stats.map((stat, idx) => (
-              <div key={idx} className="flex flex-col">
-                <span className="font-mono text-[10px] uppercase tracking-widest text-amber-400/90">
-                  0{idx + 1}
-                </span>
-                <span className="mt-1 text-2xl font-extrabold tracking-tight text-zinc-100 lg:text-3xl drop-shadow">
-                  {stat.value}
-                </span>
-                <span className="mt-0.5 text-xs text-zinc-300 font-medium">
-                  {stat.label}
-                </span>
-              </div>
-            ))}
-          </div>
-
-          <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-xs text-zinc-300">
-            <span className="inline-flex items-center gap-1.5">
-              <Clock className="h-3.5 w-3.5 text-amber-400" />
-              Direct CTO response &lt;24h
-            </span>
-            <span className="text-zinc-600 hidden sm:inline" aria-hidden="true">
-              •
-            </span>
-            <span>B.Tech. Project Management (LASU)</span>
-            <span className="text-zinc-600 hidden sm:inline" aria-hidden="true">
-              •
-            </span>
-            <span>NDA-Safe Delivery</span>
+              Let&apos;s work together
+            </PillButton>
           </div>
         </div>
       </div>

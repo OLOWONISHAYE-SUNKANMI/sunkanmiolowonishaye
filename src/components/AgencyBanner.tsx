@@ -1,82 +1,93 @@
 import { portfolioConfig } from "@/data/portfolioData";
-import { ArrowUpRight, CheckCircle2, Globe, Sparkles } from "lucide-react";
-import Link from "next/link";
+import { PillButton, SectionEyebrow } from "@/components/IgnitexUI";
 
 export default function AgencyBanner() {
-  const { agency } = portfolioConfig;
+  const { personal } = portfolioConfig;
+
+  const metrics = [
+    {
+      num: "5",
+      suffix: "+",
+      description:
+        "Years of production software engineering, enterprise SaaS, and technical leadership across civil and B2B industries.",
+    },
+    {
+      num: "3",
+      suffix: "+",
+      description:
+        "Enterprise and government-grade construction intelligence platforms architected and delivered under strict NDA.",
+    },
+    {
+      num: "10",
+      suffix: "+",
+      description:
+        "Hardware, BIM, and IoT APIs connected—including Trimble Connect, PUNDIT PL 200 concrete testers, and GPR units.",
+    },
+    {
+      num: "24",
+      suffix: "h",
+      description:
+        "Direct CTO response window for technical scoping, Fractional CTO advisory, and studio briefs via SK PROJECTS.",
+    },
+  ];
 
   return (
-    <section className="relative overflow-hidden border-b border-zinc-800/80 bg-gradient-to-b from-zinc-950 via-zinc-900/40 to-zinc-950 py-16 sm:py-20">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="relative rounded-2xl border border-amber-500/20 bg-gradient-to-br from-zinc-900/90 via-zinc-900/60 to-zinc-950 p-8 sm:p-12 shadow-2xl backdrop-blur-sm">
-          {/* Subtle amber gradient highlight */}
-          <div className="pointer-events-none absolute -right-20 -top-20 h-64 w-64 rounded-full bg-amber-500/10 blur-3xl" />
+    <section
+      aria-labelledby="track-record-heading"
+      className="relative overflow-hidden bg-white text-[#05080c] py-20 sm:py-28 lg:py-36 border-t border-[#e5e5e5]"
+    >
+      {/* Subtle pale architectural curve watermark */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -left-32 top-1/2 -translate-y-1/2 h-[620px] w-[620px] rounded-full border border-black/[0.04]"
+      />
 
-          <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-center">
-            {/* Left Content Column */}
-            <div className="lg:col-span-7">
-              <div className="inline-flex items-center gap-2 rounded-full border border-amber-500/30 bg-amber-500/10 px-3 py-1 text-xs font-semibold text-amber-300">
-                <Sparkles className="h-3.5 w-3.5" />
-                <span>{agency.badge}</span>
-              </div>
-
-              <h2 className="mt-4 text-3xl font-bold tracking-tight text-zinc-100 sm:text-4xl">
-                Creative Direction &amp; Studio Work via{" "}
-                <span className="text-amber-400">{agency.name}</span>
-              </h2>
-
-              <p className="mt-4 text-base text-zinc-300 leading-relaxed">
-                {agency.description}
-              </p>
-
-              <p className="mt-3 text-xs text-zinc-400 italic">
-                {agency.collaborationNote}
-              </p>
-
-              <div className="mt-6 flex flex-wrap gap-4">
-                <a
-                  href={agency.websiteUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 rounded-xl bg-amber-500 px-5 py-3 text-xs font-bold uppercase tracking-wider text-zinc-950 transition-all hover:bg-amber-400 active:scale-95 shadow-lg shadow-amber-500/20"
-                >
-                  <Globe className="h-4 w-4" />
-                  <span>{agency.ctaText}</span>
-                  <ArrowUpRight className="h-4 w-4" />
-                </a>
-
-                <Link
-                  href="/projects"
-                  className="inline-flex items-center gap-2 rounded-xl border border-zinc-700 bg-zinc-800/80 px-5 py-3 text-xs font-semibold text-zinc-200 transition-colors hover:bg-zinc-700"
-                >
-                  <span>View Agency Case Studies</span>
-                </Link>
-              </div>
+      <div className="relative z-10 mx-auto max-w-[1440px] px-5 sm:px-10">
+        <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 items-start">
+          {/* Left 50%: Eyebrow + Mixed-Font H2 + Black Pill CTA */}
+          <div className="lg:col-span-5 lg:sticky lg:top-28">
+            <SectionEyebrow theme="light">Our track record</SectionEyebrow>
+            <h2
+              id="track-record-heading"
+              className="mt-5 text-4xl sm:text-6xl lg:text-[78px] font-medium leading-[1.06] tracking-[-0.04em] text-[#05080c]"
+            >
+              Metrics that{" "}
+              <span className="font-script text-[1.12em] font-normal leading-[0.8] px-1">
+                Prove
+              </span>{" "}
+              <br />
+              value
+            </h2>
+            <p className="mt-5 max-w-md text-base text-[#5b5b5b] leading-relaxed">
+              Grounded in a {personal.education.degree} ({personal.education.year}) and hands-on engineering execution across Africa and Europe.
+            </p>
+            <div className="mt-8">
+              <PillButton href="/about" variant="black">
+                Know more about me
+              </PillButton>
             </div>
+          </div>
 
-            {/* Right Capabilities Box */}
-            <div className="lg:col-span-5">
-              <div className="rounded-xl border border-zinc-800 bg-zinc-950/70 p-6">
-                <h3 className="text-xs font-bold uppercase tracking-wider text-zinc-400">
-                  Agency Core Disciplines
-                </h3>
-                <ul className="mt-4 space-y-3">
-                  {agency.coreDisciplines.map((discipline, i) => (
-                    <li key={i} className="flex items-start gap-3">
-                      <CheckCircle2 className="h-4 w-4 shrink-0 text-amber-400 mt-0.5" />
-                      <span className="text-sm font-medium text-zinc-200">
-                        {discipline}
-                      </span>
-                    </li>
-                  ))}
-                </ul>
-
-                <div className="mt-6 border-t border-zinc-800/80 pt-4 flex items-center justify-between text-xs text-zinc-400">
-                  <span>URL: {agency.websiteUrl.replace("https://", "")}</span>
-                  <span className="text-amber-400 font-mono">Status: Live</span>
+          {/* Right 50%: 4 Stacked Metric Rows Separated by Hairlines */}
+          <div className="lg:col-span-7 divide-y divide-[#e5e5e5] border-t border-b border-[#e5e5e5]">
+            {metrics.map((m) => (
+              <div
+                key={m.description}
+                className="grid grid-cols-1 sm:grid-cols-12 items-baseline gap-4 py-7 sm:py-9"
+              >
+                <div className="sm:col-span-5 flex items-baseline leading-none text-[#05080c]">
+                  <span className="text-6xl sm:text-[76px] font-medium tracking-[-0.04em]">
+                    {m.num}
+                  </span>
+                  <span className="font-script text-6xl sm:text-[76px] text-[#5b5b5b]">
+                    {m.suffix}
+                  </span>
                 </div>
+                <p className="sm:col-span-7 text-sm sm:text-base text-[#5b5b5b] leading-relaxed">
+                  {m.description}
+                </p>
               </div>
-            </div>
+            ))}
           </div>
         </div>
       </div>

@@ -1,402 +1,335 @@
 "use client";
 
-import { useState, useRef, useEffect } from "react";
+import { useState, useEffect } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { portfolioConfig } from "@/data/portfolioData";
-import {
-  Menu,
-  X,
-  ArrowUpRight,
-  Handshake,
-  ChevronDown,
-  Sparkles,
-  Cpu,
-  Briefcase,
-  Layers,
-  ArrowRight,
-} from "lucide-react";
-import GithubIcon from "@/components/GithubIcon";
+import { ArrowUpRight, X } from "lucide-react";
+import { FourPointStar, PillButton } from "@/components/IgnitexUI";
 
 export default function Navbar() {
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [workflowDropdownOpen, setWorkflowDropdownOpen] = useState(false);
-  const [mobileWorkflowOpen, setMobileWorkflowOpen] = useState(false);
-  const dropdownRef = useRef<HTMLDivElement>(null);
+  const [drawerOpen, setDrawerOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
   const pathname = usePathname();
+  const isHome = pathname === "/";
 
-  // Close dropdown when clicking outside
+  const projectCount = String(portfolioConfig.projects.length).padStart(2, "0");
+
   useEffect(() => {
-    function handleClickOutside(event: MouseEvent) {
-      if (
-        dropdownRef.current &&
-        !dropdownRef.current.contains(event.target as Node)
-      ) {
-        setWorkflowDropdownOpen(false);
-      }
-    }
-    document.addEventListener("mousedown", handleClickOutside);
-    const handleKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape") {
-        setWorkflowDropdownOpen(false);
-        setMobileMenuOpen(false);
-      }
+    const onScroll = () => {
+      setScrolled(window.scrollY > 36);
     };
-    document.addEventListener("keydown", handleKeyDown);
+    window.addEventListener("scroll", onScroll, { passive: true });
+    onScroll();
+
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setDrawerOpen(false);
+    };
+    document.addEventListener("keydown", onKeyDown);
+
     return () => {
-      document.removeEventListener("mousedown", handleClickOutside);
-      document.removeEventListener("keydown", handleKeyDown);
+      window.removeEventListener("scroll", onScroll);
+      document.removeEventListener("keydown", onKeyDown);
     };
   }, []);
 
-  // Track previous pathname to close menus on route change without effect setState
+  useEffect(() => {
+    document.body.style.overflow = drawerOpen ? "hidden" : "";
+    return () => {
+      document.body.style.overflow = "";
+    };
+  }, [drawerOpen]);
+
   const [prevPathname, setPrevPathname] = useState(pathname);
   if (pathname !== prevPathname) {
     setPrevPathname(pathname);
-    if (workflowDropdownOpen) setWorkflowDropdownOpen(false);
-    if (mobileMenuOpen) setMobileMenuOpen(false);
+    if (drawerOpen) setDrawerOpen(false);
   }
 
-  const workflowItems = [
-    {
-      title: "Construction Branding",
-      href: "/workflow/construction-branding",
-      description: "Site hoardings, fleet livery, architectural wayfinding & tender decks.",
-      icon: Sparkles,
-      tag: "SK PROJECTS",
-      color: "text-amber-400 bg-amber-500/10 border-amber-500/20",
-    },
-    {
-      title: "Construction Systems",
-      href: "/workflow/construction-systems",
-      description: "IoT telemetry (Trimble, PUNDIT, GPR), WhatsApp bots & enterprise RBAC.",
-      icon: Cpu,
-      tag: "Software & IoT",
-      color: "text-cyan-400 bg-cyan-500/10 border-cyan-500/20",
-    },
-    {
-      title: "Project Management",
-      href: "/workflow/project-management",
-      description: "Agile delivery, automated milestone reporting, risk governance & LASU B.Tech. credentials.",
-      icon: Briefcase,
-      tag: "Engineering PM",
-      color: "text-emerald-400 bg-emerald-500/10 border-emerald-500/20",
-    },
-  ];
-
-  const standardNavLinks = [
+  const primaryLinks = [
+    { href: "/", label: "Home" },
+    { href: "/about", label: "About" },
     { href: "/services", label: "Services" },
-    { href: "/projects", label: "Portfolio" },
-    { href: "/insights", label: "Insights" },
-    { href: "/about", label: "About & CV" },
+    { href: "/projects", label: "Projects", count: projectCount },
+    { href: "/contact", label: "Contact" },
   ];
 
-  const isWorkflowActive = pathname?.startsWith("/workflow");
+  const workflowLinks = [
+    { href: "/workflow", label: "All Workflows Hub" },
+    { href: "/workflow/construction-branding", label: "Construction Branding" },
+    { href: "/workflow/construction-systems", label: "Construction Systems & IoT" },
+    { href: "/workflow/project-management", label: "Technical Project Management" },
+  ];
+
+  const secondaryLinks = [
+    { href: "/insights", label: "Insights & Journal" },
+    { href: "/partnership", label: "Partnership (Upwork & SK PROJECTS)" },
+    { href: "/resources", label: "Resources & Scope Estimator" },
+    { href: "/privacy", label: "Privacy Policy" },
+  ];
 
   return (
-    <header className="sticky top-0 z-50 w-full border-b border-zinc-800/80 bg-zinc-950/85 backdrop-blur-md">
-      {/* Accessible Skip to Main Content Link */}
-      <a
-        href="#main-content"
-        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-lg focus:bg-amber-500 focus:px-4 focus:py-2 focus:text-xs focus:font-bold focus:text-zinc-950 focus:shadow-lg focus:outline-none"
+    <>
+      <header
+        className={`${
+          isHome ? "fixed" : "sticky"
+        } top-0 left-0 right-0 z-50 transition-all duration-300 ${
+          scrolled || !isHome
+            ? "bg-[#05080c]/90 backdrop-blur-md border-b border-white/10 py-4"
+            : "bg-transparent py-6"
+        }`}
       >
-        Skip to main content
-      </a>
-      <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-3 sm:px-6 lg:px-8">
-        {/* Logo / Brand */}
-        <Link href="/" className="flex items-center gap-3 group">
-          <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-zinc-100 text-zinc-950 font-bold text-sm tracking-wider transition-transform group-hover:scale-105 shadow-sm">
-            SO
-          </div>
-          <span className="font-semibold text-sm tracking-tight text-zinc-100 group-hover:text-amber-400 transition-colors">
-            {portfolioConfig.personal.name}
-          </span>
-        </Link>
+        <a
+          href="#main-content"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[70] focus:rounded-full focus:bg-white focus:px-4 focus:py-2 focus:text-xs focus:font-semibold focus:text-[#05080c] focus:outline-none"
+        >
+          Skip to main content
+        </a>
 
-        {/* Desktop Navigation */}
-        <nav className="hidden items-center gap-5 lg:gap-6 md:flex">
-          {/* Workflow Dropdown */}
-          <div
-            ref={dropdownRef}
-            className="relative"
-            onMouseEnter={() => setWorkflowDropdownOpen(true)}
-            onMouseLeave={() => setWorkflowDropdownOpen(false)}
+        <div className="mx-auto flex max-w-[1440px] items-center justify-between px-5 sm:px-10">
+          {/* Left: Condensed Bold Wordmark */}
+          <Link
+            href="/"
+            className="text-lg sm:text-xl font-black uppercase tracking-[-0.04em] text-white transition-opacity hover:opacity-80"
           >
+            SUNKANMI<sup className="text-[10px] font-semibold ml-0.5 align-super">™</sup>
+          </Link>
+
+          {/* Center: Location */}
+          <div className="hidden lg:flex items-center gap-1.5 text-sm tracking-[-0.02em]">
+            <span className="text-[#aaa9ad]">Based in:</span>
+            <span className="text-white font-medium">
+              {portfolioConfig.personal.location}
+            </span>
+          </div>
+
+          {/* Right: Inline Links + Minimalist 3-Line Staggered Hamburger */}
+          <div className="flex items-center gap-6 lg:gap-8">
+            <nav className="hidden md:flex items-center gap-6" aria-label="Primary navigation">
+              {primaryLinks.map((link) => {
+                const isActive =
+                  link.href === "/"
+                    ? pathname === "/"
+                    : pathname?.startsWith(link.href);
+                return (
+                  <Link
+                    key={link.href}
+                    href={link.href}
+                    className={`inline-flex items-center gap-1.5 text-[15px] tracking-[-0.02em] transition-colors ${
+                      isActive
+                        ? "text-white font-medium"
+                        : "text-[#aaa9ad] hover:text-white"
+                    }`}
+                  >
+                    {isActive && (
+                      <span
+                        className="h-1.5 w-1.5 rounded-full bg-white"
+                        aria-hidden="true"
+                      />
+                    )}
+                    <span>{link.label}</span>
+                    {link.count && (
+                      <sup className="text-[10px] text-[#aaa9ad] font-normal ml-0.5">
+                        ({link.count})
+                      </sup>
+                    )}
+                  </Link>
+                );
+              })}
+            </nav>
+
+            {/* Staggered 3-line menu trigger */}
             <button
-              onClick={() => setWorkflowDropdownOpen(!workflowDropdownOpen)}
-              className={`flex items-center gap-1.5 text-xs font-medium transition-colors py-2 ${isWorkflowActive || workflowDropdownOpen
-                ? "text-amber-400 font-semibold"
-                : "text-zinc-300 hover:text-zinc-100"
-                }`}
-              aria-expanded={workflowDropdownOpen}
-              aria-haspopup="true"
+              type="button"
+              onClick={() => setDrawerOpen((prev) => !prev)}
+              aria-expanded={drawerOpen}
+              aria-controls="ignitex-nav-drawer"
+              aria-label={drawerOpen ? "Close navigation menu" : "Open navigation menu"}
+              className="group flex h-9 w-9 flex-col items-end justify-center gap-[5px] rounded-full text-white transition-opacity hover:opacity-80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
             >
-              <span>Workflow</span>
-              <ChevronDown
-                className={`h-3.5 w-3.5 transition-transform duration-200 ${workflowDropdownOpen ? "rotate-180 text-amber-400" : "text-zinc-400"
-                  }`}
-              />
+              <span className="block h-[1.5px] w-6 bg-white transition-all group-hover:w-7" />
+              <span className="block h-[1.5px] w-4 bg-white transition-all group-hover:w-7" />
+              <span className="block h-[1.5px] w-6 bg-white transition-all group-hover:w-5" />
             </button>
+          </div>
+        </div>
+      </header>
 
-            {/* Dropdown Menu */}
-            {workflowDropdownOpen && (
-              <div className="absolute left-0 top-full pt-2 w-80 lg:w-96 animate-in fade-in-0 zoom-in-95 duration-150">
-                <div className="rounded-xl border border-zinc-800 bg-zinc-950/95 p-3 shadow-2xl backdrop-blur-xl ring-1 ring-white/10">
-                  <div className="px-3 py-2 border-b border-zinc-800/80 mb-2 flex items-center justify-between">
-                    <span className="text-[11px] font-semibold uppercase tracking-wider text-zinc-400">
-                      Specialized Workflows
+      {/* Fullscreen Ignitex Editorial Drawer */}
+      {drawerOpen && (
+        <div
+          id="ignitex-nav-drawer"
+          role="dialog"
+          aria-modal="true"
+          aria-label="Site navigation menu"
+          className="fixed inset-0 z-[60] bg-[#05080c]/98 backdrop-blur-xl text-white overflow-y-auto animate-in fade-in duration-200"
+        >
+          <div className="mx-auto flex min-h-screen max-w-[1440px] flex-col justify-between px-5 sm:px-10 py-6">
+            {/* Drawer Top Bar */}
+            <div className="flex items-center justify-between border-b border-white/10 pb-6">
+              <Link
+                href="/"
+                onClick={() => setDrawerOpen(false)}
+                className="text-lg sm:text-xl font-black uppercase tracking-[-0.04em] text-white"
+              >
+                SUNKANMI<sup className="text-[10px] font-semibold ml-0.5 align-super">™</sup>
+              </Link>
+              <button
+                type="button"
+                onClick={() => setDrawerOpen(false)}
+                aria-label="Close navigation menu"
+                className="flex h-10 w-10 items-center justify-center rounded-full border border-white/15 bg-[#121417] text-white hover:bg-white hover:text-[#05080c] transition-colors"
+              >
+                <X className="h-4 w-4" />
+              </button>
+            </div>
+
+            {/* Drawer Main Grid */}
+            <div className="my-12 grid grid-cols-1 gap-12 lg:grid-cols-12">
+              {/* Primary Navigation */}
+              <div className="lg:col-span-6 space-y-3">
+                <div className="flex items-center gap-2 text-xs uppercase tracking-widest text-[#aaa9ad] mb-4">
+                  <FourPointStar className="h-3 w-3 text-white" />
+                  <span>Main Navigation</span>
+                </div>
+                {primaryLinks.map((link, idx) => (
+                  <Link
+                    key={link.href}
+                    href={link.href}
+                    onClick={() => setDrawerOpen(false)}
+                    className="group flex items-baseline gap-4 border-b border-white/10 py-3 transition-colors hover:border-white"
+                  >
+                    <span className="font-script text-2xl text-[#aaa9ad] group-hover:text-white">
+                      (0{idx + 1})
                     </span>
-                    <Link
-                      href="/workflow"
-                      onClick={() => setWorkflowDropdownOpen(false)}
-                      className="text-[11px] text-amber-400 hover:underline flex items-center gap-1"
-                    >
-                      Overview <ArrowRight className="h-3 w-3" />
-                    </Link>
-                  </div>
+                    <span className="text-3xl sm:text-5xl font-medium tracking-[-0.04em] text-white group-hover:translate-x-2 transition-transform">
+                      {link.label}
+                    </span>
+                  </Link>
+                ))}
+              </div>
 
-                  <div className="flex flex-col gap-1">
-                    {workflowItems.map((item) => {
-                      const Icon = item.icon;
-                      const isActive = pathname === item.href;
-                      return (
+              {/* Workflows, Insights & Channels */}
+              <div className="lg:col-span-6 grid grid-cols-1 sm:grid-cols-2 gap-10 lg:pl-10">
+                <div>
+                  <div className="flex items-center gap-2 text-xs uppercase tracking-widest text-[#aaa9ad] mb-4">
+                    <FourPointStar className="h-3 w-3 text-white" />
+                    <span>Specialized Workflows</span>
+                  </div>
+                  <ul className="space-y-3">
+                    {workflowLinks.map((item) => (
+                      <li key={item.href}>
                         <Link
-                          key={item.href}
                           href={item.href}
-                          onClick={() => setWorkflowDropdownOpen(false)}
-                          className={`group flex items-start gap-3 rounded-lg p-2.5 transition-all ${isActive
-                            ? "bg-zinc-800/90 text-zinc-100"
-                            : "hover:bg-zinc-900/90 text-zinc-300"
-                            }`}
+                          onClick={() => setDrawerOpen(false)}
+                          className="text-base text-[#aaa9ad] hover:text-white transition-colors"
                         >
-                          <div
-                            className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border ${item.color} transition-transform group-hover:scale-105`}
-                          >
-                            <Icon className="h-4 w-4" />
-                          </div>
-                          <div className="flex flex-col">
-                            <div className="flex items-center gap-2">
-                              <span
-                                className={`text-xs font-semibold ${isActive
-                                  ? "text-amber-400"
-                                  : "text-zinc-200 group-hover:text-amber-400"
-                                  } transition-colors`}
-                              >
-                                {item.title}
-                              </span>
-                              <span className="rounded bg-zinc-800/80 px-1.5 py-0.5 text-[9px] font-mono text-zinc-400">
-                                {item.tag}
-                              </span>
-                            </div>
-                            <p className="text-[11px] text-zinc-400 line-clamp-1 mt-0.5 group-hover:text-zinc-300">
-                              {item.description}
-                            </p>
-                          </div>
+                          {item.label}
                         </Link>
-                      );
-                    })}
+                      </li>
+                    ))}
+                  </ul>
+
+                  <div className="flex items-center gap-2 text-xs uppercase tracking-widest text-[#aaa9ad] mt-9 mb-4">
+                    <FourPointStar className="h-3 w-3 text-white" />
+                    <span>More Pages</span>
+                  </div>
+                  <ul className="space-y-3">
+                    {secondaryLinks.map((item) => (
+                      <li key={item.href}>
+                        <Link
+                          href={item.href}
+                          onClick={() => setDrawerOpen(false)}
+                          className="text-base text-[#aaa9ad] hover:text-white transition-colors"
+                        >
+                          {item.label}
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+
+                <div className="flex flex-col justify-between rounded-[20px] border border-white/10 bg-[#121417] p-6">
+                  <div>
+                    <span className="text-xs uppercase tracking-widest text-[#aaa9ad]">
+                      Direct Channels
+                    </span>
+                    <div className="mt-4 space-y-2.5 text-sm">
+                      <a
+                        href={portfolioConfig.personal.emailUrl}
+                        className="block text-white hover:underline break-all"
+                      >
+                        {portfolioConfig.personal.contactEmail}
+                      </a>
+                      <a
+                        href={portfolioConfig.personal.phoneCallUrl}
+                        className="block text-[#aaa9ad] hover:text-white"
+                      >
+                        Call: {portfolioConfig.personal.phone}
+                      </a>
+                      <a
+                        href={portfolioConfig.personal.whatsappUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="block text-[#aaa9ad] hover:text-white"
+                      >
+                        WhatsApp: {portfolioConfig.personal.whatsapp}
+                      </a>
+                    </div>
+
+                    <div className="mt-6 pt-5 border-t border-white/10 flex flex-col gap-2.5 text-sm">
+                      <a
+                        href={portfolioConfig.personal.github}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center justify-between text-[#aaa9ad] hover:text-white"
+                      >
+                        <span>GitHub</span>
+                        <ArrowUpRight className="h-4 w-4" />
+                      </a>
+                      <a
+                        href={portfolioConfig.personal.upwork}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center justify-between text-[#aaa9ad] hover:text-white"
+                      >
+                        <span>Upwork Profile</span>
+                        <ArrowUpRight className="h-4 w-4" />
+                      </a>
+                      <a
+                        href={portfolioConfig.agency.websiteUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center justify-between text-[#aaa9ad] hover:text-white"
+                      >
+                        <span>SK PROJECTS Studio</span>
+                        <ArrowUpRight className="h-4 w-4" />
+                      </a>
+                    </div>
                   </div>
 
-                  <div className="mt-2 pt-2 border-t border-zinc-800/80 px-2 flex items-center justify-between">
-                    <span className="text-[10px] text-zinc-500">
-                      Civil &amp; Tech Systems Engineering
-                    </span>
-                    <Link
-                      href="/workflow"
-                      onClick={() => setWorkflowDropdownOpen(false)}
-                      className="text-[11px] font-medium text-zinc-300 hover:text-amber-400 flex items-center gap-1"
+                  <div className="mt-8">
+                    <PillButton
+                      href="/contact"
+                      variant="white"
+                      onClick={() => setDrawerOpen(false)}
+                      className="w-full"
                     >
-                      <span>All Hubs</span>
-                      <ArrowRight className="h-3 w-3" />
-                    </Link>
+                      Start a project
+                    </PillButton>
                   </div>
                 </div>
               </div>
-            )}
+            </div>
+
+            {/* Drawer Footer */}
+            <div className="flex flex-wrap items-center justify-between gap-4 border-t border-white/10 pt-6 text-xs text-[#aaa9ad]">
+              <span>Based in: {portfolioConfig.personal.location} • Global Remote</span>
+              <span>© 2026 {portfolioConfig.personal.name} • {portfolioConfig.agency.name}</span>
+            </div>
           </div>
-
-          {/* Standard Navigation Links */}
-          {standardNavLinks.map((link) => {
-            const isActive = pathname === link.href;
-            return (
-              <Link
-                key={link.href}
-                href={link.href}
-                className={`text-xs font-medium transition-colors ${isActive
-                  ? "text-amber-400 font-semibold"
-                  : "text-zinc-300 hover:text-zinc-100"
-                  }`}
-              >
-                {link.label}
-              </Link>
-            );
-          })}
-
-          {/* GitHub link */}
-          <a
-            href={portfolioConfig.personal.github}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="text-zinc-400 hover:text-zinc-100 transition-colors"
-            aria-label="GitHub Profile"
-          >
-            <GithubIcon className="h-4 w-4" />
-          </a>
-
-          {/* Partnership Badge Button */}
-          <Link
-            href="/partnership"
-            className={`group flex items-center gap-1.5 rounded-full border px-3.5 py-1 text-xs font-medium transition-all ${pathname === "/partnership"
-              ? "border-amber-400 bg-amber-500/25 text-amber-300"
-              : "border-amber-500/30 bg-amber-500/10 text-amber-300 hover:bg-amber-500/20 hover:border-amber-400"
-              }`}
-          >
-            <Handshake className="h-3.5 w-3.5 text-amber-400" />
-            <span>Partnership</span>
-          </Link>
-        </nav>
-
-        {/* Action Button */}
-        <div className="hidden items-center gap-3 md:flex">
-          <Link
-            href="/contact"
-            className="rounded-lg bg-zinc-100 px-4 py-2 text-xs font-semibold text-zinc-950 transition-all hover:bg-zinc-200 active:scale-95 shadow-sm"
-          >
-            Contact
-          </Link>
-        </div>
-
-        {/* Mobile Menu Toggle */}
-        <button
-          type="button"
-          onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-          aria-expanded={mobileMenuOpen}
-          aria-controls="mobile-nav-drawer"
-          className="rounded-lg p-2 text-zinc-300 hover:bg-zinc-900 hover:text-zinc-100 md:hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400"
-          aria-label={mobileMenuOpen ? "Close navigation menu" : "Open navigation menu"}
-        >
-          {mobileMenuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
-        </button>
-      </div>
-
-      {/* Mobile Drawer */}
-      {mobileMenuOpen && (
-        <div
-          id="mobile-nav-drawer"
-          className="border-b border-zinc-800 bg-zinc-950 px-4 py-5 md:hidden max-h-[85vh] overflow-y-auto"
-        >
-          <nav className="flex flex-col gap-3">
-            <Link
-              href="/"
-              onClick={() => setMobileMenuOpen(false)}
-              className="text-sm font-medium text-zinc-300 hover:text-amber-400 py-1"
-            >
-              Overview / Home
-            </Link>
-
-            {/* Mobile Workflow Accordion */}
-            <div className="rounded-lg border border-zinc-800/80 bg-zinc-900/40 p-2.5">
-              <button
-                onClick={() => setMobileWorkflowOpen(!mobileWorkflowOpen)}
-                className="flex w-full items-center justify-between text-sm font-medium text-zinc-200"
-              >
-                <div className="flex items-center gap-2">
-                  <Layers className="h-4 w-4 text-amber-400" />
-                  <span>Workflow Capabilities</span>
-                </div>
-                <ChevronDown
-                  className={`h-4 w-4 text-zinc-400 transition-transform ${mobileWorkflowOpen ? "rotate-180 text-amber-400" : ""
-                    }`}
-                />
-              </button>
-
-              {mobileWorkflowOpen && (
-                <div className="mt-3 flex flex-col gap-2 pt-2 border-t border-zinc-800">
-                  <Link
-                    href="/workflow"
-                    onClick={() => setMobileMenuOpen(false)}
-                    className="flex items-center justify-between text-xs font-semibold text-amber-400 py-1 px-1 hover:underline"
-                  >
-                    <span>All Workflows Overview</span>
-                    <ArrowRight className="h-3.5 w-3.5" />
-                  </Link>
-
-                  {workflowItems.map((item) => {
-                    const Icon = item.icon;
-                    const isActive = pathname === item.href;
-                    return (
-                      <Link
-                        key={item.href}
-                        href={item.href}
-                        onClick={() => setMobileMenuOpen(false)}
-                        className={`flex items-start gap-2.5 rounded-md p-2 text-xs transition-colors ${isActive
-                          ? "bg-zinc-800 text-amber-400 font-semibold"
-                          : "text-zinc-300 hover:bg-zinc-800/60 hover:text-zinc-100"
-                          }`}
-                      >
-                        <Icon className="h-4 w-4 shrink-0 mt-0.5 text-zinc-400" />
-                        <div>
-                          <div className="font-medium text-zinc-200">{item.title}</div>
-                          <div className="text-[10px] text-zinc-400 line-clamp-1">
-                            {item.description}
-                          </div>
-                        </div>
-                      </Link>
-                    );
-                  })}
-                </div>
-              )}
-            </div>
-
-            {/* Standard Nav Links */}
-            {standardNavLinks.map((link) => (
-              <Link
-                key={link.href}
-                href={link.href}
-                onClick={() => setMobileMenuOpen(false)}
-                className={`text-sm font-medium py-1 ${pathname === link.href
-                  ? "text-amber-400 font-semibold"
-                  : "text-zinc-300 hover:text-amber-400"
-                  }`}
-              >
-                {link.label}
-              </Link>
-            ))}
-
-            <div className="pt-3 border-t border-zinc-800 flex flex-col gap-3">
-              <Link
-                href="/partnership"
-                onClick={() => setMobileMenuOpen(false)}
-                className="flex items-center justify-between rounded-lg border border-amber-500/30 bg-amber-500/10 px-3.5 py-2.5 text-xs font-semibold text-amber-300"
-              >
-                <div className="flex items-center gap-2">
-                  <Handshake className="h-4 w-4" />
-                  <span>Partnership: Upwork &amp; SK PROJECTS</span>
-                </div>
-                <ArrowUpRight className="h-3.5 w-3.5" />
-              </Link>
-
-              <a
-                href={portfolioConfig.personal.github}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex items-center justify-between text-xs font-medium text-zinc-300 hover:text-zinc-100 px-1"
-              >
-                <span>GitHub: OLOWONISHAYE-SUNKANMI</span>
-                <GithubIcon className="h-4 w-4" />
-              </a>
-
-              <Link
-                href="/contact"
-                onClick={() => setMobileMenuOpen(false)}
-                className="rounded-lg bg-zinc-100 px-4 py-2.5 text-center text-xs font-semibold text-zinc-950 hover:bg-zinc-200 shadow-sm"
-              >
-                Get in Touch
-              </Link>
-            </div>
-          </nav>
         </div>
       )}
-    </header>
+    </>
   );
 }

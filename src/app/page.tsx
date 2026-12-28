@@ -1,12 +1,13 @@
 import Navbar from "@/components/Navbar";
 import HeroSection from "@/components/HeroSection";
+import AboutSection from "@/components/AboutSection";
+import ServicesSection from "@/components/ServicesSection";
 import TechnicalSkillsSection from "@/components/TechnicalSkillsSection";
 import ProjectsSection from "@/components/ProjectsSection";
-import ServicesSection from "@/components/ServicesSection";
-import AboutSection from "@/components/AboutSection";
-import AgencyBanner from "@/components/AgencyBanner";
 import BrandingShowcase from "@/components/BrandingShowcase";
+import AgencyBanner from "@/components/AgencyBanner";
 import MidPageCtaStrip from "@/components/MidPageCtaStrip";
+import InsightsPreviewSection from "@/components/InsightsPreviewSection";
 import FaqSection from "@/components/FaqSection";
 import ContactSection from "@/components/ContactSection";
 import Footer from "@/components/Footer";
@@ -14,50 +15,58 @@ import ScrollReveal from "@/components/ScrollReveal";
 
 export default function Home() {
   return (
-    <div className="flex min-h-screen flex-col bg-zinc-950 font-sans text-zinc-100">
+    <div className="flex min-h-screen flex-col bg-[#05080c] font-sans text-white">
       <Navbar />
       <main id="main-content" className="flex-1">
-        {/* 01. Full-Viewport Hero */}
+        {/* 01. Dark Full-Viewport Editorial Hero */}
         <HeroSection />
 
-        {/* 02. Horizontal Credibility & Capabilities Marquee */}
-        <TechnicalSkillsSection />
-
-        {/* 03. Selected Work & Case Studies (Proof First) */}
-        <ScrollReveal>
-          <ProjectsSection isHomepage={true} />
-        </ScrollReveal>
-
-        {/* 04. Numbered Services & Core Capabilities */}
-        <ScrollReveal>
-          <ServicesSection />
-        </ScrollReveal>
-
-        {/* 05. About, Engineering Philosophy & Experience */}
+        {/* 02. Light "Inside the Practice" About & Experience */}
         <ScrollReveal>
           <AboutSection isHomepage={true} />
         </ScrollReveal>
 
-        {/* 06. Studio Partnership (SK PROJECTS) & Spatial Branding */}
+        {/* 03. Dark Interactive Services ("Solutions that Drive results") */}
         <ScrollReveal>
-          <AgencyBanner />
+          <ServicesSection />
         </ScrollReveal>
 
+        {/* 04. Dark 6x2 Core Stack & Hardware Telemetry Bento */}
+        <ScrollReveal>
+          <TechnicalSkillsSection />
+        </ScrollReveal>
+
+        {/* 05. Light "Ideas & Execution" Intro + Full-Bleed Dark Project Slider */}
+        <ScrollReveal>
+          <ProjectsSection isHomepage={true} />
+        </ScrollReveal>
+
+        {/* 06. Light Asymmetric 3-Column Construction Branding & SK PROJECTS Bento */}
         <ScrollReveal>
           <BrandingShowcase />
         </ScrollReveal>
 
-        {/* 07. High-Impact Conversion CTA Band */}
+        {/* 07. Light Track Record Metrics ("Metrics that Prove value") */}
+        <ScrollReveal>
+          <AgencyBanner />
+        </ScrollReveal>
+
+        {/* 08. Dark Engagement Channels Bento ("Clear Channels, clear results") */}
         <ScrollReveal>
           <MidPageCtaStrip />
         </ScrollReveal>
 
-        {/* 08. Buyer Objection FAQs */}
+        {/* 09. Light Insights Journal ("Explore our Latest journal") */}
+        <ScrollReveal>
+          <InsightsPreviewSection />
+        </ScrollReveal>
+
+        {/* 10. Light Numbered FAQ Accordion */}
         <ScrollReveal>
           <FaqSection />
         </ScrollReveal>
 
-        {/* 09. Direct Inquiry & Contact */}
+        {/* 11. Atmospheric Full-Bleed Dark Contact ("Start your Project today") */}
         <ScrollReveal>
           <ContactSection />
         </ScrollReveal>
