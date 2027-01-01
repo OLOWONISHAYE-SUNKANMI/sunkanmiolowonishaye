@@ -11,17 +11,9 @@ import {
 } from "@/data/servicesData";
 import { portfolioConfig } from "@/data/portfolioData";
 import { getInquiryHref } from "@/lib/routes";
-import {
-  ArrowLeft,
-  ArrowRight,
-  ArrowUpRight,
-  CheckCircle2,
-  MinusCircle,
-  Users,
-  AlertTriangle,
-  HelpCircle,
-  Workflow,
-} from "lucide-react";
+import { FourPointStar, PillButton, SectionEyebrow } from "@/components/IgnitexUI";
+import { MaskedReveal, StaggerReveal } from "@/components/IgnitexMotion";
+import { ArrowLeft, ArrowRight, ArrowUpRight, Minus } from "lucide-react";
 
 export function generateStaticParams() {
   return COMMERCIAL_SERVICES.map((service) => ({
@@ -55,6 +47,16 @@ export async function generateMetadata({
       url: `${portfolioConfig.siteUrl}/services/${service.slug}`,
       type: "website",
     },
+  };
+}
+
+function splitTitle(title: string) {
+  const words = title.split(" ");
+  if (words.length <= 2) return { first: words[0], second: words[1] || "" };
+  const mid = Math.ceil(words.length / 2);
+  return {
+    first: words.slice(0, mid).join(" "),
+    second: words.slice(mid).join(" "),
   };
 }
 
@@ -96,8 +98,10 @@ export default async function ServiceDetailPage({
     serviceType: service.shortTitle,
   };
 
+  const titleParts = splitTitle(service.title);
+
   return (
-    <div className="flex min-h-screen flex-col bg-zinc-950 text-zinc-100">
+    <div className="flex min-h-screen flex-col bg-[#05080c] text-white">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceJsonLd) }}
@@ -111,131 +115,211 @@ export default async function ServiceDetailPage({
       <Navbar />
 
       <main id="main-content" className="flex-1">
-        {/* Hero */}
-        <section className="border-b border-zinc-800/80 bg-zinc-950 py-14 sm:py-20 bg-grid-pattern">
-          <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
-            <Link
-              href="/services"
-              className="inline-flex items-center gap-1.5 text-xs font-semibold text-zinc-300 hover:text-amber-400 transition-colors"
-            >
-              <ArrowLeft className="h-3.5 w-3.5" />
-              <span>All Commercial Services</span>
-            </Link>
+        {/* 01. Ignitex Dark Editorial Service Hero */}
+        <section className="relative overflow-hidden bg-ignitex-noise text-white pt-12 pb-16 sm:pt-16 sm:pb-24 border-b border-white/10">
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_75%_25%,rgba(255,255,255,0.08)_0%,transparent_65%)]"
+          />
 
-            <div className="mt-6 inline-flex items-center gap-2 rounded-full border border-amber-500/30 bg-amber-500/10 px-3 py-1 text-[11px] font-mono font-semibold uppercase tracking-wider text-amber-300">
-              <span>{service.shortTitle}</span>
+          <div className="relative z-10 mx-auto max-w-[1440px] px-5 sm:px-10">
+            {/* Top 3-Column Metadata Bar */}
+            <div className="grid grid-cols-1 sm:grid-cols-3 items-center gap-3 text-sm tracking-[-0.02em] pb-10 sm:pb-12 border-b border-white/10">
+              <div>
+                <Link
+                  href="/services"
+                  className="inline-flex items-center gap-2 text-white/80 hover:text-white transition-colors"
+                >
+                  <ArrowLeft className="h-4 w-4" />
+                  <span>All Commercial Services</span>
+                </Link>
+              </div>
+              <div className="sm:text-center text-[#aaa9ad]">
+                {service.shortTitle}
+              </div>
+              <div className="sm:text-right text-[#aaa9ad]">
+                Direct &bull; Upwork &bull; SK PROJECTS
+              </div>
             </div>
 
-            <h1 className="mt-4 text-3xl font-extrabold tracking-tight text-zinc-100 sm:text-4xl lg:text-5xl leading-tight">
-              {service.title}
-            </h1>
-            <p className="mt-4 text-base sm:text-lg text-zinc-300 leading-relaxed max-w-3xl">
-              {service.tagline}
-            </p>
+            {/* Oversized Mixed-Font Lockup */}
+            <div className="pt-10 sm:pt-14">
+              <div className="mb-5">
+                <SectionEyebrow theme="dark">Commercial Service Offer</SectionEyebrow>
+              </div>
+              <MaskedReveal>
+                <h1 className="text-[clamp(2.5rem,7.2vw,6rem)] font-medium leading-[1.03] tracking-[-0.04em] text-white">
+                  <span className="block">{titleParts.first}</span>
+                  {titleParts.second && (
+                    <span className="block sm:pl-10 font-script text-[1.12em] font-normal text-[#aaa9ad] leading-[0.92] mt-1">
+                      {titleParts.second}
+                    </span>
+                  )}
+                </h1>
+              </MaskedReveal>
+            </div>
 
-            <div className="mt-8 flex flex-wrap items-center gap-3">
-              <Link
-                href={inquiryHref}
-                className="inline-flex items-center gap-2 rounded-xl bg-amber-500 px-6 py-3.5 text-xs font-bold uppercase tracking-wider text-zinc-950 hover:bg-amber-400 transition-colors shadow-lg shadow-amber-500/20"
-              >
-                <span>{service.ctaLabel}</span>
-                <ArrowRight className="h-4 w-4" />
-              </Link>
+            {/* Bottom Split: Tagline + CTAs Left / Outcomes Preview Right */}
+            <div className="mt-12 sm:mt-16 grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-end">
+              <div className="lg:col-span-7">
+                <div className="flex items-start gap-3 max-w-2xl">
+                  <FourPointStar className="h-3.5 w-3.5 text-white mt-1.5" />
+                  <p className="text-base sm:text-[19px] font-medium leading-[1.38] tracking-[-0.02em] text-white/90">
+                    {service.tagline}
+                  </p>
+                </div>
 
-              {service.relatedWorkflowHref && (
-                <Link
-                  href={service.relatedWorkflowHref.href}
-                  className="inline-flex items-center gap-2 rounded-xl border border-cyan-500/30 bg-cyan-500/10 px-5 py-3.5 text-xs font-semibold text-cyan-300 hover:bg-cyan-500/20 transition-colors"
-                >
-                  <Workflow className="h-4 w-4" />
-                  <span>{service.relatedWorkflowHref.label}</span>
-                  <ArrowUpRight className="h-3.5 w-3.5" />
-                </Link>
-              )}
+                <div className="mt-8 flex flex-wrap items-center gap-4">
+                  <PillButton href={inquiryHref} variant="white">
+                    {service.ctaLabel}
+                  </PillButton>
+
+                  {service.relatedWorkflowHref && (
+                    <Link
+                      href={service.relatedWorkflowHref.href}
+                      className="inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-white/5 px-5 py-2.5 text-xs font-medium text-white hover:bg-white hover:text-[#05080c] transition-colors"
+                    >
+                      <span>{service.relatedWorkflowHref.label}</span>
+                      <ArrowUpRight className="h-3.5 w-3.5" />
+                    </Link>
+                  )}
+                </div>
+              </div>
+
+              <ul className="lg:col-span-5 space-y-2.5 border-t border-white/10 pt-5 lg:border-t-0 lg:pt-0">
+                {service.outcomes.map((outcome, idx) => (
+                  <li
+                    key={outcome}
+                    className="flex items-baseline gap-3 text-sm text-[#aaa9ad]"
+                  >
+                    <span className="font-script text-2xl text-white leading-none shrink-0">
+                      (0{idx + 1})
+                    </span>
+                    <span className="text-white/90">{outcome}</span>
+                  </li>
+                ))}
+              </ul>
             </div>
           </div>
         </section>
 
-        {/* Audience, Problem & Expected Outcomes */}
-        <section className="border-b border-zinc-800/80 py-14 sm:py-20">
-          <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8 space-y-10">
+        {/* 02. Light Audience, Operational Problem & Deliverables */}
+        <section className="bg-[#f5f5f5] text-[#05080c] py-20 sm:py-28 border-b border-[#e5e5e5]">
+          <div className="mx-auto max-w-[1440px] px-5 sm:px-10 space-y-12">
+            {/* Audience vs Operational Problem */}
             <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
-              <div className="rounded-2xl border border-zinc-800 bg-zinc-900/40 p-6">
-                <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-cyan-400">
-                  <Users className="h-4 w-4" />
-                  <h2>Who This Is Built For</h2>
+              <StaggerReveal>
+                <div className="h-full rounded-[20px] border border-[#e5e5e5] bg-white p-7 sm:p-9">
+                  <div className="flex items-baseline gap-3">
+                    <span className="font-script text-3xl text-[#5b5b5b]">(01)</span>
+                    <h2 className="text-xl sm:text-2xl font-medium tracking-[-0.02em] text-[#05080c]">
+                      Who This Is Built For
+                    </h2>
+                  </div>
+                  <p className="mt-4 text-sm sm:text-base text-[#5b5b5b] leading-relaxed">
+                    {service.audience}
+                  </p>
                 </div>
-                <p className="mt-3 text-sm text-zinc-200 leading-relaxed">
-                  {service.audience}
-                </p>
-              </div>
+              </StaggerReveal>
 
-              <div className="rounded-2xl border border-zinc-800 bg-zinc-900/40 p-6">
-                <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-amber-400">
-                  <AlertTriangle className="h-4 w-4" />
-                  <h2>The Operational Problem</h2>
+              <StaggerReveal delayMs={80}>
+                <div className="h-full rounded-[20px] border border-[#e5e5e5] bg-white p-7 sm:p-9">
+                  <div className="flex items-baseline gap-3">
+                    <span className="font-script text-3xl text-[#5b5b5b]">(02)</span>
+                    <h2 className="text-xl sm:text-2xl font-medium tracking-[-0.02em] text-[#05080c]">
+                      The Operational Problem
+                    </h2>
+                  </div>
+                  <p className="mt-4 text-sm sm:text-base text-[#5b5b5b] leading-relaxed">
+                    {service.buyerProblem}
+                  </p>
                 </div>
-                <p className="mt-3 text-sm text-zinc-200 leading-relaxed">
-                  {service.buyerProblem}
-                </p>
-              </div>
+              </StaggerReveal>
             </div>
 
-            {/* Deliverables vs Explicit Scope Exclusions */}
-            <div className="grid grid-cols-1 gap-6 md:grid-cols-12">
-              <div className="md:col-span-7 rounded-2xl border border-zinc-800 bg-zinc-900/40 p-6">
-                <h2 className="text-sm font-bold uppercase tracking-wider text-emerald-400">
-                  Typical Deliverables
+            {/* Deliverables vs Explicit Scope Boundaries */}
+            <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 items-start">
+              <div className="lg:col-span-7 rounded-[20px] border border-[#e5e5e5] bg-white p-7 sm:p-9">
+                <SectionEyebrow theme="light">Scope of delivery</SectionEyebrow>
+                <h2 className="mt-4 text-2xl sm:text-4xl font-medium tracking-[-0.03em] text-[#05080c]">
+                  Typical{" "}
+                  <span className="font-script text-[1.15em] font-normal">
+                    Deliverables
+                  </span>
                 </h2>
-                <ul className="mt-4 space-y-3">
-                  {service.deliverables.map((item) => (
-                    <li key={item} className="flex items-start gap-2.5 text-sm text-zinc-200">
-                      <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-400 mt-0.5" />
-                      <span>{item}</span>
+
+                <ul className="mt-6 divide-y divide-[#e5e5e5] border-t border-b border-[#e5e5e5]">
+                  {service.deliverables.map((item, idx) => (
+                    <li
+                      key={item}
+                      className="flex items-start gap-4 py-4 text-sm sm:text-base text-[#05080c]"
+                    >
+                      <span className="font-script text-2xl text-[#5b5b5b] leading-none shrink-0">
+                        (0{idx + 1})
+                      </span>
+                      <span className="leading-relaxed">{item}</span>
                     </li>
                   ))}
                 </ul>
 
-                <h3 className="mt-6 pt-5 border-t border-zinc-800 text-xs font-bold uppercase tracking-wider text-zinc-300">
-                  Target Capabilities &amp; Outcomes
-                </h3>
-                <ul className="mt-3 space-y-2">
-                  {service.outcomes.map((outcome) => (
-                    <li key={outcome} className="flex items-start gap-2 text-xs text-zinc-300">
-                      <span className="h-1.5 w-1.5 rounded-full bg-amber-400 mt-1.5 shrink-0" />
-                      <span>{outcome}</span>
-                    </li>
-                  ))}
-                </ul>
+                <div className="mt-7">
+                  <h3 className="text-xs font-semibold uppercase tracking-wider text-[#5b5b5b]">
+                    Target Capabilities &amp; Outcomes
+                  </h3>
+                  <ul className="mt-3 space-y-2.5">
+                    {service.outcomes.map((outcome) => (
+                      <li
+                        key={outcome}
+                        className="flex items-start gap-2.5 text-sm text-[#05080c]"
+                      >
+                        <FourPointStar className="h-3 w-3 shrink-0 text-[#05080c] mt-1.5" />
+                        <span>{outcome}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
               </div>
 
-              <div className="md:col-span-5 space-y-6">
-                <div className="rounded-2xl border border-zinc-800 bg-zinc-900/40 p-6">
-                  <h2 className="text-xs font-bold uppercase tracking-wider text-zinc-300">
+              <div className="lg:col-span-5 space-y-6">
+                {/* Explicit Scope Boundaries */}
+                <div className="rounded-[20px] border border-[#e5e5e5] bg-white p-7">
+                  <h2 className="text-sm font-semibold uppercase tracking-wider text-[#05080c]">
                     Explicit Scope Boundaries
                   </h2>
-                  <p className="mt-1.5 text-xs text-zinc-400">
+                  <p className="mt-2 text-xs text-[#5b5b5b] leading-relaxed">
                     To keep expectations transparent before kickoff, the following are outside standard engineering scope unless contracted separately:
                   </p>
-                  <ul className="mt-4 space-y-2.5">
+                  <ul className="mt-4 space-y-3">
                     {service.exclusions.map((ex) => (
-                      <li key={ex} className="flex items-start gap-2 text-xs text-zinc-300">
-                        <MinusCircle className="h-4 w-4 shrink-0 text-zinc-500 mt-0.5" />
+                      <li
+                        key={ex}
+                        className="flex items-start gap-2.5 text-xs sm:text-sm text-[#5b5b5b]"
+                      >
+                        <Minus className="h-4 w-4 shrink-0 text-[#05080c] mt-0.5" />
                         <span>{ex}</span>
                       </li>
                     ))}
                   </ul>
                 </div>
 
-                <div className="rounded-2xl border border-zinc-800 bg-zinc-900/40 p-6">
-                  <h2 className="text-xs font-bold uppercase tracking-wider text-amber-400">
-                    Recommended Engagement Models
-                  </h2>
-                  <div className="mt-3 space-y-3">
-                    {matchingModels.map((model) => (
-                      <div key={model.id} className="rounded-xl border border-zinc-800 bg-zinc-950/70 p-3.5">
-                        <div className="text-xs font-bold text-zinc-100">{model.title}</div>
-                        <p className="mt-1 text-[11px] text-zinc-400 leading-relaxed">
+                {/* Recommended Engagement Models */}
+                <div className="rounded-[20px] bg-ignitex-noise text-white p-7 border border-white/10">
+                  <SectionEyebrow theme="dark">Engagement Models</SectionEyebrow>
+                  <div className="mt-5 space-y-3.5">
+                    {matchingModels.map((model, idx) => (
+                      <div
+                        key={model.id}
+                        className="rounded-[14px] border border-white/[0.08] bg-[#121417] p-4"
+                      >
+                        <div className="flex items-baseline gap-2.5">
+                          <span className="font-script text-xl text-[#aaa9ad]">
+                            (0{idx + 1})
+                          </span>
+                          <div className="text-sm font-medium text-white">
+                            {model.title}
+                          </div>
+                        </div>
+                        <p className="mt-1.5 text-xs text-[#aaa9ad] leading-relaxed">
                           {model.structure}
                         </p>
                       </div>
@@ -244,53 +328,92 @@ export default async function ServiceDetailPage({
                 </div>
               </div>
             </div>
+          </div>
+        </section>
 
-            {/* Related Case Studies */}
-            {relatedProjects.length > 0 && (
-              <div>
-                <h2 className="text-lg font-bold text-zinc-100">
-                  Related Architecture &amp; Case Studies
-                </h2>
-                <div className="mt-5 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
-                  {relatedProjects.map((project) => (
+        {/* 03. Dark Related Case Studies */}
+        {relatedProjects.length > 0 && (
+          <section className="bg-ignitex-noise text-white py-20 sm:py-28 border-b border-white/10">
+            <div className="mx-auto max-w-[1440px] px-5 sm:px-10">
+              <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4 pb-12">
+                <div>
+                  <SectionEyebrow theme="dark">Proof of execution</SectionEyebrow>
+                  <h2 className="mt-4 text-3xl sm:text-5xl font-medium tracking-[-0.03em] text-white">
+                    Related{" "}
+                    <span className="font-script text-[1.15em] font-normal">
+                      Case
+                    </span>{" "}
+                    studies
+                  </h2>
+                </div>
+                <Link
+                  href="/projects"
+                  className="inline-flex items-center gap-1.5 text-sm text-[#aaa9ad] hover:text-white transition-colors"
+                >
+                  <span>View all projects</span>
+                  <ArrowRight className="h-4 w-4" />
+                </Link>
+              </div>
+
+              <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+                {relatedProjects.map((project, idx) => (
+                  <StaggerReveal key={project.slug} delayMs={idx * 70}>
                     <Link
-                      key={project.slug}
                       href={`/projects/${project.slug}`}
-                      className="group rounded-2xl border border-zinc-800 bg-zinc-900/40 p-5 hover:border-amber-500/40 transition-all flex flex-col justify-between"
+                      className="group h-full rounded-[20px] border border-white/[0.08] bg-[#121417] p-6 sm:p-7 hover:border-white/30 transition-all flex flex-col justify-between"
                     >
                       <div>
-                        <span className="text-[10px] font-mono uppercase tracking-wider text-cyan-400">
-                          {project.statusLabel}
-                        </span>
-                        <h3 className="mt-1.5 text-sm font-bold text-zinc-100 group-hover:text-amber-400 transition-colors">
+                        <div className="flex items-center justify-between text-xs text-[#aaa9ad]">
+                          <span className="font-script text-2xl text-white">
+                            (0{idx + 1})
+                          </span>
+                          <span>{project.statusLabel}</span>
+                        </div>
+                        <h3 className="mt-4 text-lg font-medium tracking-[-0.02em] text-white group-hover:underline decoration-white/30 underline-offset-4">
                           {project.title}
                         </h3>
-                        <p className="mt-2 text-xs text-zinc-400 line-clamp-2">
+                        <p className="mt-2.5 text-xs sm:text-sm text-[#aaa9ad] line-clamp-2 leading-relaxed">
                           {project.summary}
                         </p>
                       </div>
-                      <div className="mt-4 inline-flex items-center gap-1 text-xs font-semibold text-amber-400">
+                      <div className="mt-6 pt-4 border-t border-white/10 inline-flex items-center gap-1.5 text-xs font-medium text-white">
                         <span>Read Case Study</span>
-                        <ArrowRight className="h-3.5 w-3.5" />
+                        <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-1" />
                       </div>
                     </Link>
-                  ))}
-                </div>
+                  </StaggerReveal>
+                ))}
               </div>
-            )}
+            </div>
+          </section>
+        )}
 
-            {/* Service FAQs */}
+        {/* 04. Light Service FAQs & Dark Conversion CTA */}
+        <section className="bg-white text-[#05080c] py-20 sm:py-28">
+          <div className="mx-auto max-w-[1440px] px-5 sm:px-10 space-y-14">
             {service.faqs.length > 0 && (
-              <div className="rounded-2xl border border-zinc-800 bg-zinc-900/30 p-6 sm:p-8">
-                <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-amber-400">
-                  <HelpCircle className="h-4 w-4" />
-                  <h2>Common Questions</h2>
+              <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 items-start">
+                <div className="lg:col-span-4">
+                  <SectionEyebrow theme="light">Common questions</SectionEyebrow>
+                  <h2 className="mt-4 text-3xl sm:text-4xl font-medium tracking-[-0.03em] text-[#05080c] leading-tight">
+                    Answers that{" "}
+                    <span className="font-script text-[1.15em] font-normal">
+                      Clarify
+                    </span>{" "}
+                    scope
+                  </h2>
                 </div>
-                <dl className="mt-5 space-y-5">
-                  {service.faqs.map((faq) => (
-                    <div key={faq.question} className="border-t border-zinc-800/80 pt-4 first:border-t-0 first:pt-0">
-                      <dt className="text-sm font-bold text-zinc-100">{faq.question}</dt>
-                      <dd className="mt-1.5 text-xs sm:text-sm text-zinc-300 leading-relaxed">
+
+                <dl className="lg:col-span-8 divide-y divide-[#e5e5e5] border-t border-b border-[#e5e5e5]">
+                  {service.faqs.map((faq, idx) => (
+                    <div key={faq.question} className="py-6">
+                      <dt className="flex items-baseline gap-3 text-base sm:text-lg font-medium tracking-[-0.02em] text-[#05080c]">
+                        <span className="font-script text-2xl text-[#5b5b5b] shrink-0">
+                          (0{idx + 1})
+                        </span>
+                        <span>{faq.question}</span>
+                      </dt>
+                      <dd className="mt-2.5 pl-10 text-sm sm:text-[15px] text-[#5b5b5b] leading-relaxed">
                         {faq.answer}
                       </dd>
                     </div>
@@ -299,23 +422,24 @@ export default async function ServiceDetailPage({
               </div>
             )}
 
-            {/* Bottom CTA */}
-            <div className="rounded-2xl border border-amber-500/30 bg-gradient-to-r from-amber-500/10 via-zinc-900 to-cyan-500/10 p-7 sm:p-9 flex flex-col md:flex-row md:items-center md:justify-between gap-6">
-              <div>
-                <h2 className="text-xl font-bold text-zinc-100">
-                  Ready to scope your {service.shortTitle.toLowerCase()} engagement?
+            {/* Bottom Conversion Callout */}
+            <div className="rounded-[20px] bg-ignitex-noise text-white p-8 sm:p-12 flex flex-col md:flex-row md:items-center md:justify-between gap-6 border border-white/10">
+              <div className="max-w-xl">
+                <SectionEyebrow theme="dark">Start your engagement</SectionEyebrow>
+                <h2 className="mt-4 text-2xl sm:text-4xl font-medium tracking-[-0.03em] text-white leading-tight">
+                  Ready to scope your{" "}
+                  <span className="font-script text-[1.15em] font-normal">
+                    {service.shortTitle}
+                  </span>{" "}
+                  build?
                 </h2>
-                <p className="mt-1.5 text-sm text-zinc-300 max-w-xl">
+                <p className="mt-3 text-sm sm:text-base text-[#aaa9ad] leading-relaxed">
                   Submit a brief with your goals and timeline—your selected service is automatically prefilled for a faster response within 24 hours.
                 </p>
               </div>
-              <Link
-                href={inquiryHref}
-                className="inline-flex shrink-0 items-center gap-2 rounded-xl bg-amber-500 px-5 py-3 text-xs font-bold uppercase tracking-wider text-zinc-950 hover:bg-amber-400 transition-colors"
-              >
-                <span>{service.ctaLabel}</span>
-                <ArrowRight className="h-4 w-4" />
-              </Link>
+              <PillButton href={inquiryHref} variant="white">
+                {service.ctaLabel}
+              </PillButton>
             </div>
           </div>
         </section>

@@ -50,6 +50,7 @@ export interface TimelineItem {
   description: string;
   bullets?: string[];
   badge?: string;
+  group?: "experience" | "international" | "education";
 }
 
 export interface FaqItem {
@@ -84,7 +85,8 @@ export const portfolioConfig = {
     education: {
       degree: "Bachelor of Technology (B.Tech.), Project Management Technology",
       institution: "Lagos State University, Lagos, Nigeria",
-      year: "2025",
+      year: "2026",
+      period: "July 2021 – August 2026",
     },
     stats: [
       { label: "Years Experience", value: "5+" },
@@ -624,58 +626,124 @@ export const portfolioConfig = {
     },
   ] as Project[],
 
-  // Professional Experience Timeline (NDA-safe, focused on Construction & SaaS impact)
+  // Professional Experience & International Contract Engagements (from updated ATS CV)
   timeline: [
     {
-      period: "5+ Years Experience",
-      title: "Chief Technology Officer (CTO) — Construction Intelligence SaaS",
-      organization: "Enterprise Construction Technology Platform (NDA)",
+      period: "June 2026 – Present",
+      title: "Software Engineer / Chief Technology Officer (CTO)",
+      organization: "Nexucon",
       location: "Lagos, Nigeria",
       badge: "Executive Leadership",
+      group: "experience",
       description:
-        "Leading technical strategy, cloud architecture, and engineering delivery for high-scale construction intelligence software serving enterprise and regulatory stakeholders.",
+        "Leading technical strategy, technology roadmap, system architecture, and engineering delivery for scalable digital solutions in the construction and infrastructure technology sector.",
       bullets: [
-        "Architected and scaled full-stack construction intelligence platforms delivering real-time stakeholder oversight.",
-        "Built resilient hardware & BIM telemetry ingestion pipelines unifying field inspection data into a single source of truth.",
-        "Directed engineering teams, DevOps CI/CD workflows, and enterprise security governance from concept to production.",
+        "Lead the company's technical strategy, technology roadmap, system architecture, and engineering delivery.",
+        "Oversee the design and development of scalable digital solutions within the construction and infrastructure technology sector.",
+        "Drive digital transformation initiatives supporting operational efficiency, regulatory compliance, and data-driven decision-making.",
+        "Establish engineering standards, architectural principles, security practices, and quality assurance processes.",
+        "Oversee product development, system performance, technical innovation, and long-term platform scalability.",
       ],
     },
     {
-      period: "2025 – 2026",
-      title: "Chief Technology Officer (CTO) — Field Operations SaaS",
-      organization: "Construction Management & Chat-Ops Platform (NDA)",
+      period: "2026",
+      title: "Full-Stack Software Engineer",
+      organization: "Civora",
       location: "Lagos, Nigeria",
-      badge: "Construction SaaS",
+      badge: "Construction Tech",
+      group: "experience",
       description:
-        "Designed and shipped an agile construction management SaaS bridging on-site engineering teams and executives through automated conversational reporting.",
+        "Designing and developing scalable web and mobile solutions within the construction and project management sector, applying AI and workflow automation to improve operational transparency.",
       bullets: [
-        "Eliminated complex mobile form friction by engineering WhatsApp and Telegram field-reporting webhooks.",
-        "Automated recurring stakeholder milestone PDF report generation and live site progress tracking.",
-        "Engineered scalable FastAPI, Node.js, and PostgreSQL services for budget and schedule oversight.",
+        "Design and develop scalable web and mobile solutions within the construction and project management sector.",
+        "Architect application components supporting workflow automation, operational transparency, and stakeholder collaboration.",
+        "Apply artificial intelligence and automation principles to improve business processes and decision-making.",
+        "Contribute to end-to-end software development, including requirements analysis, architecture, implementation, testing, and deployment.",
       ],
     },
     {
-      period: "2025 – 2026",
-      title: "Software Engineer & Technical Project Manager",
-      organization: "International Enterprise Consulting SaaS (NDA)",
-      location: "Remote • Europe",
-      badge: "Enterprise SaaS",
+      period: "2026",
+      title: "Full-Stack Software Engineer / Technical Project Manager",
+      organization: "ORR Solutions",
+      location: "Malta (Remote)",
+      badge: "Enterprise Consulting",
+      group: "experience",
       description:
-        "Architected and managed a multi-tenant client and project management platform enabling distributed consultants and project managers to govern engagements at scale.",
+        "Leading software engineering and technical project management within the business consulting and professional services sector, building scalable enterprise operations and CRM platforms.",
       bullets: [
-        "Implemented strict Role-Based Access Control (RBAC) across consultant, project manager, and admin tiers.",
-        "Engineered a tamper-evident email audit trail and custom database workflows for traceable compliance records.",
-        "Delivered bi-weekly Agile sprints combining hands-on full-stack development with Technical Project Management.",
+        "Lead software engineering and technical project management activities within the business consulting and professional services sector.",
+        "Design and develop scalable enterprise applications supporting business operations and client relationship management.",
+        "Oversee system architecture, enterprise integrations, data management, and application security.",
+        "Manage cloud infrastructure, deployment processes, quality assurance, and application performance.",
       ],
     },
     {
-      period: "2025",
-      title: "B.Tech. in Project Management Technology",
+      period: "December 2026 – Present",
+      title: "Full-Stack Software Engineer / Technical Lead",
+      organization: "Her Artsy Social! — SpotlightGo!",
+      location: "United States (Remote)",
+      badge: "International Contract",
+      group: "international",
+      description:
+        "Leading software engineering, product enhancement, and technical delivery within the digital marketplace and creative experiences sector.",
+      bullets: [
+        "Lead software engineering, product enhancement, and technical delivery within the digital marketplace and creative experiences sector.",
+        "Oversee frontend and backend development, system integrations, and architectural improvements.",
+        "Manage cloud infrastructure, application deployments, and production environment stability.",
+        "Establish quality assurance, security validation, and performance optimization practices.",
+      ],
+    },
+    {
+      period: "July 2026 – Present",
+      title: "Software Engineer / Technical Solutions Architect",
+      organization: "The Pot Unlimited",
+      location: "United States (Remote)",
+      badge: "International Contract • Fintech",
+      group: "international",
+      description:
+        "Contributing to solution architecture, technical strategy, and software development within the financial technology sector with strict standards for data integrity and security.",
+      bullets: [
+        "Contribute to solution architecture, technical strategy, and software development within the financial technology sector.",
+        "Design secure, scalable, and maintainable software architectures aligned with business and operational requirements.",
+        "Establish technical standards for data integrity, application security, system reliability, and scalability.",
+        "Define infrastructure, system integration, and deployment strategies to support long-term product growth.",
+      ],
+    },
+    {
+      period: "December 2026 – Present",
+      title: "Software Engineer — Application Security & Remediation",
+      organization: "Khrimisay",
+      location: "Remote",
+      badge: "International Contract • Security",
+      group: "international",
+      description:
+        "Conducting application security assessments, technical audits, and structured vulnerability remediation across enterprise software systems.",
+      bullets: [
+        "Conduct application security assessments, technical audits, and vulnerability remediation across enterprise software systems.",
+        "Evaluate software architecture, application security controls, and engineering practices against established security standards.",
+        "Implement security-focused engineering practices, automated testing, and regression validation processes.",
+        "Produce technical assessment reports, security documentation, and recommendations for continuous improvement.",
+      ],
+    },
+    {
+      period: "July 2021 – August 2026",
+      title: "Bachelor of Technology (B.Tech.), Project Management Technology",
       organization: "Lagos State University",
       location: "Lagos, Nigeria",
       badge: "Education",
+      group: "education",
       description:
-        "Graduated with a Bachelor of Technology in Project Management Technology, providing the foundational discipline uniting software engineering with technical project delivery.",
+        "Bachelor of Technology in Project Management Technology, uniting formal project governance with full-stack software engineering and technical leadership.",
+    },
+    {
+      period: "January 2019 – September 2021",
+      title: "National Diploma (ND), Software Engineering",
+      organization: "Daleware Institute of Technology",
+      location: "Lagos, Nigeria",
+      badge: "Education",
+      group: "education",
+      description:
+        "Foundational diploma in Software Engineering covering core programming, database systems, web development, and software design principles.",
     },
   ] as TimelineItem[],
 };
