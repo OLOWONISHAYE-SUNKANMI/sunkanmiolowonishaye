@@ -167,16 +167,22 @@ export default function AboutSection({ isHomepage = false }: { isHomepage?: bool
                 </span>
               </h3>
               <p className="mt-3 text-sm text-[#5b5b5b] leading-relaxed max-w-sm">
-                Proven CTO leadership across construction technology, field chat-ops SaaS, and multi-tenant enterprise consulting platforms.
+                Full-Stack Software Engineer and Technical Lead across construction technology, fintech, SaaS, business consulting, application security, and marketplace ecosystems.
               </p>
+              {!isHomepage && (
+                <p className="mt-6 rounded-[14px] border border-[#e5e5e5] bg-white p-4 text-xs text-[#5b5b5b] leading-relaxed">
+                  <strong className="text-[#05080c]">Confidentiality Notice:</strong>{" "}
+                  Selected professional engagements are governed by non-disclosure agreements (NDAs). Descriptions are restricted to professional responsibilities, technical competencies, and general business contributions.
+                </p>
+              )}
             </div>
 
             <div className="lg:col-span-8 divide-y divide-[#e5e5e5] border-t border-b border-[#e5e5e5]">
               {timeline.map((item, idx) => (
-                <div key={idx} className="py-6 sm:py-7">
+                <div key={`${item.organization}-${item.title}`} className="py-6 sm:py-7">
                   <div className="flex flex-wrap items-baseline justify-between gap-2">
                     <div className="flex items-baseline gap-3">
-                      <span className="font-script text-2xl text-[#5b5b5b]">
+                      <span className="font-script text-2xl text-[#5b5b5b] shrink-0">
                         (0{idx + 1})
                       </span>
                       <h4 className="text-lg sm:text-xl font-medium tracking-[-0.02em] text-[#05080c]">
@@ -187,9 +193,14 @@ export default function AboutSection({ isHomepage = false }: { isHomepage?: bool
                       {item.period}
                     </span>
                   </div>
-                  <div className="mt-1 pl-10 text-xs font-medium text-[#5b5b5b]">
-                    {item.organization}
-                    {item.location ? ` • ${item.location}` : ""}
+                  <div className="mt-1.5 pl-10 flex flex-wrap items-center gap-2 text-xs font-medium text-[#5b5b5b]">
+                    <span className="text-[#05080c] font-semibold">{item.organization}</span>
+                    {item.location && <span>&bull; {item.location}</span>}
+                    {item.badge && (
+                      <span className="rounded-full border border-[#dcdcdc] bg-white px-2.5 py-0.5 text-[10px] font-medium text-[#05080c]">
+                        {item.badge}
+                      </span>
+                    )}
                   </div>
                   <p className="mt-2.5 pl-10 text-sm text-[#5b5b5b] leading-relaxed">
                     {item.description}
